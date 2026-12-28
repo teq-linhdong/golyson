@@ -1,0 +1,171 @@
+import { HARD_WARNINGS, PACE_LIMIT, allWarnings, scheduleDay } from '@/lib/planner/schedule';
+import type { PlanContext, PlanPlace, Warning } from '@/lib/planner/types';
+import type { Theme } from '@/lib/data/schema';
+
+/** Mục 10: chủ đề đã chọn và điểm phổ biến mức 5 đứng trước, rồi đến độ phổ biến. */
+export function byPriority(themes: Theme[]) {
+  const tier = (p: PlanPlace) =>
+    themes.length === 0 || p.popularity === 5 || p.themes.some((t) => themes.includes(t)) ? 0 : 1;
+  return (a: PlanPlace, b: PlanPlace) =>
+    tier(a) - tier(b) || b.popularity - a.popularity || a.id.localeCompare(b.id);
+}
+
+/** Các địa điểm Đảo Bé phải đứng liền nhau: chỉ một lượt đi và về. */
+function oneBeVisit(list: PlanPlace[]) {
+  const first = list.findIndex((p) => p.island === 'be');
+  const last = list.findLastIndex((p) => p.island === 'be');
+  return first === -1 || list.slice(first, last + 1).every((p) => p.island === 'be');
+}
+
+const offGolden = (warnings: Warning[]) => warnings.filter((w) => w === 'off-golden').length;
+
+type Option = { day: number; list: PlanPlace[]; added: number; size: number };
+
+function bestInsertion(
+  place: PlanPlace,
+  plan: PlanPlace[][],
+  context: PlanContext,
+  needGolden: boolean,
+): Option | undefined {
+  let best: Option | undefined;
+  const beDay = plan.findIndex((list) => list.some((p) => p.island === 'be'));
+
+  context.days.forEach((window, day) => {
+    const list = plan[day] ?? [];
+    if (list.length >= PACE_LIMIT[context.pace]) return;
+    // Địa điểm Đảo Bé gom vào một ngày.
+    if (place.island === 'be' && beDay !== -1 && beDay !== day) return;
+
+    const before = scheduleDay(window, list, context);
+
+    for (let index = 0; index <= list.length; index++) {
+      const next = [...list.slice(0, index), place, ...list.slice(index)];
+      if (!oneBeVisit(next)) continue;
+
+      const after = scheduleDay(window, next, context);
+      const warnings = allWarnings(after);
+      if (warnings.some((w) => HARD_WARNINGS.includes(w))) continue;
+      // Không đẩy điểm đã đúng giờ đẹp ra khỏi giờ đẹp.
+      const own = after.stops[index]?.warnings.includes('off-golden') ? 1 : 0;
+      if (offGolden(warnings) - own > offGolden(allWarnings(before))) continue;
+      if (needGolden && own) continue;
+
+      const option = { day, list: next, added: after.travel - before.travel, size: list.length };
+      if (
+        !best ||
+        option.added < best.added ||
+        (option.added === best.added && option.size < best.size)
+      ) {
+        best = option;
+      }
+    }
+  });
+  return best;
+}
+
+/** Mọi cách đổi chỗ hai điểm, hoặc chuyển một điểm sang vị trí hay ngày khác. */
+function* moves(plan: PlanPlace[][]): Generator<PlanPlace[][]> {
+  const slots = plan.flatMap((list, day) => list.map((place, index) => ({ place, day, index })));
+  for (const from of slots) {
+    for (const to of slots) {
+      if (from.place.id >= to.place.id) continue;
+      const next = plan.map((list) => [...list]);
+      next[from.day]![from.index] = to.place;
+      next[to.day]![to.index] = from.place;
+      yield next;
+    }
+    for (let day = 0; day < plan.length; day++) {
+      // Không chuyển điểm cuối cùng đi, để không bỏ trống một ngày.
+      if (day !== from.day && plan[from.day]!.length === 1) continue;
+      const length = plan[day]!.length - (day === from.day ? 1 : 0);
+      for (let index = 0; index <= length; index++) {
+        const next = plan.map((list) => [...list]);
+        next[from.day]!.splice(from.index, 1);
+        next[day]!.splice(index, 0, from.place);
+        yield next;
+      }
+    }
+  }
+}
+
+/**
+ * Bớt đi vòng: đổi thứ tự hoặc đổi ngày khi tổng thời gian di chuyển hay số điểm lệch giờ đẹp
+ * giảm mà cái còn lại không tăng. Không bỏ hay thêm địa điểm.
+ */
+function improve(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
+  const measure = (list: PlanPlace[], day: number) => {
+    const scheduled = scheduleDay(context.days[day]!, list, context);
+    const warnings = allWarnings(scheduled);
+    const valid =
+      list.length <= PACE_LIMIT[context.pace] &&
+      oneBeVisit(list) &&
+      !warnings.some((w) => HARD_WARNINGS.includes(w));
+    return { valid, travel: scheduled.travel, off: offGolden(warnings) };
+  };
+
+  let current = plan;
+  let scores = current.map(measure);
+  search: for (;;) {
+    for (const next of moves(current)) {
+      // Đảo Bé gom vào một ngày.
+      if (next.filter((list) => list.some((p) => p.island === 'be')).length > 1) continue;
+      let travel = 0;
+      let off = 0;
+      const nextScores = [...scores];
+      let valid = true;
+      for (let day = 0; day < next.length && valid; day++) {
+        const list = next[day]!;
+        const before = current[day]!;
+        if (list.length === before.length && list.every((p, i) => p === before[i])) continue;
+        const score = measure(list, day);
+        valid = score.valid;
+        travel += score.travel - scores[day]!.travel;
+        off += score.off - scores[day]!.off;
+        nextScores[day] = score;
+      }
+      if (valid && travel <= 0 && off <= 0 && travel + off < 0) {
+        current = next;
+        scores = nextScores;
+        continue search;
+      }
+    }
+    return current;
+  }
+}
+
+/** Trả về id địa điểm theo từng ngày. Cùng đầu vào thì cùng kết quả. */
+export function generatePlan(
+  places: PlanPlace[],
+  themes: Theme[],
+  context: PlanContext,
+): string[][] {
+  let plan: PlanPlace[][] = context.days.map(() => []);
+  const ordered = [...places].sort(byPriority(themes));
+  const placed = new Set<string>();
+
+  function insert(place: PlanPlace, needGolden: boolean) {
+    if (placed.has(place.id)) return;
+    const option = bestInsertion(place, plan, context, needGolden);
+    if (!option) return;
+    plan[option.day] = option.list;
+    placed.add(place.id);
+  }
+
+  // 1. Giữ chỗ cho điểm phổ biến có giờ đẹp. 2. Chèn phần còn lại, ưu tiên vẫn đúng giờ đẹp.
+  for (const place of ordered) if (place.bestHours && place.popularity >= 4) insert(place, true);
+  const fill = () => {
+    for (const place of ordered) {
+      if (place.bestHours) insert(place, true);
+      insert(place, false);
+    }
+  };
+  fill();
+  // Xếp gọn đường đi có thể trống thêm thời gian cho điểm chưa được xếp.
+  let count: number;
+  do {
+    count = placed.size;
+    plan = improve(plan, context);
+    fill();
+  } while (placed.size > count);
+  return plan.map((list) => list.map((p) => p.id));
+}

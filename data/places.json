@@ -1,0 +1,309 @@
+[
+  {
+    "id": "cong-to-vo",
+    "name": "Cổng Tò Vò",
+    "island": "lon",
+    "lat": 15.389188,
+    "lng": 109.099072,
+    "themes": ["thien-nhien"],
+    "popularity": 5,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "bestHours": {
+      "from": "17:00",
+      "to": "18:00"
+    },
+    "durationMinutes": 45,
+    "summary": "Vòm đá núi lửa nằm sát biển.",
+    "description": "Vòm đá núi lửa nằm sát biển. Lúc mặt trời lặn, khung đá tạo thành một \"ô cửa\" hợp để chụp ảnh ngược sáng.",
+    "services": ["Gửi xe", "Quán nước"],
+    "thingsToTry": [
+      "Chụp ảnh bóng người dưới vòm đá lúc hoàng hôn",
+      "Đi dạo bãi đá khi thuỷ triều xuống"
+    ],
+    "images": [
+      {
+        "src": "/places/cong-to-vo/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Cổng Tò Vò",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "chua-duc",
+    "name": "Chùa Đục",
+    "island": "lon",
+    "lat": 15.3891999,
+    "lng": 109.1018742,
+    "themes": ["van-hoa"],
+    "popularity": 3,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 60,
+    "summary": "Chùa trên sườn núi.",
+    "description": "Chùa nằm trên sườn núi phía tây đảo, đi bộ lên để ngắm biển từ trên cao.",
+    "services": ["Gửi xe"],
+    "thingsToTry": ["Ngắm biển từ trên cao"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Chùa Đục",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "chua-hang",
+    "name": "Chùa Hang",
+    "island": "lon",
+    "lat": 15.3908508,
+    "lng": 109.1248439,
+    "themes": ["van-hoa", "thien-nhien"],
+    "popularity": 5,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 60,
+    "summary": "Chùa nằm trong hang đá.",
+    "description": "Chùa nằm trong hang đá, mặt hướng ra biển.",
+    "services": ["Gửi xe", "Quán nước"],
+    "thingsToTry": ["Đi dạo dưới hàng cây ven biển"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Chùa Hang",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "hang-cau",
+    "name": "Hang Câu",
+    "island": "lon",
+    "lat": 15.388847,
+    "lng": 109.134038,
+    "themes": ["thien-nhien", "bien"],
+    "popularity": 4,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 45,
+    "summary": "Vách đá sát mép nước.",
+    "description": "Vách đá trầm tích sát mép nước, dưới chân núi Thới Lới.",
+    "services": ["Quán nước"],
+    "thingsToTry": ["Ngắm vách đá và chụp ảnh"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Hang Câu",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "nui-thoi-loi",
+    "name": "Núi Thới Lới",
+    "island": "lon",
+    "lat": 15.384242,
+    "lng": 109.1262666,
+    "themes": ["thien-nhien"],
+    "popularity": 5,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "bestHours": {
+      "from": "05:15",
+      "to": "06:15"
+    },
+    "durationMinutes": 60,
+    "summary": "Miệng núi lửa cổ, nhìn bao quát đảo.",
+    "description": "Miệng núi lửa cổ có cột cờ, nhìn bao quát đảo và biển.",
+    "services": ["Gửi xe"],
+    "thingsToTry": ["Ngắm toàn cảnh từ cột cờ"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Núi Thới Lới",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "nui-gieng-tien",
+    "name": "Núi Giếng Tiền",
+    "island": "lon",
+    "lat": 15.3845561,
+    "lng": 109.103442,
+    "themes": ["thien-nhien"],
+    "popularity": 3,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "bestHours": {
+      "from": "16:00",
+      "to": "17:00"
+    },
+    "durationMinutes": 45,
+    "summary": "Núi lửa cổ phía tây đảo.",
+    "description": "Miệng núi lửa cổ phía tây đảo, gần chùa Đục.",
+    "services": [],
+    "thingsToTry": ["Đi bộ lên miệng núi"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Núi Giếng Tiền",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-trung-bay-hoang-sa",
+    "name": "Nhà trưng bày Hải đội Hoàng Sa",
+    "island": "lon",
+    "lat": 15.3710972,
+    "lng": 109.1177038,
+    "themes": ["van-hoa"],
+    "popularity": 4,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 45,
+    "summary": "Nơi trưng bày tư liệu về Hải đội Hoàng Sa.",
+    "description": "Nơi trưng bày hiện vật và tư liệu về Hải đội Hoàng Sa.",
+    "services": ["Gửi xe"],
+    "thingsToTry": ["Xem tư liệu về Hải đội Hoàng Sa"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Nhà trưng bày Hải đội Hoàng Sa",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "hai-dang-ly-son",
+    "name": "Hải đăng Lý Sơn",
+    "island": "lon",
+    "lat": 15.3865248,
+    "lng": 109.1418948,
+    "themes": ["thien-nhien", "bien"],
+    "popularity": 3,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "bestHours": {
+      "from": "05:15",
+      "to": "06:15"
+    },
+    "durationMinutes": 30,
+    "summary": "Ngọn hải đăng phía đông đảo.",
+    "description": "Ngọn hải đăng ở mũi phía đông đảo.",
+    "services": [],
+    "thingsToTry": ["Đón bình minh"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Hải đăng Lý Sơn",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "cho-huyen",
+    "name": "Chợ Huyện",
+    "island": "lon",
+    "lat": 15.3737555,
+    "lng": 109.1114814,
+    "themes": ["am-thuc"],
+    "popularity": 3,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "bestHours": {
+      "from": "06:00",
+      "to": "09:00"
+    },
+    "durationMinutes": 45,
+    "summary": "Chợ mua đặc sản và ăn sáng.",
+    "description": "Chợ để mua tỏi, hải sản và ăn sáng.",
+    "services": ["Ăn uống", "Mua sắm"],
+    "thingsToTry": ["Mua tỏi Lý Sơn", "Ăn gỏi tỏi và hải sản"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Chợ Huyện",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "dao-be",
+    "name": "Đảo Bé",
+    "island": "be",
+    "lat": 15.4298174,
+    "lng": 109.0819609,
+    "themes": ["bien", "thien-nhien"],
+    "popularity": 5,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "bestHours": {
+      "from": "07:00",
+      "to": "11:00"
+    },
+    "durationMinutes": 240,
+    "summary": "Đảo nhỏ với bãi tắm và nước trong.",
+    "description": "Đảo nhỏ phía tây bắc, đi tàu từ Đảo Lớn. Hợp để tắm biển và lặn ngắm san hô.",
+    "services": ["Thuê dụng cụ lặn", "Quán ăn"],
+    "thingsToTry": ["Tắm biển", "Lặn ngắm san hô"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Đảo Bé",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false
+  }
+]

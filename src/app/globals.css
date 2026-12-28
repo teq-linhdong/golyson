@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+/* Bảng màu: mục 13 của docs/design.md */
+@theme inline {
+  --color-page: #f7fefc;
+  --color-header: #e4faf4;
+  --color-header-ink: #0b3f2e;
+  --color-ink: #17453c;
+  --color-muted: #4c756a;
+  --color-link: #00805f;
+  --color-link-hover: #00694e;
+  --color-primary: #3be3b0;
+  --color-primary-ink: #04301f;
+  --color-selected: #b5f3dc;
+  --color-selected-ink: #053b2a;
+  --color-accent: #c0500f;
+  --color-line: #cdefe3;
+  --color-warning: #8a300a;
+  --color-danger: #a3300a;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}

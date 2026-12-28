@@ -1,0 +1,30 @@
+[
+  {
+    "id": "binh-minh-thoi-loi",
+    "name": "Đón mặt trời mọc ở cột cờ",
+    "tag": "Bình minh",
+    "note": "Đi sớm, khoảng 05:00",
+    "placeIds": ["nui-thoi-loi"]
+  },
+  {
+    "id": "hoang-hon-to-vo",
+    "name": "Ngắm hoàng hôn ở Cổng Tò Vò",
+    "tag": "Hoàng hôn",
+    "note": "Chiều muộn",
+    "placeIds": ["cong-to-vo"]
+  },
+  {
+    "id": "lan-san-ho",
+    "name": "Lặn ngắm san hô ở Đảo Bé",
+    "tag": "Biển",
+    "note": "Cần đi tàu sang Đảo Bé",
+    "placeIds": ["dao-be"]
+  },
+  {
+    "id": "goi-toi",
+    "name": "Ăn gỏi tỏi và hải sản",
+    "tag": "Ẩm thực",
+    "note": "Đặc sản của đảo tỏi",
+    "placeIds": ["cho-huyen"]
+  }
+]

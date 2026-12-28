@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+coverage/
+public/maplibre/
+playwright-report/
+test-results/
+.DS_Store
+.claude/settings.local.json

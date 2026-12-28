@@ -1,0 +1,77 @@
+{
+  "source": "Open-Meteo Historical Weather API, trung bình 2016–2025 tại 15.38, 109.12",
+  "months": [
+    {
+      "month": 1,
+      "maxTemp": 24,
+      "minTemp": 23,
+      "rainyDays": 18
+    },
+    {
+      "month": 2,
+      "maxTemp": 24,
+      "minTemp": 22,
+      "rainyDays": 11
+    },
+    {
+      "month": 3,
+      "maxTemp": 25,
+      "minTemp": 24,
+      "rainyDays": 6
+    },
+    {
+      "month": 4,
+      "maxTemp": 27,
+      "minTemp": 25,
+      "rainyDays": 5
+    },
+    {
+      "month": 5,
+      "maxTemp": 29,
+      "minTemp": 27,
+      "rainyDays": 8
+    },
+    {
+      "month": 6,
+      "maxTemp": 30,
+      "minTemp": 28,
+      "rainyDays": 5
+    },
+    {
+      "month": 7,
+      "maxTemp": 30,
+      "minTemp": 28,
+      "rainyDays": 10
+    },
+    {
+      "month": 8,
+      "maxTemp": 30,
+      "minTemp": 28,
+      "rainyDays": 9
+    },
+    {
+      "month": 9,
+      "maxTemp": 29,
+      "minTemp": 27,
+      "rainyDays": 19
+    },
+    {
+      "month": 10,
+      "maxTemp": 28,
+      "minTemp": 26,
+      "rainyDays": 26
+    },
+    {
+      "month": 11,
+      "maxTemp": 27,
+      "minTemp": 25,
+      "rainyDays": 24
+    },
+    {
+      "month": 12,
+      "maxTemp": 25,
+      "minTemp": 23,
+      "rainyDays": 25
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+'use client';
+
+import 'react-day-picker/style.css';
+
+import { useRouter } from 'next/navigation';
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { DayPicker } from 'react-day-picker';
+import { vi } from 'react-day-picker/locale';
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import type { FerryRoute, LodgingArea } from '@/lib/data/schema';
+import { addDays, formatDay, fromCalendarDate, toCalendarDate } from '@/lib/date/date';
+import { MAX_DAYS, paceLabels, themeLabels, tripQuery, type Trip } from '@/lib/trip/params';
+
+type Props = { today: string; ferries: FerryRoute[]; areas: LodgingArea[] };
+
+const chip =
+  'min-h-11 rounded-full border border-link text-sm aria-pressed:bg-selected aria-pressed:text-selected-ink';
+const field = 'min-h-12 rounded-xl border border-line bg-white px-3 font-normal';
+
+export function TripForm({ today, ferries, areas }: Props) {
+  const router = useRouter();
+  const [from, setFrom] = useState(() => addDays(today, 1));
+  const [to, setTo] = useState(() => addDays(today, 3));
+  const [open, setOpen] = useState<'from' | 'to' | null>(null);
+  const [themes, setThemes] = useState<Trip['themes']>([]);
+  const [pace, setPace] = useState<Trip['pace']>('vua');
+
+  const lastDay = (start: string) => addDays(start, MAX_DAYS - 1);
+
+  function pick(date: Date | undefined) {
+    if (!date) return;
+    const day = fromCalendarDate(date);
+    if (open === 'from') {
+      setFrom(day);
+      // Giữ ngày về hợp lệ: không trước ngày đi, không quá số ngày tối đa.
+      if (to < day) setTo(day);
+      else if (to > lastDay(day)) setTo(lastDay(day));
+    } else {
+      setTo(day);
+    }
+    setOpen(null);
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const query = tripQuery({
+      from,
+      to,
+      themes,
+      pace,
+      out: String(data.get('out') ?? ''),
+      back: String(data.get('back') ?? ''),
+      stay: String(data.get('stay') ?? ''),
+    });
+    router.push(`/lich-trinh?${query}`);
+  }
+
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-4 rounded-3xl bg-white p-5 md:p-7">
+      <div className="grid grid-cols-2 gap-3">
+        {(['from', 'to'] as const).map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-expanded={open === key}
+            onClick={() => setOpen(open === key ? null : key)}
+            className={`${field} py-2 text-left`}
+          >
+            <span className="block text-xs text-muted">
+              {key === 'from' ? 'Ngày đi' : 'Ngày về'}
+            </span>
+            <span className="font-semibold">{formatDay(key === 'from' ? from : to)}</span>
+          </button>
+        ))}
+      </div>
+      {open && (
+        <DayPicker
+          key={open}
+          mode="single"
+          locale={vi}
+          selected={toCalendarDate(open === 'from' ? from : to)}
+          defaultMonth={toCalendarDate(open === 'from' ? from : to)}
+          onSelect={pick}
+          disabled={
+            open === 'from'
+              ? { before: toCalendarDate(today) }
+              : { before: toCalendarDate(from), after: toCalendarDate(lastDay(from)) }
+          }
+          className="mx-auto"
+        />
+      )}
+      <Group title="Bạn thích gì? (chọn nhiều)">
+        <div className="flex flex-wrap gap-2">
+          {Object.entries(themeLabels).map(([key, label]) => {
+            const theme = key as keyof typeof themeLabels;
+            const on = themes.includes(theme);
+            return (
+              <button
+                key={theme}
+                type="button"
+                aria-pressed={on}
+                onClick={() =>
+                  setThemes(on ? themes.filter((t) => t !== theme) : [...themes, theme])
+                }
+                className={`${chip} px-4`}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </Group>
+      <Group title="Nhịp đi">
+        <div className="grid grid-cols-3 gap-2">
+          {Object.entries(paceLabels).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={pace === key}
+              onClick={() => setPace(key as Trip['pace'])}
+              className={`${chip} px-1 whitespace-nowrap`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </Group>
+      <div className="grid gap-3 md:grid-cols-2">
+        {ferries.map((route) => {
+          const out = route.id === 'sa-ky-ly-son';
+          return (
+            <Choice
+              key={route.id}
+              name={out ? 'out' : 'back'}
+              label={out ? 'Tàu ra đảo' : 'Tàu về'}
+              defaultValue={(out ? route.trips[0] : route.trips.at(-1))?.id}
+              options={route.trips.map((trip) => ({
+                value: trip.id,
+                label: `${trip.time}${route.verified ? '' : ' (mẫu)'}`,
+              }))}
+            />
+          );
+        })}
+      </div>
+      <Choice
+        name="stay"
+        label="Bạn ở khu nào?"
+        defaultValue={areas[0]?.id}
+        options={areas.map((area) => ({ value: area.id, label: area.name }))}
+      />
+      <button type="submit" className="min-h-13 rounded-2xl bg-primary font-bold text-primary-ink">
+        Tạo lịch trình
+      </button>
+    </form>
+  );
+}
+
+type ChoiceProps = {
+  name: string;
+  label: string;
+  defaultValue: string | undefined;
+  options: { value: string; label: string }[];
+};
+
+function Choice({ name, label, defaultValue, options }: ChoiceProps) {
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={name} className="text-sm font-semibold">
+        {label}
+      </label>
+      <Select name={name} defaultValue={defaultValue}>
+        <SelectTrigger id={name}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="mb-2 text-sm font-semibold">{title}</legend>
+      {children}
+    </fieldset>
+  );
+}

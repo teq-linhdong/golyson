@@ -1,0 +1,102 @@
+[
+  {
+    "id": "sa-ky-ly-son",
+    "name": "Sa Kỳ → Lý Sơn",
+    "durationMinutes": 40,
+    "validFrom": "2026-01-01",
+    "validTo": "2027-12-31",
+    "updatedAt": "2026-12-28",
+    "verified": false,
+    "trips": [
+      {
+        "id": "out-0800",
+        "time": "08:00"
+      },
+      {
+        "id": "out-1030",
+        "time": "10:30"
+      },
+      {
+        "id": "out-1200",
+        "time": "12:00"
+      },
+      {
+        "id": "out-1500",
+        "time": "15:00"
+      }
+    ]
+  },
+  {
+    "id": "ly-son-sa-ky",
+    "name": "Lý Sơn → Sa Kỳ",
+    "durationMinutes": 40,
+    "validFrom": "2026-01-01",
+    "validTo": "2027-12-31",
+    "updatedAt": "2026-12-28",
+    "verified": false,
+    "trips": [
+      {
+        "id": "back-0700",
+        "time": "07:00"
+      },
+      {
+        "id": "back-1000",
+        "time": "10:00"
+      },
+      {
+        "id": "back-1400",
+        "time": "14:00"
+      },
+      {
+        "id": "back-1600",
+        "time": "16:00"
+      }
+    ]
+  },
+  {
+    "id": "dao-lon-dao-be",
+    "name": "Đảo Lớn → Đảo Bé",
+    "durationMinutes": 15,
+    "validFrom": "2026-01-01",
+    "validTo": "2027-12-31",
+    "updatedAt": "2026-12-28",
+    "verified": false,
+    "trips": [
+      {
+        "id": "be-out-0700",
+        "time": "07:00"
+      },
+      {
+        "id": "be-out-0800",
+        "time": "08:00"
+      },
+      {
+        "id": "be-out-1400",
+        "time": "14:00"
+      }
+    ]
+  },
+  {
+    "id": "dao-be-dao-lon",
+    "name": "Đảo Bé → Đảo Lớn",
+    "durationMinutes": 15,
+    "validFrom": "2026-01-01",
+    "validTo": "2027-12-31",
+    "updatedAt": "2026-12-28",
+    "verified": false,
+    "trips": [
+      {
+        "id": "be-back-1100",
+        "time": "11:00"
+      },
+      {
+        "id": "be-back-1400",
+        "time": "14:00"
+      },
+      {
+        "id": "be-back-1600",
+        "time": "16:00"
+      }
+    ]
+  }
+]

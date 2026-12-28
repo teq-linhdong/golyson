@@ -28,7 +28,7 @@ type Props = {
 
 const chip =
   'min-h-11 rounded-full border border-link text-sm aria-pressed:bg-selected aria-pressed:text-selected-ink';
-const field = 'min-h-12 rounded-xl border border-line bg-white px-3 font-normal';
+const field = 'min-h-12 rounded-xl border border-line bg-card px-3 font-normal';
 
 export function TripForm({ today, ferries, areas, initial }: Props) {
   const router = useRouter();
@@ -72,7 +72,7 @@ export function TripForm({ today, ferries, areas, initial }: Props) {
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4 rounded-3xl bg-white p-5 md:p-7">
+    <form onSubmit={submit} className="flex flex-col gap-4 rounded-3xl bg-card p-5 md:p-7">
       <div className="grid grid-cols-2 gap-3">
         {(['from', 'to'] as const).map((key) => (
           <button
@@ -111,14 +111,14 @@ export function TripForm({ today, ferries, areas, initial }: Props) {
         <div className="flex flex-wrap gap-2">
           {Object.entries(themeLabels).map(([key, label]) => {
             const theme = key as keyof typeof themeLabels;
-            const on = themes.includes(theme);
+            const isSelected = themes.includes(theme);
             return (
               <button
                 key={theme}
                 type="button"
-                aria-pressed={on}
+                aria-pressed={isSelected}
                 onClick={() =>
-                  setThemes(on ? themes.filter((t) => t !== theme) : [...themes, theme])
+                  setThemes(isSelected ? themes.filter((t) => t !== theme) : [...themes, theme])
                 }
                 className={`${chip} px-4`}
               >
@@ -145,14 +145,14 @@ export function TripForm({ today, ferries, areas, initial }: Props) {
       </Group>
       <div className="grid gap-3 md:grid-cols-2">
         {ferries.map((route) => {
-          const out = route.id === 'sa-ky-ly-son';
-          const wanted = out ? initial?.out : initial?.back;
-          const fallback = out ? route.trips[0] : route.trips.at(-1);
+          const isOutbound = route.id === 'sa-ky-ly-son';
+          const wanted = isOutbound ? initial?.out : initial?.back;
+          const fallback = isOutbound ? route.trips[0] : route.trips.at(-1);
           return (
             <Choice
               key={route.id}
-              name={out ? 'out' : 'back'}
-              label={out ? 'Tàu ra đảo' : 'Tàu về'}
+              name={isOutbound ? 'out' : 'back'}
+              label={isOutbound ? 'Tàu ra đảo' : 'Tàu về'}
               defaultValue={(route.trips.find((trip) => trip.id === wanted) ?? fallback)?.id}
               options={route.trips.map((trip) => ({
                 value: trip.id,

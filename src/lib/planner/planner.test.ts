@@ -83,8 +83,8 @@ describe('ràng buộc bắt buộc', () => {
     const ctx = context({ dayCount: 3 });
     for (const day of schedules(many, ctx, generatePlan(many, [], ctx))) {
       for (const stop of day.stops) {
-        const overlaps = stop.start < toMinutes('13:00') && stop.end > toMinutes('11:30');
-        expect(overlaps).toBe(false);
+        const hasOverlap = stop.start < toMinutes('13:00') && stop.end > toMinutes('11:30');
+        expect(hasOverlap).toBe(false);
       }
     }
   });
@@ -158,6 +158,15 @@ describe('thứ tự ưu tiên', () => {
     for (const day of schedules(places, ctx, plan)) expect(allWarnings(day)).toEqual([]);
   });
 
+  test('nhiều ngày thì chia đều, không để trống ngày cuối', () => {
+    const places = many.slice(0, 10);
+    const ctx = context({ dayCount: 7, departure: toMinutes('16:00') });
+    const sizes = generatePlan(places, [], ctx).map((day) => day.length);
+    expect(sizes.reduce((sum, size) => sum + size, 0)).toBe(10);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(1);
+    expect(Math.max(...sizes)).toBeLessThanOrEqual(2);
+  });
+
   test('cùng đầu vào thì cùng kết quả', () => {
     expect(generatePlan([...many].reverse(), [], context())).toEqual(
       generatePlan(many, [], context()),
@@ -186,8 +195,8 @@ test('lịch đề xuất không còn chỗ đổi điểm nào để bớt đư
   const plan = generatePlan(places, [], ctx);
   const total = (next: string[][]) => {
     const days = schedules(places, ctx, next);
-    const broken = days.some((day) => allWarnings(day).some((w) => HARD_WARNINGS.includes(w)));
-    return broken ? Infinity : days.reduce((sum, day) => sum + day.travel, 0);
+    const isBroken = days.some((day) => allWarnings(day).some((w) => HARD_WARNINGS.includes(w)));
+    return isBroken ? Infinity : days.reduce((sum, day) => sum + day.travel, 0);
   };
   const best = total(plan);
   const ids = plan.flat();

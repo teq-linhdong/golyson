@@ -1,0 +1,1946 @@
+[
+  {
+    "id": "ly-son-pearl-island-hotel-resort-dao-ngoc-ly-son",
+    "name": "Ly Son Pearl Island Hotel & Resort (Đảo Ngọc Lý Sơn)",
+    "type": "resort",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0255 3879 888",
+    "website": "https://lysonpearlhotel.com",
+    "priceRange": "1.150.000 - 4.600.000 đ/phòng/đêm (theo vivulyson, không ghi năm)",
+    "amenities": [
+      "Hồ bơi vô cực",
+      "Bãi biển riêng",
+      "Nhà hàng",
+      "Quầy bar",
+      "Phòng hội nghị",
+      "Bãi đỗ xe"
+    ],
+    "summary": "Khu nghỉ dưỡng 4 sao ven biển, khoảng 85 phòng, có bể bơi vô cực và dải bãi biển riêng.",
+    "sources": [
+      "https://lysonpearlhotel.com/contact/",
+      "https://vivulyson.com/top-khach-san-4-sao-3-sao-ly-son",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "muong-thanh-holiday-ly-son",
+    "name": "Mường Thanh Holiday Lý Sơn",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0255 3867 333",
+    "website": "https://holidaylyson.muongthanh.com",
+    "priceRange": "900.000 - 1.550.000 đ/phòng/đêm (theo vivulyson, không ghi năm)",
+    "amenities": [
+      "Hồ bơi",
+      "Nhà hàng",
+      "Quầy bar",
+      "Cà phê",
+      "Phòng hội nghị",
+      "Gym",
+      "Spa",
+      "Karaoke"
+    ],
+    "summary": "Khách sạn 4 sao thuộc chuỗi Mường Thanh, đầy đủ dịch vụ cho cả nghỉ dưỡng và hội nghị.",
+    "sources": [
+      "https://vivulyson.com/top-khach-san-4-sao-3-sao-ly-son",
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hoang-sa-resort",
+    "name": "Hoàng Sa Resort",
+    "type": "resort",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0903 642 769",
+    "amenities": ["Vườn", "Hồ bơi", "Quầy bar", "Phục vụ phòng", "Lễ tân 24/7"],
+    "summary": "Khu nghỉ tại An Hải, phòng và ban công nhìn ra biển.",
+    "sources": [
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://kenhhomestay.com/khach-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hoang-sa-beach-healing-home",
+    "name": "Hoang Sa Beach Healing Home",
+    "type": "khac",
+    "island": "lon",
+    "priceRange": "Giá trung bình khoảng 2.268.000 đ (Traveloka, không ghi năm)",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú được các trang đặt phòng liệt kê riêng; chưa rõ có liên quan đến Hoàng Sa Resort hay không.",
+    "sources": [
+      "https://www.tripbtoz.com/en-US/hotel/vietnam/ly-son",
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-central-ly-son",
+    "name": "Khách sạn Central Lý Sơn",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Cầu cảng, Thôn Tây, An Vĩnh",
+    "phone": "0255 3867 979",
+    "amenities": [
+      "Wi-Fi miễn phí",
+      "Điều hòa",
+      "TV",
+      "Nhà hàng",
+      "Sân hiên",
+      "Lễ tân 24/7",
+      "Thuê xe"
+    ],
+    "summary": "Khách sạn 3 sao ở trung tâm gần cầu cảng, một số phòng hướng biển.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://thuonggiaonline.vn/top-9-dia-diem-luu-tru-cuc-chill-tai-ly-son-du-khach-khong-nen-bo-lo-post559079.html",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-bien-ngoc-ly-son",
+    "name": "Khách sạn Biển Ngọc Lý Sơn",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Đội 12, Thôn Đông, An Hải",
+    "phone": "0973 990 194",
+    "website": "https://www.facebook.com/khachsanbienngoclyson",
+    "priceRange": "Từ khoảng 400.000 đ/phòng/đêm (vivulyson, không ghi năm)",
+    "amenities": ["Nhà hàng", "Quầy bar", "Cà phê", "Sân hiên", "Vườn"],
+    "summary": "Khách sạn khoảng 14 phòng hướng biển, cách bãi biển chừng 150 m; còn được gọi là Biển Ngọc Homestay.",
+    "sources": [
+      "https://vivulyson.com/top-khach-san-4-sao-3-sao-ly-son",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://mytour.vn/khach-san/40361-khach-san-bien-ngoc-ly-son-bien-ngoc-ly-son-hotel.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-hiep-si",
+    "name": "Khách sạn Hiệp Sĩ",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Khu trung tâm cầu cảng, Thôn Tây, An Vĩnh",
+    "phone": "0255 3867 512",
+    "website": "https://hiepsihotellyson.com",
+    "priceRange": "Từ khoảng 350.000 đ/phòng/đêm (vivulyson, không ghi năm)",
+    "amenities": ["Dọn phòng hằng ngày", "Phục vụ ăn uống", "Tư vấn tham quan"],
+    "summary": "Khách sạn ngay khu cầu cảng, khoảng 19 phòng, có hỗ trợ ăn uống và đi lại.",
+    "sources": [
+      "https://vivulyson.com/top-khach-san-4-sao-3-sao-ly-son",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-gia-thinh",
+    "name": "Khách sạn Gia Thịnh",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0984 488 752",
+    "priceRange": "Từ khoảng 290.000 đ/phòng/đêm (vivulyson, không ghi năm)",
+    "amenities": ["Nhà hàng", "Quầy bar", "Phòng tập", "Vườn", "Đón khách tại bến"],
+    "summary": "Khách sạn 3 sao gần cầu cảng, có phòng nhìn ra biển.",
+    "sources": [
+      "https://vivulyson.com/top-khach-san-4-sao-3-sao-ly-son",
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://kenhhomestay.com/khach-san-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-hoang-nguyen",
+    "name": "Khách sạn Hoàng Nguyên",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "090 185 85 09",
+    "website": "https://www.facebook.com/Khachsanhoangnguyen1",
+    "priceRange": "350.000 - 500.000 đ/phòng/đêm (vivulyson, không ghi năm)",
+    "amenities": ["View biển", "Cho thuê xe máy", "Đưa đón"],
+    "summary": "Khách sạn có phòng view biển, hỗ trợ đặt quán ăn và đưa đón; một số trang ghi là nhà nghỉ.",
+    "sources": [
+      "https://vivulyson.com/top-khach-san-4-sao-3-sao-ly-son",
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-hung-thinh",
+    "name": "Khách sạn Hưng Thịnh",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0374 776 367",
+    "amenities": ["Ban công"],
+    "summary": "Khách sạn gần cảng Bến Đình, phòng có ban công nhìn biển, núi hoặc phố.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-phuc-hau",
+    "name": "Khách sạn Phúc Hậu",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0981 979 815",
+    "priceRange": "Giá trung bình khoảng 219.000 đ (Traveloka, không ghi năm)",
+    "amenities": ["Wi-Fi", "Điều hòa", "TV", "Thuê xe máy, ô tô", "Phục vụ ăn uống"],
+    "summary": "Khách sạn có phòng nhìn biển hoặc núi, hỗ trợ thuê xe và ăn uống.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-thien-tri",
+    "name": "Khách sạn Thiên Trí",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0934 987 687",
+    "amenities": ["Wi-Fi miễn phí", "Bếp chung", "Giặt ủi", "Đón sân bay/bến", "Ban công"],
+    "summary": "Cơ sở có bếp và phòng sinh hoạt chung, phòng có ban công.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-phu-sy",
+    "name": "Khách sạn Phú Sỹ",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0905 205 669",
+    "amenities": [],
+    "summary": "Khách sạn ở thôn Đông, An Vĩnh, có đặt phòng qua Booking.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-hoang-thong",
+    "name": "Khách sạn Hoàng Thông",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0974 577 114",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú khu Bến Đình, có nơi ghi là nhà nghỉ; các nguồn ghi thôn Đông hoặc thôn Tây.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-ly-son",
+    "name": "Khách sạn Lý Sơn",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Cầu cảng, Thôn Tây, An Vĩnh",
+    "phone": "0255 3867 888",
+    "priceRange": "Từ 400.000 đ/đêm (kenhhomestay, không ghi năm)",
+    "amenities": ["Nhà hàng"],
+    "summary": "Khách sạn nhỏ gần cầu cảng và chợ đêm, có nhà hàng.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://kenhhomestay.com/khach-san-ly-son/",
+      "https://dulichbui.org/quang-ngai/ly-son/khach-san"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-dai-duong",
+    "name": "Khách sạn Đại Dương",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Cầu cảng, Thôn Tây, An Vĩnh",
+    "phone": "0977 205 818",
+    "amenities": [
+      "Điều hòa",
+      "Phòng tắm riêng",
+      "TV",
+      "Minibar",
+      "Nhà hàng",
+      "Wi-Fi miễn phí",
+      "Lễ tân 24/7"
+    ],
+    "summary": "Khách sạn kiêm nhà nghỉ - cà phê ngay cầu cảng, khoảng 34 phòng, có nhà hàng hải sản.",
+    "sources": [
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://kenhhomestay.com/khach-san-ly-son/",
+      "https://dulichbui.org/quang-ngai/ly-son/khach-san"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-song-binh",
+    "name": "Khách sạn Song Bình",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0989 928 994",
+    "amenities": ["View biển"],
+    "summary": "Khách sạn hướng biển ở An Hải, khoảng 14 phòng.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/",
+      "https://vivulyson.com/nha-nghi-o-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-thu-thanh",
+    "name": "Khách sạn Thu Thành",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0984 996 672",
+    "amenities": [],
+    "summary": "Cơ sở ở thôn Đông, được liệt kê là khách sạn, nhà nghỉ hoặc homestay tùy trang.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-tuong-vi",
+    "name": "Khách sạn Tường Vi",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "094 760 08 30",
+    "amenities": [],
+    "summary": "Cơ sở nhỏ ở An Vĩnh, có nơi ghi là nhà nghỉ hoặc homestay.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-hoang-gia",
+    "name": "Khách sạn Hoàng Gia",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0397 748 079",
+    "priceRange": "Giá trung bình khoảng 311.000 đ (Traveloka, không ghi năm)",
+    "amenities": [],
+    "summary": "Khách sạn ở thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-binh-yen",
+    "name": "Khách sạn Bình Yên",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Cầu cảng, Thôn Tây, An Vĩnh",
+    "phone": "0901 950 900",
+    "amenities": [],
+    "summary": "Cơ sở ngay cầu cảng, nhiều trang ghi là nhà nghỉ.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-trang-thu",
+    "name": "Khách sạn Trang Thư",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0945 589 144",
+    "priceRange": "450.000 đ/đêm (phuot3mien, không ghi năm)",
+    "amenities": ["View biển"],
+    "summary": "Khách sạn có phòng đôi hai giường nhìn ra biển.",
+    "sources": ["https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"],
+    "verified": false
+  },
+  {
+    "id": "khach-san-khai-hoan",
+    "name": "Khách sạn Khải Hoàn",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0933 919 176",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú ở thôn Tây, chỉ thấy trong danh sách năm 2017.",
+    "sources": [
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khach-san-thanh-an",
+    "name": "Khách sạn Thành An",
+    "type": "khach-san",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0982 200 495",
+    "amenities": [],
+    "summary": "Cơ sở ở An Vĩnh, có nơi ghi là nhà nghỉ.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dinh-sa-ly-son-hotel",
+    "name": "Định Sa Lý Sơn Hotel",
+    "type": "khach-san",
+    "island": "lon",
+    "priceRange": "Giá trung bình khoảng 222.000 đ (Traveloka, không ghi năm)",
+    "amenities": [],
+    "summary": "Khách sạn được các trang đặt phòng quốc tế liệt kê.",
+    "sources": [
+      "https://www.tripbtoz.com/en-US/hotel/vietnam/ly-son",
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "an-duyen-hotel",
+    "name": "An Duyên Hotel",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "An Vĩnh",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú ở An Vĩnh, còn được ghi là nhà nghỉ An Duyên.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://www.tripbtoz.com/en-US/hotel/vietnam/ly-son",
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "thanh-cong-hotel",
+    "name": "Thành Công Hotel",
+    "type": "khach-san",
+    "island": "lon",
+    "amenities": [],
+    "summary": "Khách sạn có tên trên Traveloka, chưa rõ địa chỉ chi tiết.",
+    "sources": [
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-ly-tri",
+    "name": "Nhà nghỉ Lý Trí",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Khu cầu cảng, Thôn Tây, An Vĩnh",
+    "phone": "0961 292 279",
+    "priceRange": "300.000 - 450.000 đ/đêm (kenhhomestay, không ghi năm)",
+    "amenities": ["Điều hòa", "Truyền hình cáp", "Nước nóng", "Wi-Fi miễn phí"],
+    "summary": "Nhà nghỉ cách bến tàu khoảng 1 km, gần chợ đêm.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-hoa-bien",
+    "name": "Nhà nghỉ Hoa Biển",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Đội 16, Thôn Đông, An Hải",
+    "phone": "0983 867 522",
+    "priceRange": "Phòng đôi 200.000 đ, phòng đơn 150.000 đ (danh sách 2017)",
+    "amenities": ["Nhà hàng", "Sát biển"],
+    "summary": "Nhà hàng kết hợp nhà nghỉ nằm sát mép biển.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/",
+      "https://dulichbui.org/quang-ngai/ly-son/khach-san"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-quang-vinh",
+    "name": "Nhà nghỉ Quang Vinh",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Hải",
+    "phone": "0867 525 286",
+    "amenities": ["View biển"],
+    "summary": "Nhà nghỉ ven biển, phòng có cửa sổ hướng biển (nguồn khác ghi thôn Đông).",
+    "sources": [
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thanh-phat",
+    "name": "Nhà nghỉ Thành Phát",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0988 628 416",
+    "amenities": ["Phục vụ ăn uống"],
+    "summary": "Nhà hàng kiêm nhà nghỉ tại An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-ben-bo",
+    "name": "Nhà nghỉ Bến Bờ",
+    "type": "nha-nghi",
+    "island": "lon",
+    "phone": "0255 3867 522",
+    "amenities": [],
+    "summary": "Nhà nghỉ cách cầu cảng khoảng 2 km.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichbui.org/quang-ngai/ly-son/khach-san",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thuy-thach",
+    "name": "Nhà nghỉ Thủy Thạch",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0255 3867 321",
+    "amenities": ["View biển", "Phục vụ ăn uống"],
+    "summary": "Nhà nghỉ rộng rãi gần biển.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://dulichbui.org/quang-ngai/ly-son/khach-san"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thanh-chau",
+    "name": "Nhà nghỉ Thanh Châu",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0901 164 377",
+    "amenities": ["Wi-Fi miễn phí"],
+    "summary": "Nhà nghỉ nhiều loại phòng, nhìn ra đảo.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-binh-tam",
+    "name": "Nhà nghỉ Bình Tâm",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0977 698 681",
+    "priceRange": "Đơn 200.000 đ, đôi 300.000 đ/ngày (không ghi năm)",
+    "amenities": ["Sân thượng", "Thuê xe máy"],
+    "summary": "Nhà nghỉ có sân thượng ngắm bình minh, hoàng hôn.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-vien-dong",
+    "name": "Nhà nghỉ Viễn Đông",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0977 405 507",
+    "amenities": ["Nhà hàng"],
+    "summary": "Nhà hàng kết hợp nhà nghỉ ở An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichbui.org/quang-ngai/ly-son/khach-san",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-cam-thanh",
+    "name": "Nhà nghỉ Cẩm Thành",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0987 144 277",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-loc-quy",
+    "name": "Nhà nghỉ Lộc Quý",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0975 919 800",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thanh-tran",
+    "name": "Nhà nghỉ Thanh Trân",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "An Vĩnh",
+    "phone": "0977 817 129",
+    "amenities": [],
+    "summary": "Nhà nghỉ giá rẻ ở An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-loc-an",
+    "name": "Nhà nghỉ Lộc An",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0255 3879 898",
+    "amenities": [],
+    "summary": "Nhà nghỉ ở đội 3, thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://www.booking.com/accommodation/city/vn/ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-cat-tuong",
+    "name": "Nhà nghỉ Cát Tường",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải (cạnh bãi tắm Hang Câu)",
+    "phone": "055 3867 999",
+    "amenities": [],
+    "summary": "Nhà nghỉ cạnh bãi tắm Hang Câu; có nguồn khác ghi số di động 0983 017 000.",
+    "sources": [
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/",
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-my-chau",
+    "name": "Nhà nghỉ Mỹ Châu",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0374 229 853",
+    "amenities": [],
+    "summary": "Cơ sở ở thôn Đông, có nơi ghi là homestay.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-tuyet-linh",
+    "name": "Nhà nghỉ Tuyết Linh",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0978 706 364",
+    "amenities": ["Điều hòa", "Tủ lạnh mini", "TV"],
+    "summary": "Nhà nghỉ bốn tầng.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-minh-thanh",
+    "name": "Nhà nghỉ Minh Thành",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "097 2605 035",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Đông, An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thanh-dat",
+    "name": "Nhà nghỉ Thành Đạt",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0989 111 542",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-huong-cang",
+    "name": "Nhà nghỉ Hương Cảng",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Cầu cảng, An Vĩnh",
+    "phone": "097 8412 261",
+    "amenities": ["Ban công view biển"],
+    "summary": "Nhà nghỉ cách cầu cảng khoảng 200 m.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thanh-y",
+    "name": "Nhà nghỉ Thành Ý",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "090 513 81 89",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-nhu-y",
+    "name": "Nhà nghỉ Như Ý",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0255 3867 209",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-le-loi",
+    "name": "Nhà nghỉ Lê Lợi",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0978 775 448",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Đông, An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-anh-duong",
+    "name": "Nhà nghỉ Ánh Dương",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0945 590 135",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Đông, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-bien-xanh",
+    "name": "Nhà nghỉ Biển Xanh",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0386 324 843",
+    "amenities": [],
+    "summary": "Cơ sở ở thôn Đông; có thể là Biển Xanh Homestay trên Booking.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thanh-loi",
+    "name": "Nhà nghỉ Thành Lợi",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Cầu cảng, An Vĩnh",
+    "phone": "0255 3867 230",
+    "amenities": [],
+    "summary": "Nhà nghỉ cách cầu cảng khoảng 30 m, gần chợ hải sản.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-cong-doan",
+    "name": "Nhà nghỉ Công Đoàn",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0255 3862 777",
+    "amenities": ["Vườn"],
+    "summary": "Nhà nghỉ có vườn rộng, hợp đoàn đông; một nguồn ghi thôn Tây.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/",
+      "https://vivulyson.com/nha-nghi-o-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-phuoc-loc",
+    "name": "Nhà nghỉ Phước Lộc",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0398 874 224",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Đông, An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-sao-mai",
+    "name": "Nhà nghỉ Sao Mai",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0963 427 377",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-kim-ngan",
+    "name": "Nhà nghỉ Kim Ngân",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0255 6557 999",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-tan-tien",
+    "name": "Nhà nghỉ Tân Tiến",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0389 713 614",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-my-linh",
+    "name": "Nhà nghỉ Mỹ Linh",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0255 3867 262",
+    "amenities": [],
+    "summary": "Nhà nghỉ gần cầu cảng.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichbui.org/quang-ngai/ly-son/khach-san",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-binh-minh",
+    "name": "Nhà nghỉ Bình Minh",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0984 390 650",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-vo-gia-vo-gia-homestay",
+    "name": "Nhà nghỉ Võ Gia (Võ Gia Homestay)",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0987 941 914",
+    "amenities": ["View biển", "Vườn"],
+    "summary": "Phòng sạch, thoáng, nhìn ra biển và vườn; chủ nhà bán tỏi Lý Sơn.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-phuong-thanh",
+    "name": "Nhà nghỉ Phương Thanh",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0356 928 780",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Đông, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-hoang-sa",
+    "name": "Nhà nghỉ Hoàng Sa",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0869 232 455",
+    "amenities": [],
+    "summary": "Nhà nghỉ tại An Hải; chưa rõ có liên quan đến Hoàng Sa Resort.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-tien-tri-thon-tay-tien-tri-02",
+    "name": "Nhà nghỉ Tiên Tri (thôn Tây, Tiên Tri 02)",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0975 921 012",
+    "amenities": [],
+    "summary": "Cơ sở ở thôn Tây, còn được ghi là Homestay Tiên Tri.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-tien-tri-thon-dong",
+    "name": "Nhà nghỉ Tiên Tri (thôn Đông)",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "097 3633 413",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-loc-thinh",
+    "name": "Nhà nghỉ Lộc Thịnh",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0988 455 750",
+    "priceRange": "200.000 - 300.000 đ/người/đêm (không ghi năm)",
+    "amenities": [],
+    "summary": "Nhà nghỉ trung tâm, một số trang gọi là Thịnh Lộc; gần Hang Câu và núi Thới Lới.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html",
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thuyen-bien",
+    "name": "Nhà nghỉ Thuyền & Biển",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0949 701 573",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/",
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-dai-hang",
+    "name": "Nhà nghỉ Đại Hằng",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0972 177 174",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": [
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/",
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-kim-phuong",
+    "name": "Nhà nghỉ Kim Phương",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0394 959 698",
+    "amenities": [],
+    "summary": "Cơ sở ở thôn Đông, còn được ghi là Kim Phượng.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-hoa-dong",
+    "name": "Nhà nghỉ Hoa Đông",
+    "type": "nha-nghi",
+    "island": "lon",
+    "phone": "0935 441 771",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Lý Sơn.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-van-ngoc",
+    "name": "Nhà nghỉ Văn Ngọc",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0377 197 915",
+    "priceRange": "99.000 đ/phòng (vivulyson, không ghi năm)",
+    "amenities": ["Thuê xe", "Hỗ trợ nấu ăn"],
+    "summary": "Nhà nghỉ gần biển, hỗ trợ nấu hải sản.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-minh-tam",
+    "name": "Nhà nghỉ Minh Tâm",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "098 370 18 33",
+    "priceRange": "Đơn 200.000 đ, đôi 300.000 đ/ngày (không ghi năm)",
+    "amenities": ["Điều hòa", "View biển", "Nấu ăn theo yêu cầu"],
+    "summary": "Nhà nghỉ gần cầu cảng, có phòng hướng biển.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-hong-quang",
+    "name": "Nhà nghỉ Hồng Quang",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "091 7260 663",
+    "amenities": ["Thuê xe máy"],
+    "summary": "Nhà nghỉ trung tâm, thiết kế hiện đại.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-ly-thien",
+    "name": "Nhà nghỉ Lý Thiện",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0906 569 293",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-thuan-phat",
+    "name": "Nhà nghỉ Thuận Phát",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "nha-nghi-phat-thinh",
+    "name": "Nhà nghỉ Phát Thịnh",
+    "type": "nha-nghi",
+    "island": "lon",
+    "address": "Cầu cảng, An Vĩnh",
+    "phone": "0255 3867 897",
+    "amenities": [],
+    "summary": "Cơ sở lưu trú bình dân tại Cầu cảng, An Vĩnh.",
+    "sources": ["https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"],
+    "verified": false
+  },
+  {
+    "id": "homestay-chi-ty",
+    "name": "Homestay Chị Tý",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0984 437 864",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-quynh-anh",
+    "name": "Homestay Quỳnh Anh",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0399 353 868",
+    "amenities": [],
+    "summary": "Cơ sở trung tâm, gần quán ăn; có nơi ghi là nhà nghỉ hoặc khách sạn.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-tan-hop",
+    "name": "Homestay Tấn Hợp",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0982 801 140",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "ut-quyen-homestay",
+    "name": "Út Quyên Homestay",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0972 731 149",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Tây, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "anh-minh-homestay",
+    "name": "Anh Minh Homestay",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0388 462 488",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-chi-huong",
+    "name": "Homestay Chị Hường",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0392 662 772",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Tây, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-my-hanh-chi-hanh",
+    "name": "Homestay Mỹ Hạnh (Chị Hạnh)",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0365 244 244",
+    "priceRange": "50.000 đ/người/ngày (không ghi năm)",
+    "amenities": ["Điều hòa", "Quạt", "Wi-Fi"],
+    "summary": "Homestay trong hẻm gần đình làng An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-loan-anh",
+    "name": "Homestay Loan Anh",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Đội 5, Thôn Tây, An Vĩnh",
+    "phone": "0392 846 680",
+    "priceRange": "250.000 đ/phòng (không ghi năm)",
+    "amenities": ["Điều hòa", "Bếp chung", "Giặt ủi", "Thuê xe máy", "Đặt vé tàu"],
+    "summary": "Homestay gần chợ hải sản, có bếp chung.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-anh-hai-nhut",
+    "name": "Homestay Anh Hai Nhựt",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "0989 462 616",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-chi-lien",
+    "name": "Homestay Chị Liên",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0353 825 286",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-chu-loi",
+    "name": "Homestay Chú Lợi",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0364 033 081",
+    "priceRange": "Từ 50.000 đ/người/đêm (không ghi năm)",
+    "amenities": ["Điều hòa", "Giặt miễn phí", "Thuê xe máy", "Nấu ăn theo yêu cầu"],
+    "summary": "Homestay kiểu gia đình, chủ nhà nhận nấu ăn; có nguồn ghi tên Chú Chơn hoặc Anh Lợi với số trùng.",
+    "sources": [
+      "https://halotravel.vn/homestay-ly-son/",
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://thuonggiaonline.vn/top-9-dia-diem-luu-tru-cuc-chill-tai-ly-son-du-khach-khong-nen-bo-lo-post559079.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-nhat-thanh",
+    "name": "Homestay Nhật Thanh",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "093 258 64 14",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-thanh-tra",
+    "name": "Homestay Thanh Trà",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0962 882 929",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-son-nhan-anh-nhan",
+    "name": "Homestay Sơn Nhân (Anh Nhân)",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0377 573 395",
+    "priceRange": "Từ 150.000 đ/đêm (halotravel, không ghi năm)",
+    "amenities": ["Điều hòa", "Sân BBQ", "Đặt cơm", "Mua vé tàu hộ"],
+    "summary": "Homestay có sân tổ chức nướng BBQ.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://halotravel.vn/homestay-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-cao-canh",
+    "name": "Homestay Cao Cảnh",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "098 330 98 37",
+    "priceRange": "150.000 - 200.000 đ/đêm (không ghi năm)",
+    "amenities": ["Điều hòa", "Quạt", "Khu giặt phơi", "Thuê xe máy"],
+    "summary": "Homestay phòng giường tầng, trang trí tranh tường; còn viết là Cao Canh.",
+    "sources": [
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html",
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://halotravel.vn/homestay-ly-son/",
+      "https://motogo.vn/homestay-ly-son-quang-ngai/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-chi-phung-my-phung",
+    "name": "Homestay Chị Phụng (Mỹ Phụng)",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0352 053 532",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-hong-phuc",
+    "name": "Homestay Hồng Phúc",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0984 084 217",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Tây, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "ly-son-homestay-duong-van-minh",
+    "name": "Lý Sơn Homestay (Dương Văn Minh)",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "phone": "096 508 97 12",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://trangdulichblog.wordpress.com/2017/10/14/danh-sach-khach-san-nha-hang-o-dao-ly-son/",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-dang-quang-lenh",
+    "name": "Homestay Đặng Quang Lệnh",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0389 327 167",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Tây, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-hoa-an",
+    "name": "Homestay Hoa An",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0384 202 816",
+    "amenities": [],
+    "summary": "Cơ sở ở thôn Đông, còn ghi là Hòa An.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-son-cu",
+    "name": "Homestay Sơn Cử",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0784 581 668",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-co-huong",
+    "name": "Homestay Cô Hường",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "minh-homestay",
+    "name": "Minh Homestay",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Hải",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Hải.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nhat-sanh-homestay",
+    "name": "Nhật Sanh Homestay",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0365 322 489",
+    "priceRange": "Từ 100.000 đ/đêm (phuot3mien, không ghi năm)",
+    "amenities": ["Thuê xe máy", "Đặt cơm"],
+    "summary": "Homestay gần biển.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-phan-thanh-chi",
+    "name": "Homestay Phan Thanh Chí",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0363 561 902",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Tây, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-van-loi",
+    "name": "Homestay Văn Lợi",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0966 228 650",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Tây, An Vĩnh.",
+    "sources": ["https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp"],
+    "verified": false
+  },
+  {
+    "id": "homestay-dinh-sau",
+    "name": "Homestay Định Sau",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0903 042 206",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Tây, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-chi-nga",
+    "name": "Homestay Chị Nga",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh",
+    "phone": "0349 115 947",
+    "amenities": [],
+    "summary": "Homestay tại Thôn Đông, An Vĩnh.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-hang-cau",
+    "name": "Homestay Hang Câu",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Dưới chân núi Thới Lới",
+    "phone": "0914 011 999",
+    "amenities": ["Lặn ngắm san hô", "Kayak", "Thuê lều"],
+    "summary": "Phòng mái dốc cho 5-6 người, gần bãi Hang Câu, ngắm được bình minh và hoàng hôn.",
+    "sources": [
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html",
+      "https://halotravel.vn/homestay-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "forever-s-house",
+    "name": "Forever's House",
+    "type": "homestay",
+    "island": "lon",
+    "address": "KDC 4, Bến Đình, An Vĩnh",
+    "phone": "0983 017 000",
+    "priceRange": "Nguyên căn 1.000.000 đ/đêm (không ghi năm)",
+    "amenities": ["Bếp", "Wi-Fi", "Điều hòa", "Thuê xe", "Đặt vé tàu", "Tour câu đêm"],
+    "summary": "Nhà nguyên căn cho nhóm đông (tới khoảng 20 khách).",
+    "sources": [
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bep-s-house",
+    "name": "Bếp's House",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh",
+    "phone": "0975 811 117",
+    "priceRange": "150.000 đ/người; phòng đôi 400.000 đ; nguyên căn 1.800.000 đ/đêm (không ghi năm)",
+    "amenities": ["Bếp chung", "Sân BBQ", "Đặt vé tàu"],
+    "summary": "Homestay trẻ trung, nhiều góc chụp ảnh, có thể thuê nguyên căn.",
+    "sources": [
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html",
+      "https://thuonggiaonline.vn/top-9-dia-diem-luu-tru-cuc-chill-tai-ly-son-du-khach-khong-nen-bo-lo-post559079.html",
+      "https://2trip.vn/toplist/homestay-ly-son-quang-ngai"
+    ],
+    "verified": false
+  },
+  {
+    "id": "beecolodge",
+    "name": "BeEcolodge",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Số 10, Thôn Tây, An Vĩnh",
+    "phone": "0782 277 540",
+    "priceRange": "200.000 - 600.000 đ/đêm (2trip, không ghi năm)",
+    "amenities": ["Bungalow", "Phòng dorm", "BBQ", "Quầy bar"],
+    "summary": "Các chòi bungalow sát biển; một số trang lại ghi cơ sở nằm ở Đảo Bé, nên xác nhận vị trí trước khi đặt.",
+    "sources": [
+      "https://halotravel.vn/homestay-ly-son/",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html",
+      "https://thuonggiaonline.vn/top-9-dia-diem-luu-tru-cuc-chill-tai-ly-son-du-khach-khong-nen-bo-lo-post559079.html",
+      "https://2trip.vn/toplist/homestay-ly-son-quang-ngai"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-co-thuan-chi-thuan",
+    "name": "Homestay Cô Thuần (Chị Thuần)",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Gần cảng Lý Sơn, KDC số 5, An Vĩnh",
+    "phone": "0379 647 871",
+    "amenities": ["Phục vụ bữa ăn", "Đặt vé tàu"],
+    "summary": "Phòng rộng cho nhóm, hỗ trợ mua hải sản và vé tàu.",
+    "sources": [
+      "https://thuonggiaonline.vn/top-9-dia-diem-luu-tru-cuc-chill-tai-ly-son-du-khach-khong-nen-bo-lo-post559079.html",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-co-tham",
+    "name": "Homestay Cô Thắm",
+    "type": "homestay",
+    "island": "lon",
+    "amenities": [],
+    "summary": "Chỉ thấy tên trong một danh sách cũ.",
+    "sources": ["https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"],
+    "verified": false
+  },
+  {
+    "id": "homestay-chu-nhon-chi-anh",
+    "name": "Homestay Chú Nhơn (Chị Anh)",
+    "type": "homestay",
+    "island": "lon",
+    "amenities": [],
+    "summary": "Chỉ thấy tên trong một danh sách cũ.",
+    "sources": ["https://phuot3mien.com/nha-nghi-va-homestay-o-dao-ly-son.html"],
+    "verified": false
+  },
+  {
+    "id": "homestay-dai-nghia",
+    "name": "Homestay Đại Nghĩa",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Gần cảng Bến Đình, Thôn Đông",
+    "amenities": ["Bếp nhỏ", "Bồn tắm nước nóng", "Spa", "Đưa đón"],
+    "summary": "Căn hộ dịch vụ có bếp nhỏ, gần cảng.",
+    "sources": [
+      "https://www.booking.com/accommodation/city/vn/ly-son.html",
+      "https://www.agoda.com/homestay-dai-nghia-dao-ly-son/hotel/ly-son-vn.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "mom-s-house-ly-son",
+    "name": "Mom's House Lý Sơn",
+    "type": "homestay",
+    "island": "lon",
+    "address": "Thôn Đông An Hải",
+    "amenities": ["Vườn", "Sân tennis", "Phòng gia đình"],
+    "summary": "Cơ sở có phòng gia đình nhìn biển hoặc núi.",
+    "sources": ["https://www.booking.com/accommodation/city/vn/ly-son.html"],
+    "verified": false
+  },
+  {
+    "id": "em-em-homestay",
+    "name": "Êm Êm Homestay",
+    "type": "homestay",
+    "island": "lon",
+    "amenities": [],
+    "summary": "Homestay được liệt kê trên Booking và Traveloka.",
+    "sources": [
+      "https://www.booking.com/accommodation/city/vn/ly-son.html",
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "biet-thu-villa-thao-vy",
+    "name": "Biệt thự Villa Thảo Vy",
+    "type": "khac",
+    "island": "lon",
+    "amenities": [],
+    "summary": "Biệt thự cho thuê được liệt kê trên Booking.",
+    "sources": ["https://www.booking.com/accommodation/city/vn/ly-son.html"],
+    "verified": false
+  },
+  {
+    "id": "chau-oanh-homestay",
+    "name": "Châu Oanh Homestay",
+    "type": "homestay",
+    "island": "lon",
+    "amenities": [],
+    "summary": "Homestay được liệt kê trên Agoda.",
+    "sources": ["https://www.agoda.com/en-za/city/ly-son-vn.html"],
+    "verified": false
+  },
+  {
+    "id": "xuan-mai-homestay",
+    "name": "Xuân Mai Homestay",
+    "type": "homestay",
+    "island": "lon",
+    "amenities": [],
+    "summary": "Homestay được liệt kê trên Agoda.",
+    "sources": ["https://www.agoda.com/en-za/city/ly-son-vn.html"],
+    "verified": false
+  },
+  {
+    "id": "hai-yen-bungalow",
+    "name": "Hai Yen Bungalow",
+    "type": "khac",
+    "island": "lon",
+    "amenities": [],
+    "summary": "Bungalow được liệt kê trên Traveloka.",
+    "sources": [
+      "https://www.traveloka.com/vi-vn/hotel/vietnam/landmark/ly-son-island-91506926974629"
+    ],
+    "verified": false
+  },
+  {
+    "id": "ly-son-bungalow-hostel",
+    "name": "Lý Sơn Bungalow Hostel",
+    "type": "homestay",
+    "island": "be",
+    "address": "Thôn Bắc, An Bình",
+    "phone": "0981 749 535",
+    "priceRange": "Khoảng 200.000 đ/đêm (không ghi năm)",
+    "amenities": ["Bungalow", "Thuê lều", "Lặn ngắm san hô", "SUP"],
+    "summary": "Bungalow và nhà sàn sát biển ở Đảo Bé, gần Hòn Đụn và bãi đá Bàng Thang.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://2trip.vn/toplist/homestay-ly-son-quang-ngai",
+      "https://thuonggiaonline.vn/top-9-dia-diem-luu-tru-cuc-chill-tai-ly-son-du-khach-khong-nen-bo-lo-post559079.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-gio-bien",
+    "name": "Homestay Gió Biển",
+    "type": "homestay",
+    "island": "be",
+    "address": "Đảo Bé, An Bình",
+    "phone": "0372 239 290",
+    "priceRange": "50.000 - 180.000 đ tùy nguồn (không ghi năm)",
+    "amenities": [
+      "Điều hòa",
+      "Cắm trại",
+      "BBQ, lửa trại",
+      "Áo phao và kính lặn miễn phí",
+      "Xe đạp"
+    ],
+    "summary": "Homestay kiêm cắm trại bãi biển; nguồn khác ghi số 0888 920 107.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://2trip.vn/toplist/homestay-ly-son-quang-ngai",
+      "https://vivulyson.com/nha-nghi-o-ly-son",
+      "https://motogo.vn/homestay-ly-son-quang-ngai/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "athena-camping-homestay",
+    "name": "Athena Camping Homestay",
+    "type": "homestay",
+    "island": "be",
+    "address": "Đảo Bé, An Bình",
+    "priceRange": "120.000 - 400.000 đ (không ghi năm)",
+    "amenities": ["Nhà cây", "Thuê lều", "Phục vụ bữa ăn", "Xe điện", "Thuyền thúng"],
+    "summary": "Nhà trên cây và lều cắm trại bên biển.",
+    "sources": [
+      "https://2trip.vn/toplist/homestay-ly-son-quang-ngai",
+      "https://halotravel.vn/homestay-ly-son/",
+      "https://motogo.vn/homestay-ly-son-quang-ngai/",
+      "https://vivulyson.com/nha-nghi-o-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "alabin-homestay",
+    "name": "Alabin Homestay",
+    "type": "homestay",
+    "island": "be",
+    "address": "Đảo Bé, An Bình",
+    "priceRange": "120.000 - 150.000 đ/đêm; nhà gia đình 1.000.000 đ (không ghi năm)",
+    "amenities": ["Nước nóng", "Tủ lạnh", "TV", "BBQ", "Câu cá đêm"],
+    "summary": "Chòi gỗ và nhà gia đình, lưng tựa núi mặt hướng biển.",
+    "sources": [
+      "https://halotravel.vn/homestay-ly-son/",
+      "https://motogo.vn/homestay-ly-son-quang-ngai/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-nhu-hang",
+    "name": "Homestay Như Hằng",
+    "type": "homestay",
+    "island": "be",
+    "address": "Đảo Bé",
+    "phone": "0389 857 012",
+    "amenities": [],
+    "summary": "Homestay tại Đảo Bé.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-le-quang",
+    "name": "Homestay Lê Quang",
+    "type": "homestay",
+    "island": "be",
+    "address": "Đảo Bé",
+    "phone": "0976 423 106",
+    "amenities": [],
+    "summary": "Homestay tại Đảo Bé.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-chi-sau",
+    "name": "Homestay Chị Sáu",
+    "type": "homestay",
+    "island": "be",
+    "address": "Đảo Bé",
+    "phone": "0377 852 723",
+    "amenities": [],
+    "summary": "Homestay tại Đảo Bé.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-bui-minh",
+    "name": "Homestay Bùi Minh",
+    "type": "homestay",
+    "island": "be",
+    "address": "Đảo Bé",
+    "phone": "0357 452 175",
+    "amenities": [],
+    "summary": "Homestay tại Đảo Bé.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp"
+    ],
+    "verified": false
+  },
+  {
+    "id": "homestay-minh-vy",
+    "name": "Homestay Minh Vy",
+    "type": "homestay",
+    "island": "be",
+    "address": "Đảo Bé",
+    "phone": "0388 313 631",
+    "amenities": ["Bếp", "Vườn", "BBQ"],
+    "summary": "Bungalow nguyên căn (khoảng 5 phòng ngủ) có bếp và vườn, được ghi ở Đảo Bé.",
+    "sources": [
+      "https://cungphuot.info/khach-san-nha-nghi-tai-ly-son-quang-ngai-post6187.cp",
+      "https://cungphuot.info/homestay-o-ly-son-quang-ngai-post26106.cp",
+      "https://dulichlyson24h.com/khach-san-nha-nghi-tot-tren-dao-ly-son-moi-nhat/",
+      "https://www.agoda.com/en-sg/homestay-minh-vy/hotel/ly-son-vn.html"
+    ],
+    "verified": false
+  }
+]

@@ -34,7 +34,7 @@ export function ShareButton() {
           aria-label="Link lịch trình"
           value={status.url}
           onFocus={(event) => event.target.select()}
-          className="min-h-11 rounded-lg border border-line bg-white px-2 text-xs"
+          className="min-h-11 rounded-lg border border-line bg-card px-2 text-xs"
         />
       )}
     </div>

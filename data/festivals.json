@@ -1,0 +1,109 @@
+[
+  {
+    "id": "khao-le-the-linh-hoang-sa",
+    "name": "Lễ Khao lề thế lính Hoàng Sa",
+    "time": "Chính lễ 16/3 âm lịch (năm 2026 là 2/5 dương lịch). Nguồn khác biệt: cổng thông tin Lý Sơn ghi chung là tháng 2–3 âm lịch.",
+    "location": "Đình làng An Vĩnh (các làng, tộc họ có thể tổ chức lệch nhau)",
+    "description": "Nghi lễ hàng trăm năm tưởng nhớ đội hùng binh Hoàng Sa đi cắm mốc, giữ chủ quyền biển đảo; là Di sản văn hóa phi vật thể quốc gia từ năm 2013.",
+    "activities": [
+      "Cung nghinh, rước thần và linh vị binh phu Hoàng Sa",
+      "Tế lễ cổ truyền",
+      "Thổi ốc u làm hiệu",
+      "Thả mô hình thuyền và hình nhân thế mạng ra biển",
+      "Đua thuyền Tứ linh sau phần lễ"
+    ],
+    "sources": [
+      "https://www.sggp.org.vn/dac-sac-le-khao-le-the-linh-hoang-sa-tai-dac-khu-ly-son-post850771.html",
+      "https://dantri.com.vn/thoi-su/cu-dan-dao-ly-son-tri-an-nhung-hung-binh-hoang-sa-20260502155549751.htm",
+      "https://lyson.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/van-hoa-nghe-thuat/le-khao-le-the-linh-hoang-sa-o-ly-son-quy-mo-y-nghia-cua-le-hoi-cap-quoc-gia.html",
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dua-thuyen-tu-linh",
+    "name": "Lễ hội đua thuyền Tứ linh",
+    "time": "Mùng 4 đến mùng 8 tháng Giêng âm lịch (năm 2026: 20–24/2 dương lịch). Ngoài ra còn có đua thuyền trong dịp Lễ Khao lề thế lính (tháng 3 âm lịch).",
+    "location": "Vùng biển Lý Sơn; khán đài trường đua của đặc khu; do đình làng An Hải và An Vĩnh tổ chức",
+    "description": "Hội đua đầu xuân để tri ân người khai phá đảo, cầu dân làng yên ổn, mùa màng tốt; được xem là lễ hội lớn nhất trên đảo.",
+    "activities": [
+      "8 đội thuyền mang tên Long, Lân, Quy, Phụng của làng An Hải và An Vĩnh tranh tài",
+      "Mỗi đội 21–24 người",
+      "Người dân và du khách cổ vũ"
+    ],
+    "sources": [
+      "https://antv.gov.vn/van-hoa-6/dua-thuyen-tu-linh-dao-ly-son-tinh-quang-ngai-B0C18DDDC.html",
+      "https://quangngai.gov.vn/tin-tuc/tin-tu-cac-so-nganh-dia-phuong/cac-le-hoi-dua-thuyen-hap-dan-dau-xuan-binh-ngo-2026.html",
+      "https://lyson.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/van-hoa-nghe-thuat/ubnd-dac-khu-ly-son-hop-trien-khai-cong-tac-to-chuc-dua-thuyen-tu-linh-mung-dang-mung-xuan-binh-ngo-nam-2026.html",
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hoi-doi-bong",
+    "name": "Hội Dồi Bòng",
+    "time": "Mùng 7 tháng Giêng âm lịch, sau khi đua thuyền kết thúc",
+    "location": "Đình làng An Hải (có nguồn ghi địa danh xã An Vĩnh)",
+    "description": "Trò hội dân gian trong lễ hội đình làng An Hải; phe giành được quả bòng được tin là gặp may cả năm.",
+    "activities": ["Hai phe xóm Đông và xóm Tây dùng chân tranh quả bòng làm bằng rơm và tre"],
+    "sources": [
+      "https://vanhoadulichlyson.com/dinh-lang-an-hai/",
+      "https://dulichquangngai.vn/diem-du-lich/dinh-an-hai-ly-son-di-tich-lich-su-cap-quoc-gia-134.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "le-hoi-dinh-lang-an-hai",
+    "name": "Lễ hội đình làng An Hải",
+    "time": "Các nguồn khác nhau: tế lễ mùng 1–3 và lễ kết hợp hội mùng 4–7 tháng Giêng âm lịch; một cẩm nang lại ghi khoảng tháng 2 âm lịch.",
+    "location": "Đình làng An Hải",
+    "description": "Lễ làng tưởng nhớ các bậc tiền hiền khai phá đảo, do ông Cả làng làm chủ tế.",
+    "activities": [
+      "Rước thần và tiền hậu hiền đầu năm",
+      "Lễ động thổ tối mùng 3 Tết",
+      "Đua thuyền, đô vật, cướp bòng",
+      "Lễ cầu an"
+    ],
+    "sources": [
+      "https://vanhoadulichlyson.com/dinh-lang-an-hai/",
+      "https://dulichquangngai.vn/diem-du-lich/dinh-an-hai-ly-son-di-tich-lich-su-cap-quoc-gia-134.html",
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx"
+    ],
+    "verified": false
+  },
+  {
+    "id": "le-cau-ngu",
+    "name": "Lễ cầu ngư",
+    "time": "Khoảng tháng 2 đến tháng 4 âm lịch, tùy từng vạn chài",
+    "location": "Các làng chài và lăng thờ cá Ông",
+    "description": "Lễ của ngư dân thờ cá Ông, cầu biển lặng, được mùa và bình an trước vụ đánh bắt.",
+    "activities": ["Nghi thức cúng cá Ông", "Hát bả trạo", "Rước lễ"],
+    "sources": ["https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx"],
+    "verified": false
+  },
+  {
+    "id": "le-am-linh-tu",
+    "name": "Lễ tế ở Âm Linh Tự",
+    "time": "Khoảng tháng 3 âm lịch, thường gần dịp Lễ Khao lề",
+    "location": "Âm Linh Tự",
+    "description": "Lễ tưởng niệm binh lính và ngư dân đã mất trên biển.",
+    "activities": ["Dâng hương", "Cúng tế vong linh"],
+    "sources": ["https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx"],
+    "verified": false
+  },
+  {
+    "id": "le-dinh-ba-thien-y-a-na",
+    "name": "Các lễ tại Dinh Bà (Thiên Y A Na)",
+    "time": "Nguồn đã đọc không nêu ngày cụ thể; có sinh hoạt tế lễ dịp Tết Nguyên đán",
+    "location": "Dinh Bà Trời, thôn Trung Yên, An Hải",
+    "description": "Tín ngưỡng thờ nữ thần Thiên Y A Na của cư dân đảo.",
+    "activities": [
+      "Lễ vía Bà",
+      "Lễ xuống nghề",
+      "Lễ hoàn nguyện",
+      "Sinh hoạt tín ngưỡng gắn với đua thuyền đầu năm"
+    ],
+    "sources": ["https://vanhoadulichlyson.com/dinh-ba/"],
+    "verified": false
+  }
+]

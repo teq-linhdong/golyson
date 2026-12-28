@@ -16,12 +16,15 @@ export type MapStop = { id: string; name: string; lat: number; lng: number; imag
 
 export type MapPoint = { lat: number; lng: number };
 
+// MapLibre cần chuỗi màu: giữ trùng --color-accent trong globals.css.
+const ACCENT = '#c0500f';
+
 type Props = {
   stops: MapStop[];
   /** Địa điểm khách tự thêm có vị trí. */
   custom: (MapPoint & { key: string; name: string })[];
   /** Đang chờ khách đặt pin; `picked` là vị trí đang chọn. */
-  picking: boolean;
+  isPicking: boolean;
   picked?: MapPoint;
   onPick: (point: MapPoint) => void;
   /** Các điểm theo thứ tự đi, để nối đường. */
@@ -32,13 +35,13 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-export default function ItineraryMap(props: Props) {
-  const { stops, custom, path, routes, picking, picked, onPick, mapStyle, selectedId, onSelect } =
+export function ItineraryMap(props: Props) {
+  const { stops, custom, path, routes, isPicking, picked, onPick, mapStyle, selectedId, onSelect } =
     props;
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const map = useRef<MapRef>(null);
 
-  const panelOpen = selectedId !== null;
+  const isPanelOpen = selectedId !== null;
   const lines = routeLines(path, routes);
 
   // Đưa mọi điểm của ngày đang xem vào khung, chừa chỗ cho dòng ghi nguồn và khung chi tiết.
@@ -52,13 +55,13 @@ export default function ItineraryMap(props: Props) {
       for (const point of line) bounds.extend(point);
     }
     // Màn hình rộng: khung chi tiết nằm đè bên phải bản đồ (w-80).
-    const right = panelOpen && window.matchMedia('(min-width: 48rem)').matches ? 390 : 56;
+    const right = isPanelOpen && window.matchMedia('(min-width: 48rem)').matches ? 390 : 56;
     map.current?.fitBounds(bounds, {
       padding: { top: 56, left: 56, right, bottom: 96 },
       maxZoom: 14,
       duration: 0,
     });
-  }, [stops, custom, path, routes, panelOpen]);
+  }, [stops, custom, path, routes, isPanelOpen]);
 
   useEffect(fit, [fit]);
 
@@ -68,8 +71,8 @@ export default function ItineraryMap(props: Props) {
         ref={map}
         initialViewState={{ latitude: 15.385, longitude: 109.115, zoom: 12.5 }}
         mapStyle={mapStyle}
-        cursor={picking ? 'crosshair' : undefined}
-        onClick={(event) => picking && onPick({ lat: event.lngLat.lat, lng: event.lngLat.lng })}
+        cursor={isPicking ? 'crosshair' : undefined}
+        onClick={(event) => isPicking && onPick({ lat: event.lngLat.lat, lng: event.lngLat.lng })}
         // Lỗi lẻ (một ô bản đồ) sau khi đã tải xong thì không báo.
         onError={() => setState((current) => (current === 'ready' ? current : 'failed'))}
         onLoad={() => {
@@ -96,7 +99,7 @@ export default function ItineraryMap(props: Props) {
                   type="line"
                   layout={{ 'line-join': 'round' }}
                   paint={{
-                    'line-color': '#c0500f',
+                    'line-color': ACCENT,
                     'line-width': kind === 'road' ? 3.5 : 2.5,
                     ...(kind === 'straight' && { 'line-dasharray': [2, 2] }),
                   }}
@@ -111,10 +114,10 @@ export default function ItineraryMap(props: Props) {
               aria-label={`${index + 1}. ${stop.name}`}
               aria-pressed={selectedId === stop.id}
               onClick={() => onSelect(stop.id)}
-              className="relative block size-12 rounded-full border-4 border-white bg-link bg-cover bg-center shadow-md aria-pressed:border-accent"
+              className="relative block size-12 rounded-full border-4 border-card bg-link bg-cover bg-center shadow-md aria-pressed:border-accent"
               style={{ backgroundImage: `url(${stop.image})` }}
             >
-              <span className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">
+              <span className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-accent text-sm font-bold text-on-strong">
                 {index + 1}
               </span>
             </button>
@@ -126,17 +129,17 @@ export default function ItineraryMap(props: Props) {
               role="img"
               aria-label={`Nơi của bạn: ${item.name}`}
               title={item.name}
-              className="flex size-9 items-center justify-center rounded-lg border-2 border-white bg-selected text-lg text-selected-ink shadow-md"
+              className="flex size-9 items-center justify-center rounded-lg border-2 border-card bg-selected text-lg text-selected-ink shadow-md"
             >
               ★
             </span>
           </Marker>
         ))}
-        {picking && picked && (
-          <Marker latitude={picked.lat} longitude={picked.lng} color="#c0500f" />
+        {isPicking && picked && (
+          <Marker latitude={picked.lat} longitude={picked.lng} color={ACCENT} />
         )}
       </Map>
-      {picking && state !== 'failed' && (
+      {isPicking && state !== 'failed' && (
         <>
           <span
             aria-hidden
@@ -144,7 +147,7 @@ export default function ItineraryMap(props: Props) {
           >
             +
           </span>
-          <div className="absolute inset-x-14 top-2 flex flex-col items-center gap-1 rounded-lg bg-white p-2 text-center text-sm shadow-md">
+          <div className="absolute inset-x-14 top-2 flex flex-col items-center gap-1 rounded-lg bg-card p-2 text-center text-sm shadow-md">
             <p>Chạm lên bản đồ để đặt pin.</p>
             <button
               type="button"
@@ -160,7 +163,7 @@ export default function ItineraryMap(props: Props) {
         </>
       )}
       {state === 'failed' && (
-        <p role="status" className="absolute inset-x-2 top-2 rounded-lg bg-white p-2 text-warning">
+        <p role="status" className="absolute inset-x-2 top-2 rounded-lg bg-card p-2 text-warning">
           Không tải được bản đồ nền. Danh sách địa điểm vẫn dùng được.
         </p>
       )}

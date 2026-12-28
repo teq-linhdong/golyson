@@ -21,13 +21,13 @@ type Input = {
 
 export function buildContext(input: Input): PlanContext {
   const days = Array.from({ length: input.dayCount }, (_, index) => {
-    const first = index === 0;
-    const last = index === input.dayCount - 1;
+    const isFirstDay = index === 0;
+    const isLastDay = index === input.dayCount - 1;
     return {
-      start: first ? Math.max(DAY_START, input.arrival + AFTER_ARRIVAL) : DAY_START,
-      end: last ? Math.min(DAY_END, input.departure - BEFORE_DEPARTURE) : DAY_END,
-      from: first ? input.port : input.stay,
-      to: last ? input.port : input.stay,
+      start: isFirstDay ? Math.max(DAY_START, input.arrival + AFTER_ARRIVAL) : DAY_START,
+      end: isLastDay ? Math.min(DAY_END, input.departure - BEFORE_DEPARTURE) : DAY_END,
+      from: isFirstDay ? input.port : input.stay,
+      to: isLastDay ? input.port : input.stay,
     };
   });
   return { days, pace: input.pace, boats: input.boats, roads: input.roads };

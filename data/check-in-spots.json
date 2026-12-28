@@ -1,0 +1,226 @@
+[
+  {
+    "id": "vom-da-cong-to-vo",
+    "name": "Cổng Tò Vò",
+    "island": "lon",
+    "placeId": "cong-to-vo",
+    "summary": "Vòm đá núi lửa tự nhiên bên biển, được coi là biểu tượng chụp ảnh của đảo.",
+    "bestTime": "Hoàng hôn; bình minh (khoảng 5h30–6h30) cũng được gợi ý",
+    "tips": [
+      "Đừng đứng ngay trong vòm vì dễ ngược sáng; lùi ra phía biển và chụp hướng vào trong.",
+      "Thường đông khách nên khó có khung hình vắng người."
+    ],
+    "latestMention": "2026-08",
+    "sources": [
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx",
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://hongngocha.com/cam-nang-du-lich-ly-son/",
+      "https://mystyle.vn/ly-son-thien-duong-song-ao-khien-dan-tinh-phat-sot-nam-2026",
+      "https://www.diadanh.net/2026/03/ep-me-hon-buc-tranh-reu-xanh-huyen-ao-o.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dinh-thoi-loi-cot-co",
+    "name": "Đỉnh Thới Lới và cột cờ Tổ quốc",
+    "island": "lon",
+    "placeId": "nui-thoi-loi",
+    "summary": "Đỉnh núi lửa cũ có cột cờ cao 20 m và hồ nước, nhìn toàn cảnh biển và các ruộng tỏi.",
+    "bestTime": "Buổi chiều, ngắm hoàng hôn",
+    "tips": ["Từ trên đỉnh có thể chụp toàn cảnh cánh đồng tỏi."],
+    "latestMention": "2026-08",
+    "sources": [
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx",
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://hongngocha.com/cam-nang-du-lich-ly-son/",
+      "https://mystyle.vn/ly-son-thien-duong-song-ao-khien-dan-tinh-phat-sot-nam-2026"
+    ],
+    "verified": false
+  },
+  {
+    "id": "vach-da-hang-cau",
+    "name": "Hang Câu",
+    "island": "lon",
+    "placeId": "hang-cau",
+    "summary": "Vách đá trầm tích núi lửa dựng đứng bên bãi biển nước trong.",
+    "bestTime": "Các nguồn gợi ý khác nhau: bình minh, hoặc sáng/chiều muộn",
+    "tips": [
+      "Trang phục kiểu boho hoặc váy maxi nổi bật trên nền đá xám và nước xanh.",
+      "Mùa rêu, đá trơn nên cẩn thận khi đứng chụp."
+    ],
+    "latestMention": "2026-08",
+    "sources": [
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx",
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://hongngocha.com/cam-nang-du-lich-ly-son/",
+      "https://mystyle.vn/ly-son-thien-duong-song-ao-khien-dan-tinh-phat-sot-nam-2026",
+      "https://www.diadanh.net/2026/03/ep-me-hon-buc-tranh-reu-xanh-huyen-ao-o.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "chua-hang-hang-da",
+    "name": "Chùa Hang",
+    "island": "lon",
+    "placeId": "chua-hang",
+    "summary": "Chùa nằm trong hang đá lớn hướng ra biển, có tượng Quan Âm và cây bàng cổ thụ.",
+    "tips": [
+      "Đường lên chùa có góc nhìn đẹp xuống ruộng tỏi.",
+      "Một cẩm nang nhắc rút chìa khóa xe và đề phòng người mời gửi xe để chèo kéo mua hàng."
+    ],
+    "latestMention": "2026-08",
+    "sources": [
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx",
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://mystyle.vn/ly-son-thien-duong-song-ao-khien-dan-tinh-phat-sot-nam-2026",
+      "https://hongngocha.com/cam-nang-du-lich-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "tuong-quan-am-chua-duc",
+    "name": "Chùa Đục và tượng Quan Âm",
+    "island": "lon",
+    "placeId": "chua-duc",
+    "summary": "Chùa trên sườn núi Giếng Tiền, có tượng Quan Âm cao khoảng 27 m hướng ra biển.",
+    "tips": ["Phải leo khoảng 100 bậc."],
+    "latestMention": "2026-08",
+    "sources": [
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx",
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hai-dang-binh-minh",
+    "name": "Hải đăng Lý Sơn",
+    "island": "lon",
+    "placeId": "hai-dang-ly-son",
+    "summary": "Ngọn hải đăng được gợi ý làm điểm đón bình minh.",
+    "bestTime": "Bình minh",
+    "tips": ["Đường vào hẹp."],
+    "latestMention": "2026-06",
+    "sources": [
+      "https://hongngocha.com/cam-nang-du-lich-ly-son/",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hon-mu-cu-binh-minh",
+    "name": "Hòn Mù Cu",
+    "island": "lon",
+    "placeId": "hon-mu-cu",
+    "summary": "Cụm đá ven biển còn hoang sơ, được xem là nơi săn bình minh đẹp.",
+    "bestTime": "Bình minh",
+    "tips": ["Nên dậy sớm."],
+    "latestMention": "2026-07",
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "ruong-toi-ly-son",
+    "name": "Cánh đồng tỏi",
+    "island": "lon",
+    "placeId": "canh-dong-toi",
+    "summary": "Ruộng tỏi xanh trên nền cát trắng, đặc trưng cảnh quê của đảo.",
+    "bestTime": "Theo mùa vụ: trồng tháng 9–10, thu hoạch tháng 2–3; các nguồn gợi ý tháng đẹp không thống nhất",
+    "tips": ["Ghé sáng sớm khi lá còn đọng sương.", "Có thể chụp toàn cảnh từ đỉnh Thới Lới."],
+    "latestMention": "2026-08",
+    "sources": [
+      "https://travel.com.vn/tin-tuc-du-lich/du-lich-dao-ly-son-quang-ngai-v17634.aspx",
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://mystyle.vn/ly-son-thien-duong-song-ao-khien-dan-tinh-phat-sot-nam-2026",
+      "https://hongngocha.com/cam-nang-du-lich-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bai-da-reu-xanh",
+    "name": "Bãi đá rêu xanh (mùa rêu)",
+    "island": "lon",
+    "summary": "Đá trầm tích núi lửa ven biển phủ rêu xanh; điểm được nhắc gồm Hang Câu, Cổng Tò Vò, trước Chùa Hang và bãi An Bình ở Đảo Bé.",
+    "bestTime": "Mùa rêu: khoảng cuối tháng 12 đến tháng 4, rõ vào đầu tháng 3; hoàng hôn",
+    "tips": ["Khi triều thấp, thảm rêu lộ ra sát mép nước.", "Rêu trơn, đi lại cẩn thận."],
+    "latestMention": "2026-07",
+    "sources": [
+      "https://www.diadanh.net/2026/03/ep-me-hon-buc-tranh-reu-xanh-huyen-ao-o.html",
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dao-be-dien-mao-moi",
+    "name": "Đảo Bé (An Bình) diện mạo mới",
+    "island": "be",
+    "placeId": "dao-be",
+    "summary": "Hè 2026, gần 90 nhà dân, trường học và Lăng Ông được sơn lại theo tông xanh, thành điểm check-in được giới trẻ chú ý.",
+    "bestTime": "Buổi sáng khi biển lặng",
+    "tips": ["Đi sớm để tránh đông."],
+    "latestMention": "2026-06",
+    "sources": [
+      "https://thanhnien.vn/check-in-toa-do-hot-he-2026-dao-be-an-binh-ly-son-thay-dien-mao-moi-185260425144425947.htm",
+      "https://vietnamnet.vn/check-in-he-2026-dao-be-an-binh-ly-son-ruc-ro-trong-dien-mao-moi-2510066.html",
+      "https://hongngocha.com/cam-nang-du-lich-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bich-hoa-an-binh",
+    "name": "Làng bích họa An Bình",
+    "island": "be",
+    "placeId": "lang-bich-hoa-an-binh",
+    "summary": "Tường nhà vẽ tranh về biển và bảo vệ môi trường; năm 2026 có thêm hơn 20 bức mới và phục hồi tranh cũ.",
+    "bestTime": "Buổi sáng khi nắng còn dịu",
+    "tips": ["Ở gần cảng Đảo Bé, tiện ghé chụp nhanh."],
+    "latestMention": "2026-07",
+    "sources": [
+      "https://thanhnien.vn/check-in-toa-do-hot-he-2026-dao-be-an-binh-ly-son-thay-dien-mao-moi-185260425144425947.htm",
+      "https://vietnamnet.vn/check-in-he-2026-dao-be-an-binh-ly-son-ruc-ro-trong-dien-mao-moi-2510066.html",
+      "https://hongngocha.com/cam-nang-du-lich-ly-son/",
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bai-ngang-dao-be",
+    "name": "Bãi Ngang",
+    "island": "be",
+    "placeId": "bai-ngang",
+    "summary": "Bãi nước trong xanh, lội xuống có thể thấy cá nhiều màu.",
+    "tips": ["Có thể kết hợp lặn ngắm san hô."],
+    "latestMention": "2026-07",
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cau-tinh-yeu-dao-be",
+    "name": "Cầu Tình Yêu",
+    "island": "be",
+    "placeId": "cau-tinh-yeu",
+    "summary": "Điểm chụp ảnh gần Bãi Ngang, nước dưới cầu trong.",
+    "tips": ["Phí tham quan 5.000 đồng theo VnExpress (bài cập nhật 7/2026)."],
+    "latestMention": "2026-07",
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cay-phong-ba-dao-be",
+    "name": "Cây phong ba",
+    "island": "be",
+    "placeId": "cay-phong-ba",
+    "summary": "Cây phong ba trên Đảo Bé, được liệt kê trong các điểm tham quan của đảo.",
+    "tips": [],
+    "sources": ["https://vivulyson.com/dia-diem-du-lich-ly-son"],
+    "verified": false
+  }
+]

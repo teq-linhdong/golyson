@@ -32,7 +32,7 @@ export function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        'flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-left text-base font-normal whitespace-nowrap outline-none hover:border-link focus-visible:ring-2 focus-visible:ring-link data-[state=open]:border-link',
+        'flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-line bg-card px-3 text-left text-base font-normal whitespace-nowrap outline-none hover:border-link focus-visible:ring-2 focus-visible:ring-link data-[state=open]:border-link',
         className,
       )}
       {...props}
@@ -56,7 +56,7 @@ export function SelectContent({
         position="popper"
         sideOffset={4}
         className={cn(
-          'z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) overflow-y-auto rounded-xl border border-line bg-white text-ink shadow-lg',
+          'z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) overflow-y-auto rounded-xl border border-line bg-card text-ink shadow-lg',
           className,
         )}
         {...props}

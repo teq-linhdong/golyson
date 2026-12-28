@@ -19,7 +19,7 @@
     },
     "durationMinutes": 45,
     "summary": "Vòm đá núi lửa nằm sát biển.",
-    "description": "Vòm đá núi lửa nằm sát biển. Lúc mặt trời lặn, khung đá tạo thành một \"ô cửa\" hợp để chụp ảnh ngược sáng.",
+    "description": "Cổng vòm đá tự nhiên cao khoảng 2–2,5 m, do nham thạch núi lửa đông cứng tạo thành, nằm sát biển. Lúc mặt trời lặn, khung đá như một \"ô cửa\" hợp để chụp ảnh ngược sáng. Điểm này thường đông khách.",
     "services": ["Gửi xe", "Quán nước"],
     "thingsToTry": [
       "Chụp ảnh bóng người dưới vòm đá lúc hoàng hôn",
@@ -32,7 +32,13 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
   },
   {
     "id": "chua-duc",
@@ -50,9 +56,9 @@
     ],
     "durationMinutes": 60,
     "summary": "Chùa trên sườn núi.",
-    "description": "Chùa nằm trên sườn núi phía tây đảo, đi bộ lên để ngắm biển từ trên cao.",
+    "description": "Chùa trên vách núi Giếng Tiền, có tượng Quan Âm cao 27 m quay mặt ra biển. Đường lên gồm hơn 100 bậc đá. Nên mặc lịch sự khi vào chùa.",
     "services": ["Gửi xe"],
-    "thingsToTry": ["Ngắm biển từ trên cao"],
+    "thingsToTry": ["Viếng chùa và tượng Quan Âm", "Ngắm biển từ trên cao"],
     "images": [
       {
         "src": "/places/placeholder.svg",
@@ -60,7 +66,11 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://danago.vn/du-lich-ly-son"
+    ]
   },
   {
     "id": "chua-hang",
@@ -78,9 +88,9 @@
     ],
     "durationMinutes": 60,
     "summary": "Chùa nằm trong hang đá.",
-    "description": "Chùa nằm trong hang đá, mặt hướng ra biển.",
+    "description": "Chùa nằm trong hang đá tự nhiên quay ra biển, còn gọi là Thiên Khổng Thạch Tự. Trong khuôn viên có hồ sen, tượng Phật và cây bàng cổ thụ.",
     "services": ["Gửi xe", "Quán nước"],
-    "thingsToTry": ["Đi dạo dưới hàng cây ven biển"],
+    "thingsToTry": ["Viếng chùa trong hang đá", "Đi dạo dưới hàng cây ven biển"],
     "images": [
       {
         "src": "/places/placeholder.svg",
@@ -88,7 +98,13 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
   },
   {
     "id": "hang-cau",
@@ -106,9 +122,9 @@
     ],
     "durationMinutes": 45,
     "summary": "Vách đá sát mép nước.",
-    "description": "Vách đá trầm tích sát mép nước, dưới chân núi Thới Lới.",
+    "description": "Dưới chân núi Thới Lới, một bên là vách đá dựng đứng do sóng và gió bào mòn, một bên là bãi cát và rạn san hô.",
     "services": ["Quán nước"],
-    "thingsToTry": ["Ngắm vách đá và chụp ảnh"],
+    "thingsToTry": ["Ngắm vách đá và chụp ảnh", "Tắm biển, lặn ngắm san hô", "Chèo kayak"],
     "images": [
       {
         "src": "/places/placeholder.svg",
@@ -116,7 +132,13 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
   },
   {
     "id": "nui-thoi-loi",
@@ -138,9 +160,9 @@
     },
     "durationMinutes": 60,
     "summary": "Miệng núi lửa cổ, nhìn bao quát đảo.",
-    "description": "Miệng núi lửa cổ có cột cờ, nhìn bao quát đảo và biển.",
+    "description": "Núi lửa đã tắt, ngọn cao nhất đảo (khoảng 170 m). Trên đỉnh có hồ nước ngọt trong lòng miệng núi và cột cờ Tổ quốc dựng năm 2013, nhìn bao quát biển và cánh đồng tỏi.",
     "services": ["Gửi xe"],
-    "thingsToTry": ["Ngắm toàn cảnh từ cột cờ"],
+    "thingsToTry": ["Ngắm toàn cảnh từ cột cờ", "Ngắm cánh đồng tỏi từ trên cao"],
     "images": [
       {
         "src": "/places/placeholder.svg",
@@ -148,7 +170,13 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
   },
   {
     "id": "nui-gieng-tien",
@@ -170,7 +198,7 @@
     },
     "durationMinutes": 45,
     "summary": "Núi lửa cổ phía tây đảo.",
-    "description": "Miệng núi lửa cổ phía tây đảo, gần chùa Đục.",
+    "description": "Núi lửa đã tắt phía tây đảo, đất đỏ bazan, nằm sau chùa Đục.",
     "services": [],
     "thingsToTry": ["Đi bộ lên miệng núi"],
     "images": [
@@ -180,7 +208,12 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
   },
   {
     "id": "nha-trung-bay-hoang-sa",
@@ -198,7 +231,7 @@
     ],
     "durationMinutes": 45,
     "summary": "Nơi trưng bày tư liệu về Hải đội Hoàng Sa.",
-    "description": "Nơi trưng bày hiện vật và tư liệu về Hải đội Hoàng Sa.",
+    "description": "Trưng bày hiện vật, bản đồ và tư liệu cổ về Hải đội Hoàng Sa kiêm quản Bắc Hải và chủ quyền biển đảo.",
     "services": ["Gửi xe"],
     "thingsToTry": ["Xem tư liệu về Hải đội Hoàng Sa"],
     "images": [
@@ -208,7 +241,12 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
   },
   {
     "id": "hai-dang-ly-son",
@@ -230,9 +268,9 @@
     },
     "durationMinutes": 30,
     "summary": "Ngọn hải đăng phía đông đảo.",
-    "description": "Ngọn hải đăng ở mũi phía đông đảo.",
+    "description": "Ngọn hải đăng cao khoảng 45 m ở phía đông đảo, có thể ngắm toàn cảnh đảo và đón bình minh.",
     "services": [],
-    "thingsToTry": ["Đón bình minh"],
+    "thingsToTry": ["Đón bình minh", "Ngắm toàn cảnh đảo"],
     "images": [
       {
         "src": "/places/placeholder.svg",
@@ -240,7 +278,12 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
   },
   {
     "id": "cho-huyen",
@@ -292,11 +335,11 @@
       "from": "07:00",
       "to": "11:00"
     },
-    "durationMinutes": 240,
-    "summary": "Đảo nhỏ với bãi tắm và nước trong.",
-    "description": "Đảo nhỏ phía tây bắc, đi tàu từ Đảo Lớn. Hợp để tắm biển và lặn ngắm san hô.",
+    "durationMinutes": 90,
+    "summary": "Đảo nhỏ nước trong, nơi lặn ngắm san hô.",
+    "description": "Xã đảo An Bình, cách Đảo Lớn khoảng 3 hải lý, đi tàu hoặc ca nô. Nước trong, nhiều bãi đá, hợp để lặn ngắm san hô và chèo thuyền thúng.",
     "services": ["Thuê dụng cụ lặn", "Quán ăn"],
-    "thingsToTry": ["Tắm biển", "Lặn ngắm san hô"],
+    "thingsToTry": ["Lặn ngắm san hô", "Chèo thuyền thúng"],
     "images": [
       {
         "src": "/places/placeholder.svg",
@@ -304,6 +347,609 @@
         "source": "Hình vẽ giữ chỗ của dự án"
       }
     ],
-    "verified": false
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
+  },
+  {
+    "id": "lang-tan",
+    "name": "Lăng Tân",
+    "island": "lon",
+    "lat": 15.3740946,
+    "lng": 109.1061237,
+    "themes": ["van-hoa"],
+    "popularity": 4,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 45,
+    "summary": "Lăng thờ cá Ông, lưu giữ hai bộ xương cá voi lớn.",
+    "description": "Còn gọi là Sở Đại Dương, lăng thờ cá Ông của ngư dân ở An Vĩnh. Nhà trưng bày tại lăng có hai bộ xương cá voi đã phục dựng, bộ lớn dài khoảng 28 m.",
+    "services": [],
+    "thingsToTry": ["Xem hai bộ xương cá voi"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Lăng Tân",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://nhandan.vn/chuyen-ve-hai-bo-xuong-ca-voi-lon-nhat-nuoc-post872999.html",
+      "https://vnexpress.net/noi-luu-giu-hai-bo-xuong-ca-voi-lon-nhat-viet-nam-5118468.html"
+    ]
+  },
+  {
+    "id": "hon-mu-cu",
+    "name": "Hòn Mù Cu",
+    "island": "lon",
+    "lat": 15.3802148,
+    "lng": 109.1458644,
+    "themes": ["thien-nhien", "bien"],
+    "popularity": 4,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "bestHours": {
+      "from": "05:15",
+      "to": "06:15"
+    },
+    "durationMinutes": 45,
+    "summary": "Đảo đá nhỏ không người ở phía đông, nơi săn bình minh.",
+    "description": "Đảo đá nhỏ nhất của Lý Sơn, không có người ở, cách trung tâm khoảng 3 km về phía đông, bờ đá đen còn hoang sơ.",
+    "services": [],
+    "thingsToTry": ["Săn bình minh", "Chụp ảnh"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Hòn Mù Cu",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son"
+    ]
+  },
+  {
+    "id": "am-linh-tu",
+    "name": "Âm Linh Tự",
+    "island": "lon",
+    "lat": 15.3806225,
+    "lng": 109.0964063,
+    "themes": ["van-hoa"],
+    "popularity": 4,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Nơi thờ tiền hiền và lính Hoàng Sa.",
+    "description": "Di tích quốc gia ở An Vĩnh, cách cảng Lý Sơn khoảng 500 m, thờ các bậc khai hoang và những người lính Hoàng Sa đã hy sinh.",
+    "services": [],
+    "thingsToTry": ["Tìm hiểu về đội lính Hoàng Sa"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Âm Linh Tự",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://danago.vn/du-lich-ly-son",
+      "https://www.google.com/maps/search/?api=1&query=15.3806225,109.0964063"
+    ]
+  },
+  {
+    "id": "dinh-lang-an-hai",
+    "name": "Đình làng An Hải",
+    "island": "lon",
+    "lat": 15.3749358,
+    "lng": 109.1290718,
+    "themes": ["van-hoa"],
+    "popularity": 4,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Đình làng cổ, di tích quốc gia.",
+    "description": "Đình khoảng 300 năm tuổi thờ các vị tiền hiền khai hoang, kiến trúc có ảnh hưởng Việt và Chăm.",
+    "services": [],
+    "thingsToTry": ["Xem kiến trúc đình cổ"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Đình làng An Hải",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son",
+      "https://www.google.com/maps/search/?api=1&query=15.3749358,109.1290718"
+    ]
+  },
+  {
+    "id": "dinh-lang-an-vinh",
+    "name": "Đình làng An Vĩnh",
+    "island": "lon",
+    "lat": 15.3761206,
+    "lng": 109.1001941,
+    "themes": ["van-hoa"],
+    "popularity": 3,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Đình làng gần cảng Lý Sơn.",
+    "description": "Di tích lịch sử, trung tâm sinh hoạt của các dòng họ ở làng An Vĩnh.",
+    "services": [],
+    "thingsToTry": ["Tham quan đình làng"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Đình làng An Vĩnh",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://danago.vn/du-lich-ly-son",
+      "https://vivulyson.com/dinh-lang-an-vinh-ly-son",
+      "https://www.google.com/maps/search/?api=1&query=15.3761206,109.1001941"
+    ]
+  },
+  {
+    "id": "dinh-tam-toa",
+    "name": "Dinh Tam Tòa",
+    "island": "lon",
+    "themes": ["van-hoa"],
+    "popularity": 2,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Dinh thờ nữ thần Thủy Long.",
+    "description": "Công trình tín ngưỡng ở An Hải, thờ nữ thần Thủy Long và Bạch Mã Thái Giám.",
+    "services": [],
+    "thingsToTry": ["Tìm hiểu tín ngưỡng biển"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Dinh Tam Tòa",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": ["https://triphunter.vn/places/ly-son/items/dinh-tam-toa"]
+  },
+  {
+    "id": "dinh-thien-y-a-na",
+    "name": "Dinh Thiên Y A Na",
+    "island": "lon",
+    "themes": ["van-hoa"],
+    "popularity": 2,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Dinh thờ Thánh Mẫu trên gò cao.",
+    "description": "Còn gọi là Dinh Trời, nằm trên gò đồi ở An Hải, giao thoa tín ngưỡng Việt và Chăm.",
+    "services": [],
+    "thingsToTry": ["Tham quan dinh"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Dinh Thiên Y A Na",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": ["https://danago.vn/du-lich-ly-son"]
+  },
+  {
+    "id": "nha-tho-ly-son",
+    "name": "Nhà thờ Giáo xứ Lý Sơn",
+    "island": "lon",
+    "lat": 15.3749018,
+    "lng": 109.1285062,
+    "themes": ["van-hoa"],
+    "popularity": 2,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Nhà thờ duy nhất trên đảo.",
+    "description": "Nhà thờ tường gạch sơn kem, mái ngói đỏ theo phong cách châu Âu, nằm giữa đảo.",
+    "services": [],
+    "thingsToTry": ["Ngắm kiến trúc"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Nhà thờ Giáo xứ Lý Sơn",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://danago.vn/du-lich-ly-son",
+      "https://www.google.com/maps/search/?api=1&query=15.3749018,109.1285062"
+    ]
+  },
+  {
+    "id": "thanh-that-ly-son",
+    "name": "Thánh thất Lý Sơn",
+    "island": "lon",
+    "lat": 15.3830242,
+    "lng": 109.0948773,
+    "themes": ["van-hoa"],
+    "popularity": 1,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 20,
+    "summary": "Thánh thất đạo Cao Đài.",
+    "description": "Công trình của đạo Cao Đài, nằm cạnh đường bích họa ven biển.",
+    "services": [],
+    "thingsToTry": ["Ngắm kiến trúc"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Thánh thất Lý Sơn",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://danago.vn/du-lich-ly-son",
+      "https://www.google.com/maps/search/?api=1&query=15.3830242,109.0948773"
+    ]
+  },
+  {
+    "id": "gieng-xo-la",
+    "name": "Giếng Xó La",
+    "island": "lon",
+    "themes": ["van-hoa"],
+    "popularity": 2,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 20,
+    "summary": "Giếng nước ngọt cổ sát biển.",
+    "description": "Giếng cổ ngay bờ biển ở An Vĩnh, xưa cấp nước ngọt cho tàu thuyền và nay vẫn còn dùng.",
+    "services": [],
+    "thingsToTry": ["Xem giếng nước ngọt cạnh biển"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Giếng Xó La",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": ["https://vnexpress.net/gieng-vua-giua-trung-khoi-2659952.html"]
+  },
+  {
+    "id": "canh-dong-toi",
+    "name": "Cánh đồng tỏi",
+    "island": "lon",
+    "lat": 15.3787428,
+    "lng": 109.1381546,
+    "themes": ["thien-nhien", "am-thuc"],
+    "popularity": 4,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Những ruộng tỏi đặc trưng của đảo.",
+    "description": "Ruộng tỏi rải khắp Đảo Lớn. Tỏi trồng khoảng tháng 9–10 và thu hoạch tháng 2–3 năm sau.",
+    "services": [],
+    "thingsToTry": ["Chụp ảnh ruộng tỏi", "Xem thu hoạch tỏi theo mùa"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Cánh đồng tỏi",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://danago.vn/du-lich-ly-son",
+      "https://www.google.com/maps/search/?api=1&query=15.3787428,109.1381546"
+    ]
+  },
+  {
+    "id": "bai-san-ho-hoa-thach",
+    "name": "Bãi san hô hóa thạch",
+    "island": "lon",
+    "themes": ["thien-nhien", "bien"],
+    "popularity": 2,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Bãi san hô hóa đá gần Hang Câu.",
+    "description": "Bãi san hô hóa thạch hàng nghìn năm tuổi nằm gần Hang Câu.",
+    "services": [],
+    "thingsToTry": ["Đi dạo ngắm san hô hóa đá"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Bãi san hô hóa thạch",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": ["https://danago.vn/du-lich-ly-son"]
+  },
+  {
+    "id": "hon-da-con-trau",
+    "name": "Hòn đá Con Trâu",
+    "island": "lon",
+    "themes": ["thien-nhien"],
+    "popularity": 1,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 20,
+    "summary": "Tảng đá hình con trâu gần biển.",
+    "description": "Tảng đá lớn có dáng con trâu dưới chân đồi gần bãi biển, đi qua ruộng tỏi để đến.",
+    "services": [],
+    "thingsToTry": ["Chụp ảnh"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Hòn đá Con Trâu",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": ["https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/"]
+  },
+  {
+    "id": "de-chan-song",
+    "name": "Kè chắn sóng ven biển",
+    "island": "lon",
+    "themes": ["bien"],
+    "popularity": 2,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Đoạn kè để dạo biển.",
+    "description": "Kè chắn sóng bảo vệ bờ Đảo Lớn, hợp để đi dạo và chụp ảnh.",
+    "services": [],
+    "thingsToTry": ["Dạo biển buổi tối"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Kè chắn sóng ven biển",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son"
+    ]
+  },
+  {
+    "id": "cho-dem-ly-son",
+    "name": "Chợ đêm Lý Sơn",
+    "island": "lon",
+    "lat": 15.3794156,
+    "lng": 109.0958823,
+    "themes": ["am-thuc"],
+    "popularity": 3,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 60,
+    "summary": "Chợ bán hải sản và đặc sản buổi tối.",
+    "description": "Chợ bán hải sản và đặc sản, khách có thể chọn hải sản và nhờ chế biến tại chỗ.",
+    "services": ["Ăn uống", "Mua sắm"],
+    "thingsToTry": ["Ăn hải sản"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Chợ đêm Lý Sơn",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://www.google.com/maps/search/?api=1&query=15.3794156,109.0958823"
+    ]
+  },
+  {
+    "id": "lang-bich-hoa-an-binh",
+    "name": "Làng bích họa An Bình",
+    "island": "be",
+    "lat": 15.427247,
+    "lng": 109.0796248,
+    "themes": ["van-hoa"],
+    "popularity": 3,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 30,
+    "summary": "Làng nhỏ có tranh tường ở Đảo Bé.",
+    "description": "Khoảng 18 bức tranh vẽ trên tường nhà dân, chủ đề chính là rùa biển, gần cảng Đảo Bé.",
+    "services": [],
+    "thingsToTry": ["Dạo làng và chụp ảnh"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Làng bích họa An Bình",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://www.google.com/maps/search/?api=1&query=15.427247,109.0796248"
+    ]
+  },
+  {
+    "id": "bai-ngang",
+    "name": "Bãi Ngang",
+    "island": "be",
+    "lat": 15.4327071,
+    "lng": 109.0798722,
+    "themes": ["bien"],
+    "popularity": 4,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 90,
+    "summary": "Bãi tắm nước xanh ở Đảo Bé.",
+    "description": "Bãi tắm nước trong màu xanh ngọc, có mỏm đá gần bờ và nhiều cá.",
+    "services": ["Thuê đồ lặn", "Tắm nước ngọt"],
+    "thingsToTry": ["Tắm biển", "Lặn ngắm san hô"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Bãi Ngang",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://www.google.com/maps/search/?api=1&query=15.4327071,109.0798722"
+    ]
+  },
+  {
+    "id": "cau-tinh-yeu",
+    "name": "Cầu Tình Yêu",
+    "island": "be",
+    "themes": ["bien"],
+    "popularity": 2,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 20,
+    "summary": "Cây cầu chụp ảnh gần Bãi Ngang.",
+    "description": "Cầu gần Bãi Ngang, nhìn rõ rong và san hô dưới nước. Một nguồn ghi vé 5.000 đồng/người.",
+    "services": [],
+    "thingsToTry": ["Chụp ảnh"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Cầu Tình Yêu",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/"
+    ]
+  },
+  {
+    "id": "cay-phong-ba",
+    "name": "Cây phong ba cô đơn",
+    "island": "be",
+    "lat": 15.429706,
+    "lng": 109.077642,
+    "themes": ["thien-nhien"],
+    "popularity": 1,
+    "openHours": [
+      {
+        "from": "00:00",
+        "to": "23:59"
+      }
+    ],
+    "durationMinutes": 15,
+    "summary": "Gốc phong ba để chụp ảnh ở Đảo Bé.",
+    "description": "Cây phong ba đứng riêng ở Đảo Bé, được khách chọn làm điểm chụp ảnh.",
+    "services": [],
+    "thingsToTry": ["Chụp ảnh"],
+    "images": [
+      {
+        "src": "/places/placeholder.svg",
+        "alt": "Ảnh giữ chỗ cho Cây phong ba cô đơn",
+        "source": "Hình vẽ giữ chỗ của dự án"
+      }
+    ],
+    "verified": false,
+    "sources": [
+      "https://vivulyson.com/dia-diem-du-lich-ly-son",
+      "https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/",
+      "https://www.google.com/maps/search/?api=1&query=15.429706,109.077642"
+    ]
   }
 ]

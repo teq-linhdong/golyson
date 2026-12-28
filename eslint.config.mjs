@@ -3,7 +3,7 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 
 const shared = ['./src/components', './src/config', './src/lib'];
-const features = ['experiences', 'itinerary', 'places', 'transport', 'trip-form'];
+const features = ['experiences', 'itinerary', 'places', 'transport', 'trip-form', 'weather'];
 
 export default defineConfig([
   ...nextVitals,

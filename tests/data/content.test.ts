@@ -12,7 +12,7 @@ import {
   lodgingAreasSchema,
 } from '@/lib/data/schema';
 
-const ids = new Set(places.map((place) => place.id));
+const ids = new Set(places.filter((place) => 'lat' in place).map((place) => place.id));
 
 test('các file dữ liệu đúng schema', () => {
   expect(() => experiencesSchema.parse(experiences)).not.toThrow();

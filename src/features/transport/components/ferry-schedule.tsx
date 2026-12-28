@@ -30,7 +30,7 @@ export function FerrySchedule({ routes }: { routes: FerryRoute[] }) {
           <section
             key={route.id}
             aria-label={route.name}
-            className={`rounded-2xl bg-white p-5 md:block ${active === route.id ? '' : 'hidden'}`}
+            className={`rounded-2xl bg-card p-5 md:block ${active === route.id ? '' : 'hidden'}`}
           >
             <h2 className="text-xl font-semibold">{route.name}</h2>
             <ul>

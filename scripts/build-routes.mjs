@@ -8,7 +8,8 @@ const maxSnapMeters = 300;
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const places = [
-  ...read('data/places.json'),
+  // Mục chưa có toạ độ thì app chưa hiển thị.
+  ...read('data/places.json').filter((place) => place.lat !== undefined),
   // Khu lưu trú đều ở Đảo Lớn; tiền tố để không trùng id địa điểm.
   ...read('data/lodging-areas.json').map((area) => ({
     ...area,

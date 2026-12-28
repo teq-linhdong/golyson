@@ -14,20 +14,20 @@ export function useCustomRoutes(path: PathPoint[], routes: Routes, base: string)
   const [fetched, setFetched] = useState<Routes>({});
 
   useEffect(() => {
-    let cancelled = false;
+    let isCancelled = false;
     path.slice(1).forEach((to, index) => {
       const from = path[index]!;
-      if (!from.custom && !to.custom) return;
+      if (!from.isCustom && !to.isCustom) return;
       loadRoute(base, from, to).then(
         (line) => {
-          if (cancelled || !line) return;
+          if (isCancelled || !line) return;
           setFetched((current) => ({ ...current, [`${from.id}>${to.id}`]: line }));
         },
         () => {},
       );
     });
     return () => {
-      cancelled = true;
+      isCancelled = true;
     };
   }, [path, base]);
 

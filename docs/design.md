@@ -260,23 +260,23 @@ Trên máy tính có thanh điều hướng: Trang chủ, Lịch trình, Must tr
 
 **Phông chữ:** Be Vietnam Pro, nạp bằng `next/font`.
 
-**Bảng màu** (khai báo thành token trong theme của Tailwind):
+**Bảng màu** "Xanh trời" (khai báo thành token trong theme của Tailwind). Bảng này thay cho bảng màu xanh ngọc trên bản mẫu; bản mẫu chỉ còn là chuẩn về bố cục:
 
 | Vai trò | Mã màu |
 |---|---|
-| Nền trang / nền thẻ | `#F7FEFC` / `#FFFFFF` |
-| Thanh đầu trang, chữ tiêu đề trên đó | `#E4FAF4`, `#0B3F2E` |
-| Chữ chính / chữ phụ | `#17453C` / `#4C756A` |
-| Liên kết, pin / khi rê chuột | `#00805F` / `#00694E` |
-| Nút chính, chữ trên nút | `#3BE3B0`, `#04301F` |
-| Mục đang chọn, chữ trên đó | `#B5F3DC`, `#053B2A` |
-| Đường đi, pin nổi bật | `#C0500F` |
-| Viền | `#CDEFE3` |
-| Bản đồ minh hoạ: biển, đất, bờ | `#D6F5FB`, `#D9F7C2`, `#82C98C` |
+| Nền trang / nền thẻ | `#F4F9FF` / `#FFFFFF` |
+| Thanh đầu trang, chữ tiêu đề trên đó | `#FFFFFF` (viền dưới màu viền), `#0B2545` |
+| Chữ chính / chữ phụ | `#0B2545` / `#4A6079` |
+| Liên kết, pin / khi rê chuột | `#1D4ED8` / `#1E3A8A` |
+| Nút chính, chữ trên nút | `#1D4ED8`, `#FFFFFF` |
+| Mục đang chọn, chữ trên đó | `#DBEAFE`, `#1E3A8A` |
+| Đường đi, pin nổi bật | `#C2410C` |
+| Viền | `#D9E6F5` |
+| Bản đồ minh hoạ: biển, đất, bờ | `#E0F2FE`, `#D9F7C2`, `#82C98C` |
 | Cảnh báo / xoá | `#8A300A` / `#A3300A` |
 | Chữ trên nền đậm | `#FFFFFF` |
 | Nền thông báo, nhãn nổi bật | `#FFF3C4` |
 | Mặt trời ở hình minh hoạ | `#FFD23F` |
-| Nhãn trải nghiệm: bình minh, hoàng hôn, biển, ẩm thực | `#E3F9C0`, `#C3F4E6`, `#C4EEFB`, `#D2F6CF` |
+| Nhãn trải nghiệm: bình minh, hoàng hôn, biển, ẩm thực | `#FEF3C7`, `#FFEDD5`, `#DBEAFE`, `#DCFCE7` |
 
 Chữ không đặt trực tiếp trên màu nhạt bằng màu sáng; giữ độ tương phản tối thiểu 4,5:1. Màu bản đồ nền thật lấy theo style của OpenFreeMap.

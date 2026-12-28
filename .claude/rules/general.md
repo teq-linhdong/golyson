@@ -17,5 +17,6 @@ Lý do của các quyết định nằm ở `docs/design.md`. Nếu yêu cầu m
 - Không ghi log dữ liệu cá nhân của người dùng.
 
 ## Git
+- Tên nhánh có dạng `<tiền tố>/<short-description>`, mô tả ngắn viết bằng tiếng Anh, chữ thường không dấu, nối bằng gạch ngang, ví dụ `feat/filter-places`. Tiền tố: `feat`, `fix`, `docs` (hoặc `doc`), `refactor`, `test`, `chore`, `ci`, `build`, `perf`, `style`. CI chặn PR sai tiền tố hoặc sai định dạng; tiếng Anh thì người review kiểm tra.
 - Commit theo Conventional Commits: `feat(itinerary): ...`.
 - Không push thẳng lên `main`.

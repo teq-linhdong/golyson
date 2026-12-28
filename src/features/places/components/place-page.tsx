@@ -33,7 +33,7 @@ export function PlacePage({ place, nearby, action }: Props) {
           <h1 className="text-3xl font-bold md:text-4xl">{place.name}</h1>
           <ul className="flex flex-wrap gap-2 text-sm">
             {place.bestHours && (
-              <li className="rounded-full bg-[#fff3c4] px-3 py-1">
+              <li className="rounded-full bg-highlight px-3 py-1">
                 Giờ đẹp: {place.bestHours.from}–{place.bestHours.to}
               </li>
             )}
@@ -52,7 +52,7 @@ export function PlacePage({ place, nearby, action }: Props) {
             ))}
           </ul>
         </div>
-        <aside className="flex flex-1 flex-col gap-3 rounded-2xl bg-white p-5">
+        <aside className="flex flex-1 flex-col gap-3 rounded-2xl bg-card p-5">
           {action}
           {place.services.length > 0 && (
             <>

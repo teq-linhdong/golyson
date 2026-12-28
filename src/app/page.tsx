@@ -23,7 +23,7 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
             d="M10 100 70 58l30 8 44-44 18 14 20-10 52 48 46-10 62 36Z"
             className="fill-link/70"
           />
-          <circle cx="290" cy="30" r="18" fill="#ffd23f" />
+          <circle cx="290" cy="30" r="18" className="fill-sun" />
           <rect y="98" width="350" height="12" className="fill-selected" />
         </svg>
       </div>

@@ -25,7 +25,7 @@ function bestInsertion(
   place: PlanPlace,
   plan: PlanPlace[][],
   context: PlanContext,
-  needGolden: boolean,
+  shouldBeGolden: boolean,
 ): Option | undefined {
   let best: Option | undefined;
   const beDay = plan.findIndex((list) => list.some((p) => p.island === 'be'));
@@ -48,7 +48,7 @@ function bestInsertion(
       // Không đẩy điểm đã đúng giờ đẹp ra khỏi giờ đẹp.
       const own = after.stops[index]?.warnings.includes('off-golden') ? 1 : 0;
       if (offGolden(warnings) - own > offGolden(allWarnings(before))) continue;
-      if (needGolden && own) continue;
+      if (shouldBeGolden && own) continue;
 
       const option = { day, list: next, added: after.travel - before.travel, size: list.length };
       if (
@@ -95,11 +95,11 @@ const unevenness = (plan: PlanPlace[][]) => plan.reduce((sum, list) => sum + lis
 function measureDay(list: PlanPlace[], day: number, context: PlanContext) {
   const scheduled = scheduleDay(context.days[day]!, list, context);
   const warnings = allWarnings(scheduled);
-  const valid =
+  const isValid =
     list.length <= PACE_LIMIT[context.pace] &&
     oneBeVisit(list) &&
     !warnings.some((w) => HARD_WARNINGS.includes(w));
-  return { valid, travel: scheduled.travel, off: offGolden(warnings) };
+  return { isValid, travel: scheduled.travel, off: offGolden(warnings) };
 }
 
 /**
@@ -116,7 +116,7 @@ function balance(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
       // Đảo Bé gom vào một ngày.
       if (next.filter((list) => list.some((p) => p.island === 'be')).length > 1) continue;
       const nextScores = next.map((list, day) => measureDay(list, day, context));
-      if (nextScores.some((score) => !score.valid)) continue;
+      if (nextScores.some((score) => !score.isValid)) continue;
       const change = (key: 'travel' | 'off') =>
         nextScores.reduce((sum, score, day) => sum + score[key] - scores[day]![key], 0);
       if (change('off') > 0) continue;
@@ -145,18 +145,18 @@ function improve(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
       let travel = 0;
       let off = 0;
       const nextScores = [...scores];
-      let valid = true;
-      for (let day = 0; day < next.length && valid; day++) {
+      let isValid = true;
+      for (let day = 0; day < next.length && isValid; day++) {
         const list = next[day]!;
         const before = current[day]!;
         if (list.length === before.length && list.every((p, i) => p === before[i])) continue;
         const score = measure(list, day);
-        valid = score.valid;
+        isValid = score.isValid;
         travel += score.travel - scores[day]!.travel;
         off += score.off - scores[day]!.off;
         nextScores[day] = score;
       }
-      if (valid && travel <= 0 && off <= 0 && travel + off < 0) {
+      if (isValid && travel <= 0 && off <= 0 && travel + off < 0) {
         current = next;
         scores = nextScores;
         continue search;
@@ -176,9 +176,9 @@ export function generatePlan(
   const ordered = [...places].sort(byPriority(themes));
   const placed = new Set<string>();
 
-  function insert(place: PlanPlace, needGolden: boolean) {
+  function insert(place: PlanPlace, shouldBeGolden: boolean) {
     if (placed.has(place.id)) return;
-    const option = bestInsertion(place, plan, context, needGolden);
+    const option = bestInsertion(place, plan, context, shouldBeGolden);
     if (!option) return;
     plan[option.day] = option.list;
     placed.add(place.id);

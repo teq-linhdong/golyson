@@ -15,19 +15,19 @@ type Props = {
   /** Giờ đã có lịch trong ngày, không tính mục đang sửa. */
   busy: BusySlot[];
   geocoderUrl: string;
-  picking: boolean;
+  isPicking: boolean;
   onChange: (draft: CustomDraft) => void;
-  onPick: (picking: boolean) => void;
+  onPick: (isPicking: boolean) => void;
   onSave: () => void;
   onCancel: () => void;
 };
 
 type Search = { state: 'idle' | 'loading' | 'failed' } | { state: 'done'; results: SearchResult[] };
 
-const field = 'min-h-11 w-full rounded-lg border border-line bg-white px-3';
-const secondary = 'min-h-11 rounded-lg border border-link bg-white px-4';
+const field = 'min-h-11 w-full rounded-lg border border-line bg-card px-3';
+const secondary = 'min-h-11 rounded-lg border border-link bg-card px-4';
 
-export function CustomPlaceForm({ draft, busy, picking, onChange, ...props }: Props) {
+export function CustomPlaceForm({ draft, busy, isPicking, onChange, ...props }: Props) {
   const [search, setSearch] = useState<Search>({ state: 'idle' });
   const [error, setError] = useState('');
   const free = freeSlots(busy, { start: toMinutes('05:00'), end: toMinutes('23:00') });
@@ -70,7 +70,7 @@ export function CustomPlaceForm({ draft, busy, picking, onChange, ...props }: Pr
         event.preventDefault();
         save();
       }}
-      className="flex flex-col gap-3 rounded-xl border border-link bg-white p-3"
+      className="flex flex-col gap-3 rounded-xl border border-link bg-card p-3"
     >
       <h2 className="font-bold">{props.title}</h2>
       <div className="flex items-end gap-2">
@@ -128,11 +128,11 @@ export function CustomPlaceForm({ draft, busy, picking, onChange, ...props }: Pr
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <button
           type="button"
-          aria-pressed={picking}
-          onClick={() => props.onPick(!picking)}
+          aria-pressed={isPicking}
+          onClick={() => props.onPick(!isPicking)}
           className={`${secondary} aria-pressed:bg-selected`}
         >
-          {picking ? 'Huỷ đặt pin' : 'Đặt pin trên bản đồ'}
+          {isPicking ? 'Huỷ đặt pin' : 'Đặt pin trên bản đồ'}
         </button>
         {draft.point ? (
           <>

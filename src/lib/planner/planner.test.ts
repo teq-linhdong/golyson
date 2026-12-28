@@ -83,8 +83,8 @@ describe('ràng buộc bắt buộc', () => {
     const ctx = context({ dayCount: 3 });
     for (const day of schedules(many, ctx, generatePlan(many, [], ctx))) {
       for (const stop of day.stops) {
-        const overlaps = stop.start < toMinutes('13:00') && stop.end > toMinutes('11:30');
-        expect(overlaps).toBe(false);
+        const hasOverlap = stop.start < toMinutes('13:00') && stop.end > toMinutes('11:30');
+        expect(hasOverlap).toBe(false);
       }
     }
   });
@@ -195,8 +195,8 @@ test('lịch đề xuất không còn chỗ đổi điểm nào để bớt đư
   const plan = generatePlan(places, [], ctx);
   const total = (next: string[][]) => {
     const days = schedules(places, ctx, next);
-    const broken = days.some((day) => allWarnings(day).some((w) => HARD_WARNINGS.includes(w)));
-    return broken ? Infinity : days.reduce((sum, day) => sum + day.travel, 0);
+    const isBroken = days.some((day) => allWarnings(day).some((w) => HARD_WARNINGS.includes(w)));
+    return isBroken ? Infinity : days.reduce((sum, day) => sum + day.travel, 0);
   };
   const best = total(plan);
   const ids = plan.flat();

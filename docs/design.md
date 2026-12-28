@@ -274,5 +274,9 @@ Trên máy tính có thanh điều hướng: Trang chủ, Lịch trình, Must tr
 | Viền | `#CDEFE3` |
 | Bản đồ minh hoạ: biển, đất, bờ | `#D6F5FB`, `#D9F7C2`, `#82C98C` |
 | Cảnh báo / xoá | `#8A300A` / `#A3300A` |
+| Chữ trên nền đậm | `#FFFFFF` |
+| Nền thông báo, nhãn nổi bật | `#FFF3C4` |
+| Mặt trời ở hình minh hoạ | `#FFD23F` |
+| Nhãn trải nghiệm: bình minh, hoàng hôn, biển, ẩm thực | `#E3F9C0`, `#C3F4E6`, `#C4EEFB`, `#D2F6CF` |
 
 Chữ không đặt trực tiếp trên màu nhạt bằng màu sáng; giữ độ tương phản tối thiểu 4,5:1. Màu bản đồ nền thật lấy theo style của OpenFreeMap.

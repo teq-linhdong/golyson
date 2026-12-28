@@ -24,7 +24,7 @@ export function routeLines(stops: Stop[], routes: Routes): { road: Line[]; strai
   return { road, straight };
 }
 
-export type PathPoint = Stop & { custom?: boolean };
+export type PathPoint = Stop & { isCustom?: boolean };
 
 type Custom = { start: number; point?: { lat: number; lng: number } };
 
@@ -49,7 +49,7 @@ export function dayPath(
         ? {
             at: start,
             island: undefined,
-            point: { id: `mine:${point.lat},${point.lng}`, ...point, custom: true },
+            point: { id: `mine:${point.lat},${point.lng}`, ...point, isCustom: true },
           }
         : [],
     ),

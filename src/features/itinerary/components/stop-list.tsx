@@ -36,7 +36,7 @@ type Props = {
   onRemoveCustom: (index: number) => void;
   dayLabels: string[];
   day: number;
-  editing: boolean;
+  isEditing: boolean;
   selectedId: string | null;
   onSelect: (id: string) => void;
   onMove: (id: string, delta: -1 | 1) => void;
@@ -44,9 +44,9 @@ type Props = {
   onRemove: (id: string) => void;
 };
 
-const tool = 'min-h-11 min-w-11 rounded-lg border border-line bg-white disabled:opacity-40';
+const tool = 'min-h-11 min-w-11 rounded-lg border border-line bg-card disabled:opacity-40';
 
-export function StopList({ stops, custom, dayLabels, day, editing, selectedId, ...on }: Props) {
+export function StopList({ stops, custom, dayLabels, day, isEditing, selectedId, ...on }: Props) {
   // Xen mục tự thêm vào giữa các điểm theo giờ; số thứ tự chỉ tính điểm đề xuất.
   const rows = [
     ...stops.map((stop, index) => ({ at: stop.start, stop, index })),
@@ -60,7 +60,7 @@ export function StopList({ stops, custom, dayLabels, day, editing, selectedId, .
           const { item } = row;
           return (
             <li key={`mine-${item.index}`} className="flex flex-col gap-1">
-              <div className="flex min-h-11 items-center gap-3 rounded-xl border border-dashed border-link bg-white p-3">
+              <div className="flex min-h-11 items-center gap-3 rounded-xl border border-dashed border-link bg-card p-3">
                 <span
                   aria-hidden
                   className="flex size-7 shrink-0 items-center justify-center rounded-md bg-selected text-sm font-bold text-selected-ink"
@@ -80,7 +80,7 @@ export function StopList({ stops, custom, dayLabels, day, editing, selectedId, .
                   )}
                 </span>
               </div>
-              {editing && (
+              {isEditing && (
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -94,7 +94,7 @@ export function StopList({ stops, custom, dayLabels, day, editing, selectedId, .
                     type="button"
                     aria-label={`Xoá ${item.name}`}
                     onClick={() => on.onRemoveCustom(item.index)}
-                    className={`${tool} text-[#a3300a]`}
+                    className={`${tool} text-danger`}
                   >
                     ✕
                   </button>
@@ -120,9 +120,9 @@ export function StopList({ stops, custom, dayLabels, day, editing, selectedId, .
               type="button"
               aria-pressed={selectedId === stop.id}
               onClick={() => on.onSelect(stop.id)}
-              className="flex min-h-11 w-full items-center gap-3 rounded-xl border border-line bg-white p-3 text-left aria-pressed:border-link aria-pressed:bg-selected"
+              className="flex min-h-11 w-full items-center gap-3 rounded-xl border border-line bg-card p-3 text-left aria-pressed:border-link aria-pressed:bg-selected"
             >
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-link text-sm font-bold text-white">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-link text-sm font-bold text-on-strong">
                 {index + 1}
               </span>
               <span>
@@ -137,7 +137,7 @@ export function StopList({ stops, custom, dayLabels, day, editing, selectedId, .
                 ))}
               </span>
             </button>
-            {editing && (
+            {isEditing && (
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -181,7 +181,7 @@ export function StopList({ stops, custom, dayLabels, day, editing, selectedId, .
                   type="button"
                   aria-label={`Bỏ ${stop.name}`}
                   onClick={() => on.onRemove(stop.id)}
-                  className={`${tool} text-[#a3300a]`}
+                  className={`${tool} text-danger`}
                 >
                   ✕
                 </button>

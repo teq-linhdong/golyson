@@ -6,10 +6,10 @@ import { useState } from 'react';
 import type { Experience } from '@/lib/data/schema';
 
 const tints: Record<Experience['tag'], string> = {
-  'Bình minh': 'bg-[#e3f9c0]',
-  'Hoàng hôn': 'bg-[#c3f4e6]',
-  Biển: 'bg-[#c4eefb]',
-  'Ẩm thực': 'bg-[#d2f6cf]',
+  'Bình minh': 'bg-tag-dawn',
+  'Hoàng hôn': 'bg-tag-sunset',
+  Biển: 'bg-tag-sea',
+  'Ẩm thực': 'bg-tag-food',
 };
 
 export function ExperienceList({ items }: { items: Experience[] }) {
@@ -38,7 +38,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
           <li key={item.id}>
             <Link
               href={`/dia-diem/${item.placeIds[0]}`}
-              className="block h-full overflow-hidden rounded-2xl bg-white"
+              className="block h-full overflow-hidden rounded-2xl bg-card"
             >
               <span
                 className={`flex h-24 items-end p-3 text-xs font-semibold md:h-48 ${tints[item.tag]}`}

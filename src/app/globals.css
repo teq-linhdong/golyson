@@ -17,6 +17,14 @@
   --color-line: #cdefe3;
   --color-warning: #8a300a;
   --color-danger: #a3300a;
+  --color-card: #ffffff;
+  --color-on-strong: #ffffff;
+  --color-highlight: #fff3c4;
+  --color-sun: #ffd23f;
+  --color-tag-dawn: #e3f9c0;
+  --color-tag-sunset: #c3f4e6;
+  --color-tag-sea: #c4eefb;
+  --color-tag-food: #d2f6cf;
   --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
 }
 

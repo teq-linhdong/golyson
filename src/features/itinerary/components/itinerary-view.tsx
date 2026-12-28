@@ -32,10 +32,13 @@ import { tripQuery, type Trip } from '@/lib/trip/params';
 import { addStop, decodePlan, encodePlan, moveStop, removeStop } from '@/lib/trip/plan';
 import { saveTrip } from '@/lib/trip/storage';
 
-const ItineraryMap = dynamic(() => import('@/features/itinerary/components/itinerary-map'), {
-  ssr: false,
-  loading: () => <p className="p-4">Đang tải bản đồ…</p>,
-});
+const ItineraryMap = dynamic(
+  () => import('@/features/itinerary/components/itinerary-map').then((m) => m.ItineraryMap),
+  {
+    ssr: false,
+    loading: () => <p className="p-4">Đang tải bản đồ…</p>,
+  },
+);
 
 type Props = {
   trip: Trip;
@@ -58,12 +61,12 @@ export function ItineraryView(props: Props) {
     props;
   const [dayIndex, setDayIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [editing, setEditing] = useState(false);
-  const [confirming, setConfirming] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
 
   /** `index` là null khi đang thêm mới. */
   const [form, setForm] = useState<{ index: number | null; draft: CustomDraft } | null>(null);
-  const [picking, setPicking] = useState(false);
+  const [isPicking, setIsPicking] = useState(false);
   const mapBox = useRef<HTMLDivElement>(null);
   const formBox = useRef<HTMLDivElement>(null);
 
@@ -167,14 +170,14 @@ export function ItineraryView(props: Props) {
 
   function closeForm() {
     setForm(null);
-    setPicking(false);
+    setIsPicking(false);
   }
 
-  function togglePicking(next: boolean) {
-    setPicking(next);
+  function handlePickingToggle(shouldPick: boolean) {
+    setIsPicking(shouldPick);
     setSelectedId(null);
     // Điện thoại: bản đồ nằm trên, có thể đã cuộn khỏi màn hình.
-    if (next) mapBox.current?.scrollIntoView?.({ block: 'nearest' });
+    if (shouldPick) mapBox.current?.scrollIntoView?.({ block: 'nearest' });
   }
 
   function saveCustom() {
@@ -191,7 +194,7 @@ export function ItineraryView(props: Props) {
   function selectDay(index: number) {
     setDayIndex(index);
     setSelectedId(null);
-    setConfirming(false);
+    setIsConfirming(false);
     closeForm();
   }
 
@@ -208,7 +211,7 @@ export function ItineraryView(props: Props) {
         <ItineraryMap
           stops={mapStops}
           custom={mapCustom}
-          picking={picking}
+          isPicking={isPicking}
           picked={form?.draft.point}
           onPick={({ lat, lng }) => {
             setForm(
@@ -221,20 +224,20 @@ export function ItineraryView(props: Props) {
                   },
                 },
             );
-            setPicking(false);
+            setIsPicking(false);
             formBox.current?.scrollIntoView?.({ block: 'nearest' });
           }}
           path={path}
           routes={lineRoutes}
           mapStyle={mapStyle}
           selectedId={selectedId}
-          onSelect={(id) => !picking && setSelectedId(id)}
+          onSelect={(id) => !isPicking && setSelectedId(id)}
         />
         {selectedId && (
           <section
             aria-label="Chi tiết địa điểm"
             onKeyDown={(event) => event.key === 'Escape' && setSelectedId(null)}
-            className="fixed inset-x-0 bottom-0 z-10 max-h-[70dvh] overflow-y-auto rounded-t-3xl bg-white p-4 shadow-2xl md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-10 md:max-h-none md:w-80 md:rounded-2xl"
+            className="fixed inset-x-0 bottom-0 z-10 max-h-[70dvh] overflow-y-auto rounded-t-3xl bg-card p-4 shadow-2xl md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-10 md:max-h-none md:w-80 md:rounded-2xl"
           >
             <div className="mb-2 flex justify-between gap-3">
               <Link href={`/dia-diem/${selectedId}`} className="py-2 text-link underline">
@@ -264,7 +267,7 @@ export function ItineraryView(props: Props) {
           </Link>
         </p>
         {allNotices.map((notice) => (
-          <p key={notice} className="rounded-lg bg-[#fff3c4] p-2 text-sm text-warning">
+          <p key={notice} className="rounded-lg bg-highlight p-2 text-sm text-warning">
             {notice}
           </p>
         ))}
@@ -275,7 +278,7 @@ export function ItineraryView(props: Props) {
               type="button"
               aria-pressed={index === dayIndex}
               onClick={() => selectDay(index)}
-              className="min-h-15 rounded-xl border border-line bg-white p-2 aria-pressed:bg-selected aria-pressed:text-selected-ink"
+              className="min-h-15 rounded-xl border border-line bg-card p-2 aria-pressed:bg-selected aria-pressed:text-selected-ink"
             >
               <span className="block text-sm font-semibold">{label}</span>
               <span className="text-xs">{weather[index]?.short ?? '—'}</span>
@@ -286,15 +289,15 @@ export function ItineraryView(props: Props) {
         <div className="flex items-start justify-between gap-2">
           <button
             type="button"
-            aria-pressed={editing}
+            aria-pressed={isEditing}
             onClick={() => {
-              setEditing(!editing);
-              setConfirming(false);
+              setIsEditing(!isEditing);
+              setIsConfirming(false);
               closeForm();
             }}
             className="min-h-11 rounded-xl border border-link px-4 aria-pressed:bg-selected"
           >
-            {editing ? 'Xong' : 'Sửa lịch'}
+            {isEditing ? 'Xong' : 'Sửa lịch'}
           </button>
           <ShareButton />
         </div>
@@ -313,7 +316,7 @@ export function ItineraryView(props: Props) {
             const item = mine.items[index];
             if (!item) return;
             const { start, end, name, note, point } = item;
-            setPicking(false);
+            setIsPicking(false);
             setForm({ index, draft: { start, end, name, note, point } });
           }}
           onRemoveCustom={(index) => {
@@ -322,7 +325,7 @@ export function ItineraryView(props: Props) {
           }}
           dayLabels={labels}
           day={dayIndex}
-          editing={editing}
+          isEditing={isEditing}
           selectedId={selectedId}
           onSelect={setSelectedId}
           onMove={(id, delta) =>
@@ -338,7 +341,7 @@ export function ItineraryView(props: Props) {
             Tàu về Đảo Lớn lúc {toTime(view.returnBoat)}
           </p>
         )}
-        {editing && (
+        {isEditing && (
           <div ref={formBox} className="flex flex-col gap-2">
             {form ? (
               <CustomPlaceForm
@@ -347,9 +350,9 @@ export function ItineraryView(props: Props) {
                 draft={form.draft}
                 busy={busyExcept(form.index)}
                 geocoderUrl={props.geocoderUrl}
-                picking={picking}
+                isPicking={isPicking}
                 onChange={(draft) => setForm({ ...form, draft })}
-                onPick={togglePicking}
+                onPick={handlePickingToggle}
                 onSave={saveCustom}
                 onCancel={closeForm}
               />
@@ -383,8 +386,8 @@ export function ItineraryView(props: Props) {
                 </SelectContent>
               </Select>
             )}
-            {confirming ? (
-              <div className="rounded-xl bg-[#fff3c4] p-3 text-sm">
+            {isConfirming ? (
+              <div className="rounded-xl bg-highlight p-3 text-sm">
                 <p>
                   Xếp lại sẽ mất các chỉnh sửa của bạn ở mọi ngày. Nơi bạn tự thêm được giữ nguyên.
                 </p>
@@ -393,7 +396,7 @@ export function ItineraryView(props: Props) {
                     type="button"
                     onClick={() => {
                       change(() => generatePlan(places, trip.themes, context));
-                      setConfirming(false);
+                      setIsConfirming(false);
                     }}
                     className="min-h-11 rounded-lg bg-primary px-4 font-bold text-primary-ink"
                   >
@@ -401,8 +404,8 @@ export function ItineraryView(props: Props) {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setConfirming(false)}
-                    className="min-h-11 rounded-lg border border-link bg-white px-4"
+                    onClick={() => setIsConfirming(false)}
+                    className="min-h-11 rounded-lg border border-link bg-card px-4"
                   >
                     Giữ nguyên
                   </button>
@@ -411,7 +414,7 @@ export function ItineraryView(props: Props) {
             ) : (
               <button
                 type="button"
-                onClick={() => setConfirming(true)}
+                onClick={() => setIsConfirming(true)}
                 className="min-h-11 rounded-xl border border-link px-4"
               >
                 Xếp lại tự động

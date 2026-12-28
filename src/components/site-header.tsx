@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const links = [
-  { href: '/', label: 'Trang chủ', wideOnly: true },
+  { href: '/', label: 'Trang chủ', isWideOnly: true },
   { href: '/lich-trinh', label: 'Lịch trình' },
   { href: '/trai-nghiem', label: 'Must try' },
   { href: '/di-chuyen', label: 'Di chuyển' },
@@ -23,7 +23,7 @@ export function SiteHeader() {
             key={link.href}
             href={link.href}
             aria-current={path === link.href ? 'page' : undefined}
-            className={`py-3 aria-[current=page]:font-bold ${link.wideOnly ? 'hidden md:block' : ''}`}
+            className={`py-3 aria-[current=page]:font-bold ${link.isWideOnly ? 'hidden md:block' : ''}`}
           >
             {link.label}
           </Link>

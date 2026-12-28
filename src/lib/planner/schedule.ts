@@ -24,18 +24,18 @@ const NOTABLE_WAIT = 30;
 
 export const HARD_WARNINGS: Warning[] = ['closed', 'late', 'no-boat'];
 
-function visitStart(place: PlanPlace, arrive: number, waitForGolden: boolean) {
+function visitStart(place: PlanPlace, arrive: number, shouldWaitForGolden: boolean) {
   const best = place.bestHours && {
     from: toMinutes(place.bestHours.from),
     to: toMinutes(place.bestHours.to),
   };
-  let start = best && waitForGolden ? Math.max(arrive, best.from) : arrive;
+  let start = best && shouldWaitForGolden ? Math.max(arrive, best.from) : arrive;
   const duration = place.durationMinutes;
   const reasons: WaitReason[] = start > arrive ? ['golden'] : [];
 
   for (const meal of MEALS) {
-    const goldenAtMeal = best && best.from < meal.to && best.to > meal.from;
-    if (!goldenAtMeal && start < meal.to && start + duration > meal.from) {
+    const isGoldenAtMeal = best && best.from < meal.to && best.to > meal.from;
+    if (!isGoldenAtMeal && start < meal.to && start + duration > meal.from) {
       start = meal.to;
       reasons.push(meal.reason);
     }
@@ -60,7 +60,7 @@ function simulate(
   day: DayWindow,
   places: PlanPlace[],
   context: PlanContext,
-  waitForGolden: boolean,
+  shouldWaitForGolden: boolean,
 ): ScheduledDay {
   const { boats } = context;
   let time = day.start;
@@ -88,15 +88,15 @@ function simulate(
 
   const stops: ScheduledStop[] = places.map((place) => {
     let boat: number | undefined;
-    let noBoat = false;
+    let hasNoBoat = false;
     if (place.island !== island) {
       boat = cross(place.island);
-      noBoat = boat === undefined;
+      hasNoBoat = boat === undefined;
     }
     move(place);
-    const { start, wait, warnings } = visitStart(place, time, waitForGolden);
+    const { start, wait, warnings } = visitStart(place, time, shouldWaitForGolden);
     time = start + place.durationMinutes;
-    if (noBoat) warnings.push('no-boat');
+    if (hasNoBoat) warnings.push('no-boat');
     if (time > day.end) warnings.push('late');
     return { id: place.id, start, end: time, boat, wait, warnings };
   });

@@ -17,7 +17,7 @@ function Form({ onSave }: { onSave: () => void }) {
       draft={draft}
       busy={[{ label: 'Chùa Hang', start: 480, end: 540 }]}
       geocoderUrl="https://photon.example/api/"
-      picking={false}
+      isPicking={false}
       onChange={setDraft}
       onPick={() => {}}
       onSave={onSave}

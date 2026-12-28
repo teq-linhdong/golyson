@@ -147,13 +147,16 @@ test('chia sẻ thì chép đúng link', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { value: undefined });
     Object.defineProperty(navigator, 'clipboard', {
-      value: { writeText: async (text: string) => void (document.title = text) },
+      value: { writeText: async (text: string) => void (document.body.dataset.copied = text) },
     });
   });
   await page.goto(link);
   await page.getByRole('button', { name: 'Chia sẻ lịch' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Đã chép link.' })).toBeVisible();
-  expect(await page.title()).toContain('plan=chua-hang,hang-cau;chua-duc');
+  await expect(page.locator('body')).toHaveAttribute(
+    'data-copied',
+    /plan=chua-hang,hang-cau;chua-duc/,
+  );
 });
 
 test('thêm vào lịch trình từ trang địa điểm', async ({ page }) => {

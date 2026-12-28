@@ -1,0 +1,723 @@
+[
+  {
+    "id": "son-thuy",
+    "name": "Nhà hàng Sơn Thủy",
+    "type": "nha-hang",
+    "island": "lon",
+    "address": "Gần Chùa Hang, Lý Sơn",
+    "phone": "0944 510 150",
+    "openHours": "09:00-22:00",
+    "summary": "Nhà hàng hải sản và món đặc sản, gần Chùa Hang, đường vào hơi khó tìm. Các nguồn ghi giờ mở và số điện thoại khác nhau.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://pasgo.vn/kham-pha/top-cac-quan-an-ngon-o-dao-ly-son-dang-thu-1830",
+      "https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/",
+      "https://phuquocexpress.com/top-dac-san-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dai-hang",
+    "name": "Cơm hải sản Đại Hằng",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Đường bờ kè ven biển, thôn Tây, Lý Sơn",
+    "phone": "0941 390 279",
+    "openHours": "07:00-22:30",
+    "summary": "Quán cơm hải sản gần cầu cảng, thực đơn nhiều món đảo. Số điện thoại, giờ mở và mức giá mỗi nguồn một khác.",
+    "sources": [
+      "https://vivulyson.com/top-nha-hang-ly-son",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://pasgo.vn/kham-pha/top-cac-quan-an-ngon-o-dao-ly-son-dang-thu-1830",
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hon-ngoc",
+    "name": "Nhà bè hải sản Hòn Ngọc",
+    "type": "nha-hang",
+    "island": "lon",
+    "address": "Thôn Đông, xã An Vĩnh, Lý Sơn",
+    "phone": "0961 855 011",
+    "openHours": "09:00-22:00",
+    "priceRange": "100.000-200.000đ/người (nguồn khác ghi cao hơn)",
+    "summary": "Nhà hàng nổi trên bè ở vịnh neo tàu, khách chọn hải sản tươi để chế biến tại chỗ.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://vivulyson.com/top-nha-hang-ly-son",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://pasgo.vn/kham-pha/top-cac-quan-an-ngon-o-dao-ly-son-dang-thu-1830",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hai-au",
+    "name": "Nhà hàng - Karaoke Hải Âu",
+    "type": "nha-hang",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh, Lý Sơn",
+    "phone": "0947 845 979",
+    "openHours": "09:00-22:00",
+    "summary": "Nhà hàng hải sản hấp, nướng, có kèm karaoke. Giờ mở cửa giữa các nguồn chưa khớp.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://vivulyson.com/top-nha-hang-ly-son",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hoang-khuyen",
+    "name": "Nhà hàng Hoàng Khuyên",
+    "type": "nha-hang",
+    "island": "lon",
+    "address": "Thôn Tây, An Vĩnh, Lý Sơn",
+    "phone": "0911 692 069",
+    "openHours": "08:00-23:00",
+    "priceRange": "200.000-300.000đ/người (nguồn khác ghi 120.000-350.000đ)",
+    "summary": "Nhà hàng hai tầng gần cảng, thực đơn hải sản rộng, hợp đoàn đông.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://vivulyson.com/top-nha-hang-ly-son",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://pasgo.vn/kham-pha/top-cac-quan-an-ngon-o-dao-ly-son-dang-thu-1830",
+      "https://phuquocexpress.com/top-dac-san-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "ut-ngoc",
+    "name": "Cơm hải sản Út Ngọc",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Cầu cảng cá Lý Sơn, thôn Tây",
+    "phone": "0903 578 538",
+    "openHours": "06:00-22:30",
+    "priceRange": "Suất cơm từ khoảng 25.000đ",
+    "summary": "Quán cơm hải sản bình dân ở khu cảng cá, có suất cơm giá rẻ và hải sản gọi món. Số điện thoại, giờ mở các nguồn ghi khác nhau.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "xuan-truyen",
+    "name": "Nhà hàng Xuân Truyền",
+    "type": "nha-hang",
+    "island": "lon",
+    "address": "Thôn Tây, xã An Hải, Lý Sơn",
+    "phone": "0961 292 148",
+    "openHours": "08:00-22:00",
+    "priceRange": "100.000-300.000đ/người",
+    "summary": "Quán ven đường biển, nổi bật với gỏi tỏi, cá chình hầm chuối và cá đuối nướng.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://vivulyson.com/hai-san-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bien-nho",
+    "name": "Hải sản Biển Nhớ",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Xã An Vĩnh, Lý Sơn",
+    "phone": "0965 989 110",
+    "openHours": "10:30-21:00",
+    "priceRange": "40.000-170.000đ/món",
+    "summary": "Quán hải sản gần cầu cảng, ngắm biển buổi tối.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "long-hien",
+    "name": "Hải sản Long Hiền",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Gần cảng Lý Sơn, thôn Tây, An Vĩnh",
+    "phone": "0393 917 145",
+    "openHours": "14:00-23:00",
+    "priceRange": "55.000-120.000đ/món",
+    "summary": "Quán hải sản khu chợ đêm, cách cảng không xa, đông khách buổi tối. Giờ mở cửa các nguồn ghi khác nhau.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://vivulyson.com/top-nha-hang-ly-son",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "thanh-loi",
+    "name": "Hải sản Thành Lợi",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Bến khách cầu cảng Lý Sơn",
+    "phone": "0983 364 222",
+    "openHours": "17:00-22:00",
+    "priceRange": "150.000-400.000đ/người (giá món ghi khác nhau giữa các nguồn)",
+    "summary": "Quán nhậu hải sản ở bến cầu cảng, có dãy bếp nướng, được khen nước chấm; chủ yếu bán buổi chiều tối.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "phat-hai",
+    "name": "Hải sản Phát Hải",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh, Lý Sơn",
+    "phone": "0972 382 981",
+    "priceRange": "200.000-300.000đ/người (nguồn khác ghi khoảng rộng hơn)",
+    "summary": "Quán hải sản ngoài trời gần khách sạn Mường Thanh. Số điện thoại và giờ mở cửa rất khác nhau giữa các bài.",
+    "sources": [
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://toplist.vn/top-list/nha-hang-quan-an-ngon-nhat-tai-ly-son-quang-ngai-43021.htm",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://pasgo.vn/kham-pha/top-cac-quan-an-ngon-o-dao-ly-son-dang-thu-1830"
+    ],
+    "verified": false
+  },
+  {
+    "id": "khoi-chieu",
+    "name": "Khói Chiều Quán",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Thôn Đông, Lý Sơn",
+    "phone": "0938 074 767",
+    "openHours": "10:00-23:59",
+    "priceRange": "40.000-400.000đ",
+    "summary": "Quán hải sản và đặc sản đảo, có ốc tượng, chè rong biển.",
+    "sources": [
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052",
+      "https://namthientravel.com.vn/dac-san-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hoa-bien",
+    "name": "Hải sản Hoa Biển",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh, Lý Sơn",
+    "phone": "0255 3867 522",
+    "openHours": "10:00-21:00",
+    "priceRange": "100.000-300.000đ",
+    "summary": "Quán hải sản ở thôn Đông.",
+    "sources": [
+      "https://vivulyson.com/hai-san-ly-son",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "oc-sang-sang",
+    "name": "Quán ốc Sang Sang",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh, Lý Sơn",
+    "openHours": "09:00-21:00",
+    "priceRange": "10.000-100.000đ",
+    "summary": "Quán chuyên ốc và hải sản, nổi bật ốc xà cừ xào sả ớt.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://www.tuannguyentravel.com/tin-tuc/dia-diem-an-uong-o-ly-son-1703.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nhau-anh-hung",
+    "name": "Nhậu bình dân anh Hưng",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "An Hải, Lý Sơn",
+    "openHours": "15:00-01:00",
+    "priceRange": "12.000-150.000đ",
+    "summary": "Quán nhậu bình dân mở khuya, có cánh gà nướng, lẩu hải sản.",
+    "sources": ["https://vivulyson.com/quan-an-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "bun-cha-ca-phuong-chau",
+    "name": "Bún chả cá Phương Châu",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Cầu cảng cá Lý Sơn, thôn Tây, An Vĩnh",
+    "openHours": "06:00-11:00",
+    "priceRange": "Khoảng 25.000đ/tô",
+    "summary": "Quán ăn sáng đông khách gần cầu cảng, có bún chả cá, hủ tiếu xương.",
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/",
+      "https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bun-cha-ca-bich-vien",
+    "name": "Bún chả cá Bích Viên",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Thôn Đông, xã An Hải, Lý Sơn",
+    "openHours": "07:00-21:00",
+    "summary": "Quán bún chả cá ở thôn Đông.",
+    "sources": ["https://www.foody.vn/quang-ngai/bich-vien-bun-cha-ca-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "my-quang-tuyet-vy",
+    "name": "Mỳ Quảng Tuyết Vy",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "94F6+PG8, thôn Đông, Lý Sơn",
+    "priceRange": "Mì Quảng từ 30.000đ/tô",
+    "summary": "Quán địa phương bán mì Quảng, món ăn sáng.",
+    "sources": [
+      "https://dulich9.com/nhung-mon-an-sang-hap-dan-ngon-re-o-dao-ly-son.html",
+      "https://trustpilot.com.vn/co-so/my-quang-tuyet-vy"
+    ],
+    "verified": false
+  },
+  {
+    "id": "sun-ly-son",
+    "name": "Sun Lý Sơn",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Bãi biển cạnh Hang Câu",
+    "phone": "0969 588 696",
+    "summary": "Điểm ăn sát biển cạnh Hang Câu, nhận tiệc nướng, kèm đi thuyền, lặn ngắm san hô.",
+    "sources": ["https://camnangdulichlyson.com/nhung-quan-an-ngon-tai-ly-son/"],
+    "verified": false
+  },
+  {
+    "id": "be-nhi",
+    "name": "Quán Bé Nhi",
+    "type": "quan-an",
+    "island": "lon",
+    "address": "Thôn Tây, Lý Sơn",
+    "summary": "Quán được nhắc có món gỏi rong biển.",
+    "sources": [
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "huynh-de",
+    "name": "Quán hải sản Huynh Đệ",
+    "type": "quan-an",
+    "island": "lon",
+    "summary": "Quán hải sản trên Đảo Lớn; nguồn chỉ nêu tên.",
+    "sources": ["https://hdvlocal.com/blogs/du-lich/mon-ngon-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "com-hai-san-68",
+    "name": "Cơm hải sản 68",
+    "type": "quan-an",
+    "island": "lon",
+    "summary": "Quán cơm hải sản trên Đảo Lớn; nguồn chỉ nêu tên.",
+    "sources": ["https://hdvlocal.com/blogs/du-lich/mon-ngon-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "an-sang-co-thien",
+    "name": "Quán ăn sáng Cô Thiện",
+    "type": "quan-an",
+    "island": "lon",
+    "summary": "Quán ăn sáng trên Đảo Lớn; nguồn chỉ nêu tên.",
+    "sources": ["https://hdvlocal.com/blogs/du-lich/mon-ngon-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "che-co-lin",
+    "name": "Chè cô Lin",
+    "type": "quan-nuoc",
+    "island": "lon",
+    "summary": "Quán chè có rau câu dừa và chè Thái.",
+    "sources": ["https://www.tuannguyentravel.com/tin-tuc/dia-diem-an-uong-o-ly-son-1703.html"],
+    "verified": false
+  },
+  {
+    "id": "quan-co-thanh",
+    "name": "Quán cô Thạnh cổng Tò Vò",
+    "type": "quan-nuoc",
+    "island": "lon",
+    "address": "93QX+RHF, Lý Sơn",
+    "openHours": "05:00-19:00",
+    "summary": "Quán võng mái tranh cạnh biển gần cổng Tò Vò, có cà phê, hải sản và bánh xèo.",
+    "sources": ["https://wikidulich.com/10-quan-cafe-o-ly-son-view-bien.html"],
+    "verified": false
+  },
+  {
+    "id": "nha-be-seaview",
+    "name": "Nhà Bè Cafe Seaview",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "93PV+66F, An Vĩnh, Lý Sơn",
+    "openHours": "06:00-22:00",
+    "summary": "Quán cà phê sát biển, mộc mạc, ngắm bình minh và hoàng hôn; có đồ ăn sáng nhẹ. Giờ đóng cửa các nguồn ghi 18:00 hoặc 22:00.",
+    "sources": [
+      "https://wikidulich.com/10-quan-cafe-o-ly-son-view-bien.html",
+      "https://toplist.vn/top-list/quan-ca-phe-view-dep-nhat-ly-son-quang-ngai-40597.htm",
+      "https://tripi.vn/blog/vi/du-lich/top-7-quan-ca-phe-so-huu-view-dep-nhat-tai-ly-son-quang-ngai-tripi",
+      "https://hdvlocal.com/blogs/du-lich/top-quan-ca-phe-ly-son"
+    ],
+    "verified": false
+  },
+  {
+    "id": "coc-pro",
+    "name": "Cóc Pro",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Tây, xã An Vĩnh, Lý Sơn",
+    "phone": "0978 501 198",
+    "openHours": "06:30-22:00",
+    "priceRange": "15.000-40.000đ",
+    "summary": "Quán cà phê phong cách hoài cổ, có sinh tố và món nhẹ.",
+    "sources": [
+      "https://wikidulich.com/10-quan-cafe-o-ly-son-view-bien.html",
+      "https://toplist.vn/top-list/quan-ca-phe-view-dep-nhat-ly-son-quang-ngai-40597.htm",
+      "https://topquangngai.vn/top-quan-ca-phe-view-dep-o-ly-son-quang-ngai/",
+      "https://top7vietnam.com/dia-diem/top-7-quan-cafe-tai-ly-son-quang-ngai/",
+      "https://tourdulichgiare.com.vn/nhung-quan-cafe-dep-tai-dao-ly-son/",
+      "https://www.tuannguyentravel.com/tin-tuc/dia-diem-an-uong-o-ly-son-1703.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "trung-duong",
+    "name": "Cà phê Trùng Dương",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Đông, Lý Sơn",
+    "phone": "0909 828 809",
+    "openHours": "06:00-23:00",
+    "summary": "Quán ven biển sáng sủa, nhiều kính, được ưa chụp ảnh, chuyên nước ép và sinh tố.",
+    "sources": [
+      "https://wikidulich.com/10-quan-cafe-o-ly-son-view-bien.html",
+      "https://toplist.vn/top-list/quan-ca-phe-view-dep-nhat-ly-son-quang-ngai-40597.htm",
+      "https://hdvlocal.com/blogs/du-lich/top-quan-ca-phe-ly-son",
+      "https://tripi.vn/blog/vi/du-lich/top-7-quan-ca-phe-so-huu-view-dep-nhat-tai-ly-son-quang-ngai-tripi"
+    ],
+    "verified": false
+  },
+  {
+    "id": "blue-islands",
+    "name": "Cafe Blue Islands",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Tây, xã An Vĩnh, Lý Sơn",
+    "phone": "0988 201 667",
+    "openHours": "06:30-23:00",
+    "priceRange": "15.000-45.000đ",
+    "summary": "Quán vườn nhiều cây, mái lá, ngắm hoàng hôn. Số điện thoại có hai phiên bản giữa các nguồn.",
+    "sources": [
+      "https://wikidulich.com/10-quan-cafe-o-ly-son-view-bien.html",
+      "https://toplist.vn/top-list/quan-ca-phe-view-dep-nhat-ly-son-quang-ngai-40597.htm",
+      "https://topquangngai.vn/top-quan-ca-phe-view-dep-o-ly-son-quang-ngai/",
+      "https://top7vietnam.com/dia-diem/top-7-quan-cafe-tai-ly-son-quang-ngai/",
+      "https://hdvlocal.com/blogs/du-lich/top-quan-ca-phe-ly-son",
+      "https://tourdulichgiare.com.vn/nhung-quan-cafe-dep-tai-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cu-lao-xua",
+    "name": "Cù Lao Xưa Coffee & Milk Tea",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Đông, Lý Sơn",
+    "phone": "0979 488 732",
+    "openHours": "06:00-22:00",
+    "priceRange": "Từ 35.000đ",
+    "summary": "Quán cà phê và trà sữa trang trí giản dị gần biển.",
+    "sources": [
+      "https://toplist.vn/top-list/quan-ca-phe-view-dep-nhat-ly-son-quang-ngai-40597.htm",
+      "https://tripi.vn/blog/vi/du-lich/top-7-quan-ca-phe-so-huu-view-dep-nhat-tai-ly-son-quang-ngai-tripi"
+    ],
+    "verified": false
+  },
+  {
+    "id": "napoli",
+    "name": "Napoli Cafe",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Đội 5, Lý Sơn",
+    "phone": "0978 412 237",
+    "summary": "Quán nhiều cây cảnh, không khí hoài cổ, buổi tối có đèn màu. Địa chỉ và số điện thoại các nguồn chưa thống nhất.",
+    "sources": [
+      "https://toplist.vn/top-list/quan-ca-phe-view-dep-nhat-ly-son-quang-ngai-40597.htm",
+      "https://topquangngai.vn/top-quan-ca-phe-view-dep-o-ly-son-quang-ngai/",
+      "https://top7vietnam.com/dia-diem/top-7-quan-cafe-tai-ly-son-quang-ngai/",
+      "https://tripi.vn/blog/vi/du-lich/top-7-quan-ca-phe-so-huu-view-dep-nhat-tai-ly-son-quang-ngai-tripi"
+    ],
+    "verified": false
+  },
+  {
+    "id": "huy-nguyen",
+    "name": "Cafe Homestay Huy Nguyễn",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Đông, An Vĩnh, Lý Sơn",
+    "phone": "0373 741 557",
+    "openHours": "06:00-22:00",
+    "summary": "Cà phê sân vườn kết hợp homestay, hướng biển, giá bình dân.",
+    "sources": [
+      "https://toplist.vn/top-list/quan-ca-phe-view-dep-nhat-ly-son-quang-ngai-40597.htm",
+      "https://tripi.vn/blog/vi/du-lich/top-7-quan-ca-phe-so-huu-view-dep-nhat-tai-ly-son-quang-ngai-tripi",
+      "https://wikidulich.com/10-quan-cafe-o-ly-son-view-bien.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bien-dao",
+    "name": "Cà phê Biển Đảo",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Đông, xã An Hải, Lý Sơn",
+    "phone": "0964 170 612",
+    "openHours": "06:00-23:00",
+    "summary": "Quán ven biển dựng dáng tàu cá, thoáng mát.",
+    "sources": [
+      "https://wikidulich.com/10-quan-cafe-o-ly-son-view-bien.html",
+      "https://topquangngai.vn/top-quan-ca-phe-view-dep-o-ly-son-quang-ngai/",
+      "https://tourdulichgiare.com.vn/nhung-quan-cafe-dep-tai-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "thang-10",
+    "name": "Tiệm trà Tháng 10",
+    "type": "quan-nuoc",
+    "island": "lon",
+    "address": "94C9+M2R, thôn Tây, Lý Sơn",
+    "openHours": "09:00-22:00",
+    "summary": "Tiệm trà nhỏ kiểu hoài cổ, trà hoa, trà trái cây và bánh ngọt; không có view biển.",
+    "sources": ["https://wikidulich.com/10-quan-cafe-o-ly-son-view-bien.html"],
+    "verified": false
+  },
+  {
+    "id": "ly-son-center-cafe",
+    "name": "Lý Sơn Center Cafe",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Cầu cảng Lý Sơn",
+    "phone": "0255 3867 979",
+    "priceRange": "15.000-45.000đ",
+    "summary": "Quán ngay cầu cảng, nhiều tầng ngắm biển, có đồ uống và món điểm tâm.",
+    "sources": [
+      "https://topquangngai.vn/top-quan-ca-phe-view-dep-o-ly-son-quang-ngai/",
+      "https://top7vietnam.com/dia-diem/top-7-quan-cafe-tai-ly-son-quang-ngai/",
+      "https://tourdulichgiare.com.vn/nhung-quan-cafe-dep-tai-dao-ly-son/",
+      "https://www.tuannguyentravel.com/tin-tuc/dia-diem-an-uong-o-ly-son-1703.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "milano",
+    "name": "Milano Coffee",
+    "type": "ca-phe",
+    "island": "lon",
+    "phone": "0858 453 678",
+    "summary": "Quán cà phê trên Đảo Lớn; nên gọi hỏi giờ mở cửa.",
+    "sources": ["https://hdvlocal.com/blogs/du-lich/top-quan-ca-phe-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "highlight",
+    "name": "Cà phê HighLight",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Đông, Lý Sơn",
+    "phone": "0367 899 045",
+    "summary": "Quán cà phê ở thôn Đông.",
+    "sources": ["https://top7vietnam.com/dia-diem/top-7-quan-cafe-tai-ly-son-quang-ngai/"],
+    "verified": false
+  },
+  {
+    "id": "ba-hoi",
+    "name": "Cà phê Ba Hội",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Tây, Lý Sơn",
+    "phone": "0334 077 414",
+    "summary": "Quán cà phê ở thôn Tây.",
+    "sources": ["https://top7vietnam.com/dia-diem/top-7-quan-cafe-tai-ly-son-quang-ngai/"],
+    "verified": false
+  },
+  {
+    "id": "vuon-dua",
+    "name": "Cà phê Vườn Dừa",
+    "type": "ca-phe",
+    "island": "lon",
+    "address": "Thôn Đông, Lý Sơn",
+    "summary": "Quán cà phê ở thôn Đông.",
+    "sources": ["https://top7vietnam.com/dia-diem/top-7-quan-cafe-tai-ly-son-quang-ngai/"],
+    "verified": false
+  },
+  {
+    "id": "cho-ly-son",
+    "name": "Chợ Lý Sơn",
+    "type": "khac",
+    "island": "lon",
+    "address": "Khu dân cư số 1, Lý Sơn",
+    "summary": "Chợ chính của đảo, bán tỏi, hải sản, bánh và quà đặc sản; họp chủ yếu buổi sáng.",
+    "sources": [
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://dulich9.com/nhung-mon-an-sang-hap-dan-ngon-re-o-dao-ly-son.html"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cho-dem",
+    "name": "Chợ đêm Lý Sơn",
+    "type": "khac",
+    "island": "lon",
+    "address": "Gần ngã ba cầu cảng Lý Sơn",
+    "summary": "Khu ăn đêm gần cầu cảng, chọn hải sản tươi và chế biến tại chỗ.",
+    "sources": [
+      "https://www.tuannguyentravel.com/tin-tuc/dia-diem-an-uong-o-ly-son-1703.html",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dac-san-dori",
+    "name": "Đặc sản Dori",
+    "type": "khac",
+    "island": "lon",
+    "address": "Cảng cá Lý Sơn, thôn Tây",
+    "summary": "Cửa hàng đặc sản: tỏi, tỏi đen, hải sản khô, rong sụn, đồ lưu niệm.",
+    "sources": [
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dac-san-quoc-cuong",
+    "name": "Đặc sản Quốc Cường",
+    "type": "khac",
+    "island": "lon",
+    "address": "Đội 2, thôn Tây, Lý Sơn",
+    "summary": "Cửa hàng bán tỏi và rong sụn khô.",
+    "sources": ["https://phuquocexpress.com/top-dac-san-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "ly-son-foods",
+    "name": "Lý Sơn Foods",
+    "type": "khac",
+    "island": "lon",
+    "address": "Thôn Tây, Lý Sơn",
+    "summary": "Nơi bán mắm nhum.",
+    "sources": ["https://phuquocexpress.com/top-dac-san-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "cha-ca-kim-quy",
+    "name": "Cơ sở chả cá Kim Quy",
+    "type": "khac",
+    "island": "lon",
+    "address": "Thôn Tây, Lý Sơn",
+    "summary": "Cơ sở bán chả cá Lý Sơn.",
+    "sources": ["https://phuquocexpress.com/top-dac-san-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "hiep-vu",
+    "name": "Hải sản Hiệp Vũ",
+    "type": "quan-an",
+    "island": "be",
+    "address": "Thôn Bắc, xã An Bình (Đảo Bé)",
+    "openHours": "08:00-22:00",
+    "summary": "Quán hải sản và món Việt trên Đảo Bé, có chỗ ngồi rộng.",
+    "sources": ["https://www.foody.vn/quang-ngai/hai-san-hiep-vu"],
+    "verified": false
+  },
+  {
+    "id": "gio-bien",
+    "name": "Homestay và nhà hàng Gió Biển",
+    "type": "nha-hang",
+    "island": "be",
+    "address": "Đảo Bé (An Bình)",
+    "phone": "037 223 9290",
+    "summary": "Cơ sở ven biển Đảo Bé kết hợp lưu trú, nhà hàng, cà phê. Có nguồn ghi số khác.",
+    "sources": ["https://www.facebook.com/dulichlyson/"],
+    "verified": false
+  },
+  {
+    "id": "ngo-homestay",
+    "name": "Ngộ Homestay",
+    "type": "khac",
+    "island": "be",
+    "address": "Đảo Bé (An Bình)",
+    "phone": "0935 003 553",
+    "summary": "Homestay Đảo Bé nhận đặt ăn uống, kèm xe điện và lặn ngắm san hô.",
+    "sources": ["https://www.facebook.com/hoccungMs.Tuyet/"],
+    "verified": false
+  },
+  {
+    "id": "thien-nhan",
+    "name": "Homestay Thiện Nhân",
+    "type": "khac",
+    "island": "be",
+    "address": "C3GJ+P77, thôn Bắc (Đảo Bé)",
+    "phone": "0379 076 387",
+    "summary": "Homestay trên Đảo Bé, được trang danh bạ xếp loại nhà hàng.",
+    "sources": ["https://trustpilot.com.vn/co-so/homestay-thien-nhan-dao-be-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "thena-camping",
+    "name": "Homestay Thena Camping",
+    "type": "khac",
+    "island": "be",
+    "address": "An Bình (Đảo Bé)",
+    "summary": "Khu homestay cắm trại Đảo Bé, được khen đồ ăn ngon; số điện thoại trên nguồn đã cũ nên bỏ qua.",
+    "sources": ["https://vivulyson.com/dao-be"],
+    "verified": false
+  }
+]

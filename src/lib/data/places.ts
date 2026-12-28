@@ -2,9 +2,9 @@ import 'server-only';
 
 import placesJson from '@data/places.json';
 
-import { placesSchema, type Place } from '@/lib/data/schema';
+import { isLocated, placesSchema, type Place } from '@/lib/data/schema';
 
-const places = placesSchema.parse(placesJson);
+const places = placesSchema.parse(placesJson).filter(isLocated);
 
 export function getPlaces(): Place[] {
   return places;

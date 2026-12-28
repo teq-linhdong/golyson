@@ -1,0 +1,333 @@
+[
+  {
+    "id": "toi-ly-son",
+    "name": "Tỏi Lý Sơn",
+    "description": "Đặc sản trứ danh trồng trên nền cát san hô, củ nhỏ, thơm dịu, hay được mua làm quà.",
+    "season": "Trồng một vụ, gieo từ tháng 9; thu hoạch đầu năm (nguồn ghi tháng Giêng âm lịch hoặc tháng 2-3)",
+    "priceNote": "Khoảng 800.000-1.000.000đ/kg",
+    "eateryIds": ["cho-ly-son", "dac-san-dori", "dac-san-quoc-cuong"],
+    "sources": [
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://shopdiphuot.com/kinh-nghiem-du-lich-ly-son-tu-tuc-2020/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "toi-co-don",
+    "name": "Tỏi cô đơn",
+    "description": "Tỏi mỗi củ chỉ có một tép, thơm đậm, được coi là loại quý để làm quà.",
+    "eateryIds": ["cho-ly-son", "dac-san-dori"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "toi-den",
+    "name": "Tỏi đen",
+    "description": "Tỏi trắng được lên men ở nhiệt độ kiểm soát đến khi chuyển đen.",
+    "eateryIds": ["dac-san-dori"],
+    "sources": [
+      "https://chacalysonngon.wordpress.com/2019/10/17/diem-danh-nhung-dac-san-ly-son-lam-qua-dung-chat/",
+      "https://namthientravel.com.vn/dac-san-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hanh-tim",
+    "name": "Hành tím Lý Sơn",
+    "description": "Củ nhỏ, tím sẫm, rất thơm.",
+    "eateryIds": [],
+    "sources": ["https://phuquocexpress.com/top-dac-san-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "goi-toi",
+    "name": "Gỏi tỏi",
+    "description": "Thân và củ tỏi non hấp bớt hăng, trộn rau thơm, đậu phộng, ăn kèm bánh tráng.",
+    "eateryIds": [
+      "dai-hang",
+      "khoi-chieu",
+      "son-thuy",
+      "xuan-truyen",
+      "ut-ngoc",
+      "thanh-loi",
+      "cho-dem"
+    ],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cua-huynh-de",
+    "name": "Cua Huỳnh Đế",
+    "description": "Cua lớn mai đỏ hồng, thịt chắc ngọt, ngon nhất khi hấp.",
+    "priceNote": "Khoảng 1.000.000đ/kg trở lên, tùy cỡ",
+    "eateryIds": [
+      "son-thuy",
+      "xuan-truyen",
+      "khoi-chieu",
+      "cho-ly-son",
+      "hon-ngoc",
+      "thanh-loi",
+      "phat-hai"
+    ],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cua-dep",
+    "name": "Cua dẹp (cua đá)",
+    "description": "Cua đá vỏ cứng sẫm màu, thường hấp sả, nướng hoặc xào sả ớt.",
+    "priceNote": "Một cửa hàng đăng khoảng 790.000đ/kg",
+    "eateryIds": ["ut-ngoc", "hon-ngoc"],
+    "sources": [
+      "https://vivulyson.com/dao-be",
+      "https://shopdiphuot.com/kinh-nghiem-du-lich-ly-son-tu-tuc-2020/",
+      "https://haisanlyson.com/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "tom-hum",
+    "name": "Tôm hùm",
+    "description": "Tôm hùm thịt ngọt, hay nướng ăn với muối ớt xanh hoặc hấp.",
+    "eateryIds": ["hoang-khuyen", "xuan-truyen", "ut-ngoc", "hoa-bien"],
+    "sources": [
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://hongngocha.com/top-quan-an-ngon-tai-dao-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "ca-ta-ma",
+    "name": "Cá tà ma",
+    "description": "Cá rạn đá khó đánh bắt, thịt chắc ngọt, dùng nướng, nấu canh chua hoặc lẩu.",
+    "season": "Quanh năm",
+    "eateryIds": ["ut-ngoc", "dai-hang", "long-hien", "xuan-truyen"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nhum-chao-nhum",
+    "name": "Nhum và cháo nhum",
+    "description": "Cháo nấu từ gạch nhum (cầu gai) bắt quanh gành đá, vị béo mặn; nhum còn được nướng mỡ hành.",
+    "eateryIds": ["hoang-khuyen", "phat-hai", "hon-ngoc", "ut-ngoc", "long-hien"],
+    "sources": [
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "mam-nhum",
+    "name": "Mắm nhum",
+    "description": "Gạch nhum ủ muối, màu đỏ vàng, ăn với thịt luộc, rau và bánh tráng.",
+    "eateryIds": ["ly-son-foods", "cho-ly-son"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "mam-ca-gio-nhi",
+    "name": "Mắm cá giò nhí",
+    "description": "Mắm làm từ cá giò con xương mềm, ăn nguyên con với tỏi ớt, rau, thịt luộc.",
+    "eateryIds": [],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "oc-tuong",
+    "name": "Ốc tượng",
+    "description": "Ốc to, thịt trắng dày, giòn ngọt; làm gỏi, nấu cháo hoặc luộc chấm mắm ớt.",
+    "eateryIds": ["hon-ngoc", "khoi-chieu"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "oc-xa-cu",
+    "name": "Ốc xà cừ (ốc cừ) xào sả ớt",
+    "description": "Ốc nhỏ dai ngọt xào cay thơm, món nhắm quen thuộc.",
+    "eateryIds": ["hoang-khuyen", "ut-ngoc", "dai-hang", "oc-sang-sang", "khoi-chieu"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hau-son",
+    "name": "Hàu son xào đu đủ",
+    "description": "Hàu nhỏ sống ở rạn cát san hô, xào đu đủ xanh và đậu phộng.",
+    "eateryIds": ["xuan-truyen", "dai-hang"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "goi-rong-bien",
+    "name": "Gỏi rong biển",
+    "description": "Rong biển tươi trộn rau thơm, đậu phộng, giòn mát.",
+    "season": "Thu hoạch khoảng tháng 2-4",
+    "eateryIds": ["ut-ngoc", "son-thuy", "be-nhi", "long-hien"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "che-rong-bien",
+    "name": "Chè rong biển",
+    "description": "Rong biển nấu với đậu xanh, có nơi thêm nước cốt dừa, giải nhiệt.",
+    "season": "Được ưa dùng mùa hè",
+    "eateryIds": ["khoi-chieu", "cho-ly-son"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "xu-xoa",
+    "name": "Xu xoa (chè xoa xoa)",
+    "description": "Thạch nấu từ rau câu biển phơi khô, ăn với nước đường, gừng và đá.",
+    "priceNote": "Khoảng 10.000đ/ly (Đảo Bé)",
+    "eateryIds": ["cho-ly-son", "khoi-chieu"],
+    "sources": ["https://phuquocexpress.com/top-dac-san-ly-son", "https://vivulyson.com/dao-be"],
+    "verified": false
+  },
+  {
+    "id": "goi-sua",
+    "name": "Gỏi sứa",
+    "description": "Sứa trộn rau thơm, mè, đậu phộng, nước trộn chua ngọt.",
+    "eateryIds": ["son-thuy", "ut-ngoc"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://vivulyson.com/dao-be"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cha-ca",
+    "name": "Chả cá Lý Sơn",
+    "description": "Chả làm từ cá mú đỏ quết tay, thêm tỏi đảo, hấp hoặc chiên.",
+    "eateryIds": ["cha-ca-kim-quy", "long-hien"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bun-cha-ca",
+    "name": "Bún chả cá",
+    "description": "Món sáng với chả cá tươi, nước dùng ngọt thanh.",
+    "priceNote": "Khoảng 10.000-30.000đ/tô",
+    "eateryIds": ["bun-cha-ca-phuong-chau", "bun-cha-ca-bich-vien"],
+    "sources": [
+      "https://vivulyson.com/quan-an-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "banh-it-la-gai",
+    "name": "Bánh ít lá gai",
+    "description": "Bánh nếp lá gai nhân đậu xanh hoặc dừa, gói lá chuối, hay có trong lễ và Tết.",
+    "season": "Bán quanh năm",
+    "eateryIds": ["cho-ly-son"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/",
+      "https://www.traveloka.com/vi-vn/explore/culinary/dac-san-ly-son/148052"
+    ],
+    "verified": false
+  },
+  {
+    "id": "keo-guong-mach-nha",
+    "name": "Kẹo gương đậu phộng và mạch nha",
+    "description": "Kẹo giòn mỏng với đậu phộng, mè và mạch nha dẻo ngọt, làm quà giá mềm.",
+    "eateryIds": ["cho-ly-son"],
+    "sources": [
+      "https://vivulyson.com/dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hai-san-kho",
+    "name": "Hải sản khô",
+    "description": "Cá, tôm, mực phơi khô, dễ bảo quản và mang về.",
+    "eateryIds": ["dac-san-dori", "cho-ly-son"],
+    "sources": [
+      "https://phuquocexpress.com/top-dac-san-ly-son",
+      "https://namthientravel.com.vn/dac-san-ly-son/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "muc-mot-nang",
+    "name": "Mực một nắng",
+    "description": "Mực phơi đúng một nắng nên còn mềm ngọt, dùng nướng, chiên hoặc xào.",
+    "priceNote": "Khoảng 500.000đ/kg (giá một cửa hàng đăng)",
+    "eateryIds": [],
+    "sources": ["https://vuatoi.com.vn/san-pham/ca-thieu-tam-vua-toi/", "https://haisanlyson.com/"],
+    "verified": false
+  },
+  {
+    "id": "rong-sun-kho",
+    "name": "Rong sụn khô",
+    "description": "Rong biển khô nhẹ, để lâu được, làm gỏi hoặc nấu canh mát.",
+    "eateryIds": ["dac-san-dori", "dac-san-quoc-cuong"],
+    "sources": ["https://phuquocexpress.com/top-dac-san-ly-son"],
+    "verified": false
+  },
+  {
+    "id": "rau-chan-vit-bien",
+    "name": "Rau chân vịt biển khô",
+    "description": "Rong khô dân đảo hay dùng nấu chè, nấu canh ngọt.",
+    "eateryIds": [],
+    "sources": ["https://phuquocexpress.com/top-dac-san-ly-son"],
+    "verified": false
+  }
+]

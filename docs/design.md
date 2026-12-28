@@ -107,11 +107,12 @@ Schema Zod ở `src/lib/data/schema.ts` là nguồn chung; kiểu TypeScript suy
 
 | File | Nội dung chính |
 |---|---|
-| `places.json` | `id`, `name`, `island` (`lon` \| `be`), `lat`, `lng`, `themes`, `popularity` (1–5), `openHours`, `bestHours`, `durationMinutes`, `summary`, `description`, `services`, `thingsToTry`, `images` (kèm `alt` và nguồn), `verified` |
+| `places.json` | `id`, `name`, `island` (`lon` \| `be`), `lat`, `lng`, `themes`, `popularity` (1–5), `openHours`, `bestHours`, `durationMinutes`, `summary`, `description`, `services`, `thingsToTry`, `images` (kèm `alt` và nguồn), `verified`, `sources`. Mục chưa biết vị trí thì bỏ trống `lat`, `lng`: vẫn nằm trong file nhưng app chưa hiển thị hay xếp lịch |
 | `experiences.json` | trải nghiệm must try, liên kết `placeIds` |
 | `ferries.json` | tuyến (Sa Kỳ ↔ Lý Sơn, Đảo Lớn ↔ Đảo Bé), giờ chạy, thời gian chạy, `validFrom`, `validTo`, `updatedAt`, số liên hệ, `verified` |
 | `lodging-areas.json` | vài khu lưu trú kèm toạ độ, làm điểm xuất phát mỗi ngày |
 | `climate.json` | khí hậu trung bình theo tháng, kèm nguồn |
+| `check-in-spots.json`, `lodging.json`, `eateries.json`, `specialties.json`, `festivals.json` | điểm check-in, nơi lưu trú, quán xá, đặc sản, lễ hội; tổng hợp từ trang công khai ngày 2026-12-28, `verified: false`, app chưa hiển thị. Khác `lodging-areas.json`, là khu xuất phát để xếp lịch |
 | `routes.json` | đường bộ giữa các cặp địa điểm cùng đảo và khu lưu trú, do script sinh |
 
 Chủ đề: `thien-nhien` (Thiên nhiên và check-in), `van-hoa` (Văn hoá và lịch sử), `bien` (Biển và lặn ngắm), `am-thuc` (Ẩm thực). `id` địa điểm không đổi sau khi đã phát hành, vì nằm trong link chia sẻ.
@@ -219,7 +220,7 @@ Thời tiết ở giai đoạn này chỉ để hiển thị, không làm thay �
 
 | Câu hỏi | Cần trước | Đề xuất |
 |---|---|---|
-| Danh sách địa điểm, mô tả, mức phổ biến, giờ đẹp do ai cung cấp? | Bước 3 | Dùng dữ liệu mẫu `verified: false`, chủ dự án rà lại |
+| Danh sách địa điểm, mô tả, mức phổ biến, giờ đẹp do ai cung cấp? | Bước 3 | Ngày 2026-12-28 đã tổng hợp từ các trang công khai (ghi ở `sources`), toạ độ lấy từ OpenStreetMap, riêng mục có liên kết Google Maps trong `sources` lấy từ Google Maps (cần thay bằng toạ độ tự đo hoặc từ OpenStreetMap trước khi ra mắt vì điều khoản của Google), để `verified: false`; mức phổ biến, giờ đẹp, thời lượng là ước lượng. Chủ dự án rà lại |
 | Ảnh lấy từ đâu? | Bước 4 | Ảnh tự chụp hoặc ảnh có giấy phép, ghi nguồn |
 | Ai xác minh và cập nhật lịch tàu, bao lâu một lần? | Bước 4 | Một người phụ trách, kiểm tra hằng tuần |
 | Web có thu tiền hoặc quảng cáo không? | Bước 4 | Nếu có, mua gói Open-Meteo hoặc đổi nguồn |

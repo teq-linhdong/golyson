@@ -3,10 +3,10 @@ import placesJson from '@data/places.json';
 import routesJson from '@data/routes.json';
 import { expect, test } from 'vitest';
 
-import { lodgingAreasSchema, placesSchema, routesSchema } from '@/lib/data/schema';
+import { isLocated, lodgingAreasSchema, placesSchema, routesSchema } from '@/lib/data/schema';
 
 const places = [
-  ...placesSchema.parse(placesJson),
+  ...placesSchema.parse(placesJson).filter(isLocated),
   ...lodgingAreasSchema
     .parse(areasJson)
     .map((area) => ({ ...area, id: `stay:${area.id}`, island: 'lon' as const })),

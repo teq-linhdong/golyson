@@ -124,7 +124,7 @@ Quãng đường bộ lấy từ `data/routes.json` (mục dưới) ở tốc đ
 
 Đi theo đường bộ, lấy sẵn một lần từ OSRM (dữ liệu OpenStreetMap) bằng `pnpm build:routes` và lưu ở `data/routes.json`. Trang không gọi dịch vụ chỉ đường khi khách xem, nên không cần khoá hay phụ thuộc dịch vụ ngoài. Đổi lại, thêm địa điểm hoặc đổi toạ độ phải chạy lại script (`check:data` báo lỗi nếu quên). Không dùng Google Directions vì cần khoá gắn thanh toán và buộc hiển thị trên bản đồ Google.
 
-Cặp không có đường (Đảo Bé chưa có trên OSM, chặng qua biển) vẽ nét đứt nối thẳng.
+Cặp không có đường (Đảo Bé chưa có trên OSM, chặng qua biển) vẽ nét đứt nối thẳng. Chặng giữa hai đảo được vẽ qua cảng: đường bộ tới cảng rồi nét đứt qua biển.
 
 **Nơi khách tự thêm** (quyết định ngày 2026-12-28): đường nối theo đúng thứ tự trong danh sách ngày, gồm cả nơi đã ghim. Đoạn có nơi tự thêm không tính sẵn được, nên trình duyệt gọi máy chủ OSRM công cộng khi khách xem, mỗi yêu cầu cách nhau hơn 1 giây và nhớ kết quả trong phiên. Đang tải, lỗi hoặc điểm cách đường quá 300 m thì vẽ nét đứt. Đây là ngoại lệ duy nhất của việc không gọi dịch vụ chỉ đường lúc xem trang; giờ trong lịch vẫn không tính các đoạn này.
 
@@ -187,6 +187,8 @@ Trang `/lich-trinh` đọc một địa điểm từ `places.json`, hiện một
 - Ăn trưa 11:30–13:00 và ăn tối 18:00–19:00 không xếp tham quan, trừ địa điểm có giờ đẹp rơi vào khung đó.
 - Nhịp đi: thong thả tối đa 4, vừa 6, kín lịch 8 địa điểm mỗi ngày.
 - Số ngày: 1–7, không chọn ngày đã qua.
+
+**Giải thích khoảng chờ:** phải chờ từ 30 phút trở lên trước một điểm thì danh sách ghi lý do (đợi giờ đẹp, nghỉ ăn trưa, nghỉ ăn tối, đợi mở cửa) _(tự chọn)_. Chờ tàu thì đã có dòng ghi chuyến và giờ.
 
 **Ràng buộc bắt buộc:** đúng giờ tàu, trong giờ mở cửa, không trùng thời gian, mỗi địa điểm một lần, địa điểm Đảo Bé gom vào một buổi có đủ chuyến đi và về.
 

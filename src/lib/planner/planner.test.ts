@@ -198,3 +198,26 @@ test('lịch đề xuất không còn chỗ đổi điểm nào để bớt đư
     }
   }
 });
+
+describe('lý do phải chờ trước một điểm', () => {
+  const day = () => context({ departure: toMinutes('19:00') }).days[1]!;
+  const waits = (...places: PlanPlace[]) =>
+    scheduleDay(day(), places, context()).stops.map((stop) => stop.wait);
+
+  test.each([
+    ['chờ giờ đẹp', { bestHours: { from: '17:00', to: '18:00' } }, ['golden']],
+    ['chờ mở cửa', { openHours: [{ from: '09:00', to: '17:00' }] }, ['open']],
+  ])('%s', (_, extra, expected) => {
+    expect(waits(place('a', extra))).toEqual([expected]);
+  });
+
+  test('bị đẩy qua giờ ăn trưa và ăn tối', () => {
+    expect(waits(place('a', { durationMinutes: 360 }), place('b'))[1]).toEqual(['lunch']);
+    const late = { openHours: [{ from: '16:30', to: '23:00' }] };
+    expect(waits(place('a', late), place('b'))[1]).toEqual(['dinner']);
+  });
+
+  test('chờ dưới 30 phút thì không ghi', () => {
+    expect(waits(place('a', { openHours: [{ from: '05:20', to: '23:00' }] }))).toEqual([undefined]);
+  });
+});

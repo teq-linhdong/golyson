@@ -136,8 +136,9 @@ export function ItineraryView(props: Props) {
         mine.items
           .filter((item) => item.day === dayIndex)
           .map((item) => ({ start: toMinutes(item.start), point: item.point })),
+        { ...context.boats.port, id: context.boats.port.id ?? 'port' },
       ),
-    [view, mine, dayIndex],
+    [view, mine, dayIndex, context],
   );
   const lineRoutes = useCustomRoutes(path, routes, props.routerUrl);
 

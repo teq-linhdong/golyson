@@ -7,6 +7,7 @@ import type {
   Point,
   ScheduledDay,
   ScheduledStop,
+  WaitReason,
   Warning,
 } from '@/lib/planner/types';
 
@@ -14,9 +15,12 @@ export const PACE_LIMIT = { thong: 4, vua: 6, kin: 8 } as const;
 
 /** Khung ăn trưa và ăn tối (mục 10 của design doc). */
 const MEALS = [
-  [toMinutes('11:30'), toMinutes('13:00')],
-  [toMinutes('18:00'), toMinutes('19:00')],
+  { reason: 'lunch', from: toMinutes('11:30'), to: toMinutes('13:00') },
+  { reason: 'dinner', from: toMinutes('18:00'), to: toMinutes('19:00') },
 ] as const;
+
+/** Chờ ngắn hơn mức này thì không cần giải thích. */
+const NOTABLE_WAIT = 30;
 
 export const HARD_WARNINGS: Warning[] = ['closed', 'late', 'no-boat'];
 
@@ -27,21 +31,29 @@ function visitStart(place: PlanPlace, arrive: number, waitForGolden: boolean) {
   };
   let start = best && waitForGolden ? Math.max(arrive, best.from) : arrive;
   const duration = place.durationMinutes;
+  const reasons: WaitReason[] = start > arrive ? ['golden'] : [];
 
-  for (const [mealFrom, mealTo] of MEALS) {
-    const goldenAtMeal = best && best.from < mealTo && best.to > mealFrom;
-    if (!goldenAtMeal && start < mealTo && start + duration > mealFrom) start = mealTo;
+  for (const meal of MEALS) {
+    const goldenAtMeal = best && best.from < meal.to && best.to > meal.from;
+    if (!goldenAtMeal && start < meal.to && start + duration > meal.from) {
+      start = meal.to;
+      reasons.push(meal.reason);
+    }
   }
   // Chờ đến khi mở cửa; không có khung nào đủ chỗ thì giữ nguyên và cảnh báo.
   const range = place.openHours
     .map((r) => ({ from: toMinutes(r.from), to: toMinutes(r.to) }))
     .find((r) => Math.max(start, r.from) + duration <= r.to);
-  if (range) start = Math.max(start, range.from);
+  if (range && range.from > start) {
+    start = range.from;
+    reasons.push('open');
+  }
 
   const warnings: Warning[] = [];
   if (!range) warnings.push('closed');
   if (best && (start < best.from || start > best.to)) warnings.push('off-golden');
-  return { start, warnings };
+  const wait = start - arrive >= NOTABLE_WAIT ? reasons : undefined;
+  return { start, wait, warnings };
 }
 
 function simulate(
@@ -82,11 +94,11 @@ function simulate(
       noBoat = boat === undefined;
     }
     move(place);
-    const { start, warnings } = visitStart(place, time, waitForGolden);
+    const { start, wait, warnings } = visitStart(place, time, waitForGolden);
     time = start + place.durationMinutes;
     if (noBoat) warnings.push('no-boat');
     if (time > day.end) warnings.push('late');
-    return { id: place.id, start, end: time, boat, warnings };
+    return { id: place.id, start, end: time, boat, wait, warnings };
   });
 
   let returnBoat: number | undefined;

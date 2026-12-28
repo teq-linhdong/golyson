@@ -18,19 +18,27 @@ import type { FerryRoute, LodgingArea } from '@/lib/data/schema';
 import { addDays, formatDay, fromCalendarDate, toCalendarDate } from '@/lib/date/date';
 import { MAX_DAYS, paceLabels, themeLabels, tripQuery, type Trip } from '@/lib/trip/params';
 
-type Props = { today: string; ferries: FerryRoute[]; areas: LodgingArea[] };
+type Props = {
+  today: string;
+  ferries: FerryRoute[];
+  areas: LodgingArea[];
+  /** Lựa chọn của lịch đã tạo, khi khách bấm "Đổi". */
+  initial?: Trip;
+};
 
 const chip =
   'min-h-11 rounded-full border border-link text-sm aria-pressed:bg-selected aria-pressed:text-selected-ink';
 const field = 'min-h-12 rounded-xl border border-line bg-white px-3 font-normal';
 
-export function TripForm({ today, ferries, areas }: Props) {
+export function TripForm({ today, ferries, areas, initial }: Props) {
   const router = useRouter();
-  const [from, setFrom] = useState(() => addDays(today, 1));
-  const [to, setTo] = useState(() => addDays(today, 3));
+  // Lịch cũ có ngày đã qua thì chọn lại ngày, các lựa chọn khác vẫn giữ.
+  const dates = initial && initial.from >= today ? initial : undefined;
+  const [from, setFrom] = useState(() => dates?.from ?? addDays(today, 1));
+  const [to, setTo] = useState(() => dates?.to ?? addDays(today, 3));
   const [open, setOpen] = useState<'from' | 'to' | null>(null);
-  const [themes, setThemes] = useState<Trip['themes']>([]);
-  const [pace, setPace] = useState<Trip['pace']>('vua');
+  const [themes, setThemes] = useState<Trip['themes']>(initial?.themes ?? []);
+  const [pace, setPace] = useState<Trip['pace']>(initial?.pace ?? 'vua');
 
   const lastDay = (start: string) => addDays(start, MAX_DAYS - 1);
 
@@ -136,12 +144,14 @@ export function TripForm({ today, ferries, areas }: Props) {
       <div className="grid gap-3 md:grid-cols-2">
         {ferries.map((route) => {
           const out = route.id === 'sa-ky-ly-son';
+          const wanted = out ? initial?.out : initial?.back;
+          const fallback = out ? route.trips[0] : route.trips.at(-1);
           return (
             <Choice
               key={route.id}
               name={out ? 'out' : 'back'}
               label={out ? 'Tàu ra đảo' : 'Tàu về'}
-              defaultValue={(out ? route.trips[0] : route.trips.at(-1))?.id}
+              defaultValue={(route.trips.find((trip) => trip.id === wanted) ?? fallback)?.id}
               options={route.trips.map((trip) => ({
                 value: trip.id,
                 label: `${trip.time}${route.verified ? '' : ' (mẫu)'}`,
@@ -153,7 +163,7 @@ export function TripForm({ today, ferries, areas }: Props) {
       <Choice
         name="stay"
         label="Bạn ở khu nào?"
-        defaultValue={areas[0]?.id}
+        defaultValue={(areas.find((area) => area.id === initial?.stay) ?? areas[0])?.id}
         options={areas.map((area) => ({ value: area.id, label: area.name }))}
       />
       <button type="submit" className="min-h-13 rounded-2xl bg-primary font-bold text-primary-ink">

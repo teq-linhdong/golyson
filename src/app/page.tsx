@@ -10,7 +10,7 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
   // Nút "Đổi" ở trang lịch trình gửi lựa chọn cũ sang đây; tham số sai thì bỏ qua.
   const initial = parseTrip(await searchParams) ?? undefined;
   return (
-    <div className="grid gap-6 bg-header px-4 py-6 md:grid-cols-[1fr_minmax(0,30rem)] md:gap-10 md:px-16 md:py-10">
+    <div className="grid gap-6 px-4 py-6 md:grid-cols-[1fr_minmax(0,30rem)] md:gap-10 md:px-16 md:py-10">
       <div className="flex flex-col gap-4 text-header-ink">
         <h1 className="text-3xl leading-tight font-bold md:text-5xl">
           Đi Lý Sơn, chưa biết bắt đầu từ đâu?

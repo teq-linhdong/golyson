@@ -13,7 +13,7 @@ const links = [
 export function SiteHeader() {
   const path = usePathname();
   return (
-    <header className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 bg-header px-4 text-header-ink md:px-8">
+    <header className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 border-b border-line bg-header px-4 text-header-ink md:px-8">
       <Link href="/" className="py-2 text-xl font-bold">
         golyson
       </Link>

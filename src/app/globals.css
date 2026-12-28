@@ -2,29 +2,29 @@
 
 /* Bảng màu: mục 13 của docs/design.md */
 @theme inline {
-  --color-page: #f7fefc;
-  --color-header: #e4faf4;
-  --color-header-ink: #0b3f2e;
-  --color-ink: #17453c;
-  --color-muted: #4c756a;
-  --color-link: #00805f;
-  --color-link-hover: #00694e;
-  --color-primary: #3be3b0;
-  --color-primary-ink: #04301f;
-  --color-selected: #b5f3dc;
-  --color-selected-ink: #053b2a;
-  --color-accent: #c0500f;
-  --color-line: #cdefe3;
+  --color-page: #f4f9ff;
+  --color-header: #ffffff;
+  --color-header-ink: #0b2545;
+  --color-ink: #0b2545;
+  --color-muted: #4a6079;
+  --color-link: #1d4ed8;
+  --color-link-hover: #1e3a8a;
+  --color-primary: #1d4ed8;
+  --color-primary-ink: #ffffff;
+  --color-selected: #dbeafe;
+  --color-selected-ink: #1e3a8a;
+  --color-accent: #c2410c;
+  --color-line: #d9e6f5;
   --color-warning: #8a300a;
   --color-danger: #a3300a;
   --color-card: #ffffff;
   --color-on-strong: #ffffff;
   --color-highlight: #fff3c4;
   --color-sun: #ffd23f;
-  --color-tag-dawn: #e3f9c0;
-  --color-tag-sunset: #c3f4e6;
-  --color-tag-sea: #c4eefb;
-  --color-tag-food: #d2f6cf;
+  --color-tag-dawn: #fef3c7;
+  --color-tag-sunset: #ffedd5;
+  --color-tag-sea: #dbeafe;
+  --color-tag-food: #dcfce7;
   --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
 }
 

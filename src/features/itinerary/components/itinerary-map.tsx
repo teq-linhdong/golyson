@@ -17,7 +17,7 @@ export type MapStop = { id: string; name: string; lat: number; lng: number; imag
 export type MapPoint = { lat: number; lng: number };
 
 // MapLibre cần chuỗi màu: giữ trùng --color-accent trong globals.css.
-const ACCENT = '#c0500f';
+const ACCENT = '#c2410c';
 
 type Props = {
   stops: MapStop[];

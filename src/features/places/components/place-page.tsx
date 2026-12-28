@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 import type { Place } from '@/lib/data/schema';
 
-const tints = ['bg-selected', 'bg-header'];
+const tints = ['bg-selected', 'bg-line'];
 
 type Props = { place: Place; nearby: Place[]; action?: ReactNode };
 
@@ -59,7 +59,7 @@ export function PlacePage({ place, nearby, action }: Props) {
               <h2 className="font-semibold">Dịch vụ tại đây</h2>
               <ul className="flex flex-wrap gap-2 text-sm">
                 {place.services.map((service) => (
-                  <li key={service} className="rounded-xl bg-header px-3 py-2">
+                  <li key={service} className="rounded-xl bg-page px-3 py-2">
                     {service}
                   </li>
                 ))}

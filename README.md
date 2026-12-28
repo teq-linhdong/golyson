@@ -24,6 +24,10 @@ pnpm dev
 - `pnpm test:e2e`: Playwright, khung điện thoại và máy tính
 - `pnpm exec playwright install chromium`: cài trình duyệt cho e2e nếu máy chưa có (hoặc chạy `PW_CHANNEL=chrome pnpm test:e2e` để dùng Chrome sẵn có)
 
+## CI và merge
+
+GitHub Actions chạy `pnpm check` và `pnpm test:e2e` trong job `check` cho mọi PR và khi vào `main`. `main` được bảo vệ: chỉ merge qua PR, khi `check` đạt và nhánh đã cập nhật theo `main`; không push thẳng được.
+
 ## Đường đi trên bản đồ
 
 Đường giữa các địa điểm được tính sẵn trong `data/routes.json`. Lịch cũng tính giờ đi theo các đường này. Thêm địa điểm, khu lưu trú hoặc đổi toạ độ thì chạy lại (mất khoảng vài phút, cần mạng), không sửa tay file này:

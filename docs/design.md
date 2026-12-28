@@ -159,7 +159,9 @@ Ngày dạng `YYYY-MM-DD`, giờ trong ngày dạng `HH:mm`, đều theo `Asia/H
 | `pnpm test:e2e` | Playwright, cả khung hình điện thoại và máy tính |
 
 - Khi commit (lefthook): format và lint file đã đổi.
-- Trên PR: `pnpm check` và `pnpm test:e2e`. Cần bật branch protection để PR lỗi không merge được.
+- CI (`.github/workflows/ci.yml`) chạy trên mọi PR và khi vào `main`: một job `check` gồm `pnpm check` (đã có lint và type) rồi `pnpm test:e2e`. Trace của test e2e lỗi hoặc chập chờn được giữ 7 ngày.
+- Branch protection của `main` (bật ngày 2026-12-28): chỉ merge qua PR, job `check` phải đạt trên nhánh đã cập nhật theo `main`, áp dụng cả với admin, không force push hay xoá nhánh. Không bắt buộc người duyệt. Đổi tên hoặc thêm job thì cập nhật quy tắc này.
+- Chưa có CD (bước Ra mắt tạm bỏ qua).
 - Test không gọi mạng ngoài: `WEATHER_SOURCE=fixture` cho thời tiết, Playwright chặn yêu cầu bản đồ và trả style rỗng.
 
 ## 8. Luồng mẫu

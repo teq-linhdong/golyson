@@ -137,6 +137,7 @@ Cặp không có đường (Đảo Bé chưa có trên OSM, chặng qua biển) 
 - Có `plan`: giữ đúng địa điểm và thứ tự, chỉ tính lại giờ theo dữ liệu hiện tại.
 - `id` không còn tồn tại thì bỏ qua và báo cho người xem. Tham số sai thì báo lỗi kèm đường về trang chủ.
 - Sửa lịch là ghi lại `plan` trên URL; giao diện luôn đọc lịch từ URL.
+- Nút "Đổi" mở `/?...` với cùng tham số nhưng bỏ `plan` và `mine`, để form giữ lựa chọn cũ. Ngày đi đã qua thì form dùng ngày mặc định. Tạo lại là xếp lịch mới.
 - Chuyến tàu hoặc khu ở trong link không còn trong dữ liệu thì dùng mặc định (chuyến ra sớm nhất, chuyến về muộn nhất, khu cảng) và báo cho người xem _(tự chọn)_.
 - `localStorage` chỉ để mở lại lịch gần nhất (lịch vừa xem, kể cả link người khác gửi). Trang vẫn chạy đúng khi không đọc hoặc ghi được.
 

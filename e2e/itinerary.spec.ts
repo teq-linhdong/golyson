@@ -192,3 +192,26 @@ test('trang must try và di chuyển', async ({ page }, testInfo) => {
   }
   await expect(back).toBeVisible();
 });
+
+test('bấm Đổi thì form giữ lựa chọn đã tạo lịch', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Biển, lặn ngắm' }).click();
+  await choose(page, 'Tàu ra đảo', '10:30 (mẫu)');
+  await page.getByRole('button', { name: 'Tạo lịch trình' }).click();
+  await page.getByRole('link', { name: 'Đổi', exact: true }).click();
+
+  await expect(page.getByRole('button', { name: 'Biển, lặn ngắm' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.getByRole('combobox', { name: 'Tàu ra đảo' })).toHaveText('10:30 (mẫu)');
+});
+
+test('đường dẫn không tồn tại thì báo bằng tiếng Việt và có đường về trang chủ', async ({
+  page,
+}) => {
+  await page.goto('/khong-co');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible();
+  await page.getByRole('link', { name: 'Về trang chủ' }).click();
+  await expect(page.getByRole('button', { name: 'Tạo lịch trình' })).toBeVisible();
+});

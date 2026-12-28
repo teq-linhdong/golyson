@@ -255,7 +255,10 @@ export function ItineraryView(props: Props) {
       <div className="flex flex-col gap-3 p-4 md:h-[calc(100dvh-4rem)] md:w-[26rem] md:overflow-y-auto">
         <p className="text-sm text-muted">
           {summary} ·{' '}
-          <Link href="/" className="text-link underline">
+          <Link
+            href={`/?${tripQuery({ ...trip, plan: undefined, mine: undefined })}`}
+            className="text-link underline"
+          >
             Đổi
           </Link>
         </p>

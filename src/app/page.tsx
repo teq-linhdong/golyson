@@ -3,9 +3,12 @@ import { connection } from 'next/server';
 import { TripForm } from '@/features/trip-form/components/trip-form';
 import { getFerries, getLodgingAreas } from '@/lib/data/content';
 import { todayInVietnam } from '@/lib/date/date';
+import { parseTrip, tripQuery } from '@/lib/trip/params';
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: PageProps<'/'>) {
   await connection(); // "Hôm nay" phải tính lúc có yêu cầu, không phải lúc build.
+  // Nút "Đổi" ở trang lịch trình gửi lựa chọn cũ sang đây; tham số sai thì bỏ qua.
+  const initial = parseTrip(await searchParams) ?? undefined;
   return (
     <div className="grid gap-6 bg-header px-4 py-6 md:grid-cols-[1fr_minmax(0,30rem)] md:gap-10 md:px-16 md:py-10">
       <div className="flex flex-col gap-4 text-header-ink">
@@ -25,6 +28,8 @@ export default async function HomePage() {
         </svg>
       </div>
       <TripForm
+        key={initial ? tripQuery(initial) : ''}
+        initial={initial}
         today={todayInVietnam(new Date())}
         ferries={getFerries().filter((route) => !route.id.startsWith('dao-'))}
         areas={getLodgingAreas()}

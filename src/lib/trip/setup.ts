@@ -51,10 +51,6 @@ export function setupTrip(trip: Trip, { ferries, areas, places, routes = {} }: D
   if (trip.stay && !stay) notices.push('Khu lưu trú trong link không còn, đang tính từ cảng.');
   stay ??= port;
 
-  if (dayCount(trip.from, trip.to) === 1 && back <= arrival) {
-    notices.push('Chuyến về sớm hơn lúc tàu ra cập đảo. Hãy chọn chuyến khác hoặc thêm ngày.');
-  }
-
   const context = buildContext({
     dayCount: dayCount(trip.from, trip.to),
     pace: trip.pace,
@@ -71,5 +67,11 @@ export function setupTrip(trip: Trip, { ferries, areas, places, routes = {} }: D
       fromBe: route('dao-be-dao-lon').trips.map((item) => toMinutes(item.time)),
     },
   });
+  const [first] = context.days;
+  if (context.days.length === 1 && first && first.start >= first.end) {
+    notices.push(
+      'Với hai chuyến tàu này thì không còn giờ tham quan. Hãy chọn tàu ra sớm hơn, tàu về muộn hơn, hoặc thêm ngày.',
+    );
+  }
   return { context, notices };
 }

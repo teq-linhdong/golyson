@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { routeLines } from './route-line';
+import { dayPath, routeLines } from './route-line';
 
 const stop = (id: string, lng: number) => ({ id, lng, lat: 15 });
 const routes = {
@@ -38,4 +38,16 @@ test('cặp chưa có đường (kể cả chiều ngược) thì nối thẳng'
 
 test('ít hơn hai điểm thì không vẽ gì', () => {
   expect(routeLines([stop('a', 1)], routes)).toEqual({ road: [], straight: [] });
+});
+
+test('chặng giữa hai đảo đi qua cảng', () => {
+  const at = (id: string, island: 'lon' | 'be', start: number) => ({
+    ...stop(id, 1),
+    island,
+    start,
+  });
+  const path = dayPath([at('a', 'lon', 1), at('be', 'be', 2), at('b', 'lon', 3)], [], {
+    ...stop('cang', 3),
+  });
+  expect(path.map((point) => point.id)).toEqual(['a', 'cang', 'be', 'cang', 'b']);
 });

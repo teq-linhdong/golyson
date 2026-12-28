@@ -8,7 +8,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { toMinutes, toTime } from '@/lib/planner/time';
-import type { ScheduledStop, Warning } from '@/lib/planner/types';
+import type { ScheduledStop, WaitReason, Warning } from '@/lib/planner/types';
 import type { CustomPlace } from '@/lib/trip/custom';
 
 export const warningLabels: Record<Warning, string> = {
@@ -19,11 +19,18 @@ export const warningLabels: Record<Warning, string> = {
   'over-pace': 'Nhiều địa điểm hơn nhịp đi đã chọn',
 };
 
+const waitLabels: Record<WaitReason, string> = {
+  golden: 'đợi giờ đẹp',
+  lunch: 'nghỉ ăn trưa',
+  dinner: 'nghỉ ăn tối',
+  open: 'đợi mở cửa',
+};
+
 /** Địa điểm khách tự thêm; `index` là vị trí trong danh sách của cả chuyến. */
 export type CustomItem = CustomPlace & { index: number; conflict?: string };
 
 type Props = {
-  stops: (ScheduledStop & { name: string })[];
+  stops: (ScheduledStop & { name: string; island: 'lon' | 'be' })[];
   custom: CustomItem[];
   onEditCustom: (index: number) => void;
   onRemoveCustom: (index: number) => void;
@@ -100,7 +107,14 @@ export function StopList({ stops, custom, dayLabels, day, editing, selectedId, .
         return (
           <li key={stop.id} className="flex flex-col gap-1">
             {stop.boat !== undefined && (
-              <p className="pl-3 text-xs font-semibold text-link">Đi tàu lúc {toTime(stop.boat)}</p>
+              <p className="pl-3 text-xs font-semibold text-link">
+                {`Tàu ${stop.island === 'be' ? 'Đảo Lớn → Đảo Bé' : 'Đảo Bé → Đảo Lớn'} lúc ${toTime(stop.boat)}`}
+              </p>
+            )}
+            {stop.wait && (
+              <p className="pl-3 text-xs text-muted">
+                {`Có chờ: ${stop.wait.map((reason) => waitLabels[reason]).join(', ')}`}
+              </p>
             )}
             <button
               type="button"

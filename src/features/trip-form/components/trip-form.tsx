@@ -97,6 +97,8 @@ export function TripForm({ today, ferries, areas, initial }: Props) {
           selected={toCalendarDate(open === 'from' ? from : to)}
           defaultMonth={toCalendarDate(open === 'from' ? from : to)}
           onSelect={pick}
+          modifiers={{ stay: { from: toCalendarDate(from), to: toCalendarDate(to) } }}
+          modifiersClassNames={{ stay: 'bg-selected text-selected-ink' }}
           disabled={
             open === 'from'
               ? { before: toCalendarDate(today) }

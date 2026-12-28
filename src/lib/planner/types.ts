@@ -39,12 +39,17 @@ export type PlanContext = {
 
 export type Warning = 'closed' | 'late' | 'no-boat' | 'off-golden' | 'over-pace';
 
+/** Vì sao phải chờ trước khi vào một điểm. */
+export type WaitReason = 'golden' | 'lunch' | 'dinner' | 'open';
+
 export type ScheduledStop = {
   id: string;
   start: number;
   end: number;
   /** Giờ tàu phải bắt trước khi đến đây (sang hoặc rời Đảo Bé). */
   boat?: number;
+  /** Chỉ có khi phải chờ từ 30 phút trở lên. */
+  wait?: WaitReason[];
   warnings: Warning[];
 };
 

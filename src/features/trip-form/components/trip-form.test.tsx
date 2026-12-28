@@ -48,3 +48,13 @@ test('ngày đi trong lịch cũ đã qua thì dùng ngày mặc định', () =>
   expect(query.get('from')).toBe('2027-02-02');
   expect(query.get('to')).toBe('2027-02-04');
 });
+
+test('mở lịch thì tô các ngày từ ngày đi đến ngày về', () => {
+  render(<TripForm today="2027-01-10" ferries={[]} areas={[]} initial={initial} />);
+  fireEvent.click(screen.getByRole('button', { name: /Ngày về/ }));
+  const marked = (day: number) =>
+    screen.getByRole('button', { name: new RegExp(`ngày ${day} tháng 01 năm 2027`) }).closest('td')!
+      .className;
+  for (const day of [20, 21, 22]) expect(marked(day)).toContain('bg-selected');
+  expect(marked(23)).not.toContain('bg-selected');
+});

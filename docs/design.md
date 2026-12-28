@@ -196,7 +196,9 @@ Trang `/lich-trinh` đọc một địa điểm từ `places.json`, hiện một
 
 **Chủ đề:** ưu tiên địa điểm thuộc chủ đề đã chọn; địa điểm phổ biến mức 5 luôn được xét _(tự chọn)_. Không chọn chủ đề nghĩa là tất cả.
 
-**Cách làm:** đặt trước các điểm phổ biến có giờ đẹp rõ ràng, rồi lần lượt chèn điểm còn lại theo thứ tự ưu tiên vào vị trí làm tăng thời gian di chuyển ít nhất. Sau đó thử đổi chỗ, đổi thứ tự và đổi ngày giữa các điểm đã xếp, nhận thay đổi khi bớt đi vòng hoặc bớt lệch giờ đẹp mà cái còn lại không tăng, không vỡ ràng buộc và không bỏ trống ngày; rồi chèn thêm nếu vừa dư chỗ. Không cần lời giải tối ưu tuyệt đối vì số địa điểm nhỏ.
+**Chia đều các ngày** (quyết định ngày 2026-12-28): chuyến nhiều ngày không dồn hết vào các ngày đầu. Số điểm mỗi ngày chênh nhau ít nhất có thể trong phạm vi không vỡ ràng buộc và không thêm điểm lệch giờ đẹp, chấp nhận đi vòng hơn. Số địa điểm ít hơn số ngày thì vẫn còn ngày trống.
+
+**Cách làm:** đặt trước các điểm phổ biến có giờ đẹp rõ ràng, rồi lần lượt chèn điểm còn lại theo thứ tự ưu tiên vào vị trí làm tăng thời gian di chuyển ít nhất. Sau đó thử đổi chỗ, đổi thứ tự và đổi ngày giữa các điểm đã xếp, nhận thay đổi khi bớt đi vòng hoặc bớt lệch giờ đẹp mà cái còn lại không tăng, không vỡ ràng buộc và không bỏ trống ngày; rồi chia đều các ngày và chèn thêm nếu vừa dư chỗ. Không cần lời giải tối ưu tuyệt đối vì số địa điểm nhỏ.
 
 **Khi khách sửa lịch** (thêm, bớt, đổi thứ tự, chuyển ngày)
 - Giữ đúng thứ tự khách chọn, chỉ tính lại giờ. Không tự xếp lại.

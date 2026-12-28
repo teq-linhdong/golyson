@@ -158,6 +158,15 @@ describe('thứ tự ưu tiên', () => {
     for (const day of schedules(places, ctx, plan)) expect(allWarnings(day)).toEqual([]);
   });
 
+  test('nhiều ngày thì chia đều, không để trống ngày cuối', () => {
+    const places = many.slice(0, 10);
+    const ctx = context({ dayCount: 7, departure: toMinutes('16:00') });
+    const sizes = generatePlan(places, [], ctx).map((day) => day.length);
+    expect(sizes.reduce((sum, size) => sum + size, 0)).toBe(10);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(1);
+    expect(Math.max(...sizes)).toBeLessThanOrEqual(2);
+  });
+
   test('cùng đầu vào thì cùng kết quả', () => {
     expect(generatePlan([...many].reverse(), [], context())).toEqual(
       generatePlan(many, [], context()),

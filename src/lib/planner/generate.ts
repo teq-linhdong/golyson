@@ -88,25 +88,58 @@ function* moves(plan: PlanPlace[][]): Generator<PlanPlace[][]> {
   }
 }
 
+/** Càng lệch số điểm giữa các ngày thì càng lớn. */
+const unevenness = (plan: PlanPlace[][]) => plan.reduce((sum, list) => sum + list.length ** 2, 0);
+
+/** Số đo một ngày, và ngày đó có giữ đúng ràng buộc bắt buộc không. */
+function measureDay(list: PlanPlace[], day: number, context: PlanContext) {
+  const scheduled = scheduleDay(context.days[day]!, list, context);
+  const warnings = allWarnings(scheduled);
+  const valid =
+    list.length <= PACE_LIMIT[context.pace] &&
+    oneBeVisit(list) &&
+    !warnings.some((w) => HARD_WARNINGS.includes(w));
+  return { valid, travel: scheduled.travel, off: offGolden(warnings) };
+}
+
+/**
+ * Chia đều các ngày: chuyển điểm từ ngày dày sang ngày thưa hơn ít nhất 2 điểm, chọn cách tốn
+ * thêm ít đường nhất, không vỡ ràng buộc và không thêm điểm lệch giờ đẹp.
+ */
+function balance(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
+  let current = plan;
+  for (;;) {
+    let best: { plan: PlanPlace[][]; added: number } | undefined;
+    const scores = current.map((list, day) => measureDay(list, day, context));
+    for (const next of moves(current)) {
+      if (unevenness(next) >= unevenness(current)) continue;
+      // Đảo Bé gom vào một ngày.
+      if (next.filter((list) => list.some((p) => p.island === 'be')).length > 1) continue;
+      const nextScores = next.map((list, day) => measureDay(list, day, context));
+      if (nextScores.some((score) => !score.valid)) continue;
+      const change = (key: 'travel' | 'off') =>
+        nextScores.reduce((sum, score, day) => sum + score[key] - scores[day]![key], 0);
+      if (change('off') > 0) continue;
+      const added = change('travel');
+      if (!best || added < best.added) best = { plan: next, added };
+    }
+    if (!best) return current;
+    current = best.plan;
+  }
+}
+
 /**
  * Bớt đi vòng: đổi thứ tự hoặc đổi ngày khi tổng thời gian di chuyển hay số điểm lệch giờ đẹp
- * giảm mà cái còn lại không tăng. Không bỏ hay thêm địa điểm.
+ * giảm mà cái còn lại không tăng. Không bỏ hay thêm địa điểm, không làm các ngày lệch nhau hơn.
  */
 function improve(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
-  const measure = (list: PlanPlace[], day: number) => {
-    const scheduled = scheduleDay(context.days[day]!, list, context);
-    const warnings = allWarnings(scheduled);
-    const valid =
-      list.length <= PACE_LIMIT[context.pace] &&
-      oneBeVisit(list) &&
-      !warnings.some((w) => HARD_WARNINGS.includes(w));
-    return { valid, travel: scheduled.travel, off: offGolden(warnings) };
-  };
+  const measure = (list: PlanPlace[], day: number) => measureDay(list, day, context);
 
   let current = plan;
   let scores = current.map(measure);
   search: for (;;) {
     for (const next of moves(current)) {
+      if (unevenness(next) > unevenness(current)) continue;
       // Đảo Bé gom vào một ngày.
       if (next.filter((list) => list.some((p) => p.island === 'be')).length > 1) continue;
       let travel = 0;
@@ -164,7 +197,7 @@ export function generatePlan(
   let count: number;
   do {
     count = placed.size;
-    plan = improve(plan, context);
+    plan = improve(balance(plan, context), context);
     fill();
   } while (placed.size > count);
   return plan.map((list) => list.map((p) => p.id));

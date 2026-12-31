@@ -1,6 +1,7 @@
 import { connection } from 'next/server';
 
 import { TripForm } from '@/features/trip-form/components/trip-form';
+import { VoyageScene } from '@/features/voyage/components/voyage-scene';
 import { getFerries, getLodgingAreas } from '@/lib/data/content';
 import { todayInVietnam } from '@/lib/date/date';
 import { parseTrip, tripQuery } from '@/lib/trip/params';
@@ -18,22 +19,18 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
         <p className="leading-relaxed">
           Chọn ngày và điều bạn thích, nhận lộ trình tham quan trên bản đồ.
         </p>
-        <svg viewBox="0 0 350 110" className="w-full" aria-hidden="true">
-          <path
-            d="M10 100 70 58l30 8 44-44 18 14 20-10 52 48 46-10 62 36Z"
-            className="fill-link/70"
-          />
-          <circle cx="290" cy="30" r="18" className="fill-sun" />
-          <rect y="98" width="350" height="12" className="fill-selected" />
-        </svg>
+        <VoyageScene />
       </div>
-      <TripForm
-        key={initial ? tripQuery(initial) : ''}
-        initial={initial}
-        today={todayInVietnam(new Date())}
-        ferries={getFerries().filter((route) => !route.id.startsWith('dao-'))}
-        areas={getLodgingAreas()}
-      />
+      {/* Màn hình rộng: form bám theo khi cuộn; màn hình thấp thì tự cuộn bên trong. */}
+      <div className="md:sticky md:top-20 md:max-h-[calc(100dvh-6rem)] md:self-start md:overflow-y-auto md:rounded-3xl">
+        <TripForm
+          key={initial ? tripQuery(initial) : ''}
+          initial={initial}
+          today={todayInVietnam(new Date())}
+          ferries={getFerries().filter((route) => !route.id.startsWith('dao-'))}
+          areas={getLodgingAreas()}
+        />
+      </div>
     </div>
   );
 }

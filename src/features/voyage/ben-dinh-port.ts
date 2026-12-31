@@ -16,7 +16,6 @@ import {
   TorusGeometry,
 } from 'three';
 
-import { addFlag } from './flag';
 import type { AddMesh, SceneColors } from './scene';
 import { textTexture } from './text-texture';
 
@@ -66,15 +65,6 @@ export function createBenDinhPort(mesh: AddMesh, colors: SceneColors) {
         side * 0.25;
     }
   }
-  // Tàu kéo neo phía trong bến.
-  mesh(port, box(2.6, 0.55, 1.2), 'glass', 30.8, 0.25, -1.2);
-  mesh(port, box(1.1, 0.7, 0.8), 'white', 30.4, 0.85, -1.2);
-  mesh(port, new CylinderGeometry(0.03, 0.03, 1.1, 5), 'wood', 30.4, 1.75, -1.2);
-  addFlag(mesh, port, 0.66, 30.07, 2.08, -1.2);
-  for (const x of [31.4, 31.9]) {
-    mesh(port, new CylinderGeometry(0.2, 0.2, 0.5, 8), 'hull', x, 0.75, -1.2);
-  }
-
   // Sân trước nhà ga, lối đi và thảm cỏ.
   mesh(port, box(16, 0.1, 9), 'concrete', 30.5, GROUND + 0.04, -11);
   for (const [x, z, width] of [

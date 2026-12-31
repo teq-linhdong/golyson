@@ -14,6 +14,7 @@
 - [x] 4.8 Gắn nhãn tên khi nhìn từ trên cao
 - [x] 4.9 Xem lại nhãn và chạy kiểm tra sau lần đổi vị trí cuối
 - [ ] 4.10 Xác nhận vị trí cảng Bến Đình (xem "Cần xác nhận")
+- [x] 4.11 Bỏ tàu neo cạnh bến Bến Đình
 
 ## Thành phần
 
@@ -79,3 +80,5 @@ z = -23 - (vĩ độ - 15.3808) × 110,6 × 17
 - Âu đúng tỉ lệ khá nhỏ khi nhìn toàn đảo: có thể thêm đoạn máy quay lại gần phía đông (chưa làm).
 
 **Nguồn tên núi** (không nguồn nào cho vị trí chính xác của cả 5 ngọn): [Tuổi Trẻ](https://tuoitre.vn/dulichtphcm/tram-tich-nui-lua-ku-thu-o-dao-ly-son-10778926.htm), [Thanh Niên](https://thanhnien.vn/trieu-nam-nui-lua-ly-son-18540520.htm), [CafeF](https://cafef.vn/dao-duy-nhat-o-viet-nam-co-5-ngon-nui-lua-cach-dat-lien-30km-du-khach-nhan-xet-canh-nhu-trong-phim-188250813090726761.chn), [Báo Quốc Tế](https://baoquocte.vn/hai-mieng-nui-lua-co-nien-dai-hang-trieu-nam-tai-dao-ly-son-261399.html).
+
+**Đã quyết định:** không đặt tàu neo cạnh bến Bến Đình; chỉ có tàu cao tốc cập bến.

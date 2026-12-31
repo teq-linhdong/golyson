@@ -299,7 +299,8 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - Đoạn bờ trước cảng Bến Đình và quanh âu neo đậu giữ theo mặt bằng cũ, vì cảng và âu đang đặt theo đó.
 - Hòn Vung thật (15.3736°N, 109.1177°E) trùng chỗ cảng Bến Đình trên mô hình, nên được dời lên bắc khoảng 0,6 km. Liên quan tới 4.10.
 - **Đã quyết định (tạm thời):** giữ cảng Bến Đình ở giữa đảo và giữ Hòn Vung dời bắc 0,6 km. Xem lại khi xác nhận vị trí cảng (4.10).
-- Hòn Tai không có toạ độ trên OpenStreetMap và lưới không có đỉnh riêng: giữ nhãn ở vị trí ước lượng cũ, không dựng núi.
+- Hòn Tai không có toạ độ trên OpenStreetMap; nhãn đặt ở 15.3831°N, 109.1001°E theo ghim Google Maps chủ dự án gửi (chưa kiểm chứng tại chỗ). Lưới không có đỉnh riêng nên chưa dựng núi.
+- Nhãn Hòn Sỏi đặt ở 15.38193°N, 109.110487°E do chủ dự án cung cấp (chưa kiểm chứng tại chỗ), khớp với ngọn đồi trên lưới độ cao.
 - Ruộng, nhà, cây, màu núi vẫn là ước lượng.
 
 ### Dựng lại núi Giếng Tiền (4.26)

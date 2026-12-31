@@ -5,7 +5,7 @@
 
 import { DAO_BE } from './dao-be-layout';
 import { basin, muCu } from './harbor-layout';
-import { flagpole, flagpoleSpot } from './thoi-loi-layout';
+import { flagpole, flagpoleSpot, heightAt } from './thoi-loi-layout';
 import { orphanRock } from './thoi-loi-rock';
 import { volcanoes } from './volcanoes';
 
@@ -23,7 +23,7 @@ const yard = flagpoleSpot();
 
 /** Theo thứ tự ưu tiên: nhãn đứng trước được chọn chỗ trước. */
 export const landmarks = [
-  ...volcanoes.map(({ name, x, z, height }) => ({ name, x, y: height, z })),
+  ...volcanoes.map(({ name, x, z }) => ({ name, x, y: heightAt(x, z), z })),
   { name: 'Cột cờ', x: yard.x, y: yard.y + flagpole.height, z: yard.z },
   { name: 'Đá Mồ Côi', x: orphanRock.x, y: orphanRock.y, z: orphanRock.z },
   { name: 'Âu neo đậu An Hải', y: 0, ...center(basin) },

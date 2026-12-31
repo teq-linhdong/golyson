@@ -10,25 +10,25 @@ import { volcanoes, type Volcano } from './volcanoes';
 const labelShift: Partial<Record<Volcano['name'], [number, number]>> = {
   'Giếng Tiền': [0, 3],
   'Hòn Sỏi': [3, 1],
-  'Hòn Tai': [-17, -2],
-  'Hòn Vung': [-1, -7],
-  'Thới Lới': [15, 10],
+  'Hòn Tai': [-23, -2],
+  'Hòn Vung': [-13, -7],
+  'Thới Lới': [5, -3],
 };
 
 // Cột cờ rất nhỏ khi nhìn từ cao nên gắn tên ngay trên đỉnh cột.
 const yard = flagpoleSpot();
 const flagLabel = {
   name: 'Cột cờ',
-  x: yard.x - 4,
+  x: yard.x,
   y: yard.y + flagpole.height,
   z: yard.z,
 };
 
-// Hòn đá cũng nhỏ nên gắn tên; nhãn hạ xuống để không đè tên núi.
+// Hòn đá cũng nhỏ nên gắn tên; nhãn hạ xuống dưới tên núi.
 const rockLabel = {
   name: 'Đá Mồ Côi',
-  x: orphanRock.x - 6,
-  y: orphanRock.y - 2,
+  x: orphanRock.x,
+  y: orphanRock.y - 14,
   z: orphanRock.z,
 };
 
@@ -41,5 +41,5 @@ export const landmarks = [
   rockLabel,
   { name: 'Âu neo đậu An Hải', x: 74, y: 0, z: -8 },
   { name: 'Đảo Bé', x: DAO_BE.x, y: 16, z: DAO_BE.z },
-  { name: 'Hòn Mù Cu', x: muCu.lighthouse.x + 2, y: 5, z: muCu.lighthouse.z - 3 },
+  { name: 'Hòn Mù Cu', x: muCu.lighthouse.x + 8, y: 5, z: muCu.lighthouse.z - 3 },
 ];

@@ -318,3 +318,7 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - Ước lượng theo ảnh: độ cao từng phía của vành, đáy chảo, vách đá phía bắc, rừng, mảng đất đỏ, lối mòn. Độ cao phóng đại khoảng 2,3 lần như các núi khác.
 - Nhãn "Giếng Tiền" đặt ngay trên miệng núi; nhãn "Hòn Sỏi" hạ về sát đỉnh để hai nhãn không đè nhau.
 - Chưa dựng: Chùa Đục và tượng Quan Âm (4.27), đường và khu dân cư sát chân núi.
+
+### Nhãn "Thới Lới"
+
+Nhãn đặt trên thân núi, ngay dưới nhãn "Cột cờ". Nhãn "Cột cờ" nằm ngay trên đỉnh cột, không nâng hay dời ngang; nhãn tên núi nằm dưới nó, rồi đến "Đá Mồ Côi". Nhãn "Hòn Vung", "Hòn Tai" và "Hòn Mù Cu" dời ngang một chút để nhường chỗ.

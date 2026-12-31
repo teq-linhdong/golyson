@@ -26,7 +26,7 @@ pnpm dev
 
 ## CI và merge
 
-GitHub Actions chạy `pnpm check` và `pnpm test:e2e` trong job `check` cho mọi PR và khi vào `main`. `main` được bảo vệ: chỉ merge qua PR, khi `check` đạt và nhánh đã cập nhật theo `main`; không push thẳng được. Tên nhánh có dạng `feat/...`, `fix/...`, `docs/...`, `refactor/...`, phần mô tả viết bằng tiếng Anh (đủ quy định ở [.claude/rules/general.md](.claude/rules/general.md)).
+GitHub Actions chạy các job `lint`, `type`, `test`, `e2e` song song cho mọi PR và khi vào `main`; job `check` gộp kết quả của chúng. `main` được bảo vệ: chỉ merge qua PR, khi `check` đạt và nhánh đã cập nhật theo `main`; không push thẳng được. Tên nhánh có dạng `feat/...`, `fix/...`, `docs/...`, `refactor/...`, phần mô tả viết bằng tiếng Anh (đủ quy định ở [.claude/rules/general.md](.claude/rules/general.md)).
 
 ## Đường đi trên bản đồ
 

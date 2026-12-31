@@ -28,6 +28,34 @@
   --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
 }
 
+/* Màu của mô hình 3D chuyến tàu trên trang chủ: Three.js đọc các biến này lúc chạy. */
+:root {
+  --scene-sky: #dbeefe;
+  --scene-sea: #2e8fd0;
+  --scene-foam: #ffffff;
+  --scene-sand: #f2deaa;
+  --scene-grass: #5fae62;
+  --scene-rock: #5d6b78;
+  --scene-soil: #9a5b36;
+  --scene-wood: #b9854f;
+  --scene-white: #ffffff;
+  --scene-hull: #16239a;
+  --scene-trim: #c2410c;
+  --scene-roof: #d33a2c;
+  --scene-glass: #0b2545;
+  --scene-sun: #ffd23f;
+  --scene-orange: #f47b20;
+  --scene-concrete: #b7b9b6;
+  --scene-tile: #b4503a;
+  --scene-forest: #2f6b43;
+  --scene-shallow: #2bb5b4;
+  --scene-field: #8cba57;
+  --scene-straw: #d6c077;
+  --scene-zenith: #5ea8ea;
+  --scene-azure: #1593dd;
+  --scene-teal: #1f9e7a;
+}
+
 body {
   background: var(--color-page);
   color: var(--color-ink);

@@ -62,6 +62,7 @@ public/places/<id>/    ảnh địa điểm
 src/
   app/                 route: /, /lich-trinh, /dia-diem/[id], /trai-nghiem, /di-chuyen
   features/
+    voyage/            mô hình 3D chuyến tàu ở trang chủ
     trip-form/         chọn ngày, chủ đề, nhịp đi, chuyến tàu, khu lưu trú
     itinerary/         bản đồ, danh sách theo ngày, sửa lịch, chia sẻ
     places/            chi tiết địa điểm
@@ -89,6 +90,7 @@ Phiên bản tra ngày 2026-12-28. Cả bộ đã được npm giải phụ thu�
 | Ô chọn | shadcn/ui Select (radix-ui 1.10, cn 0.5) | Giao diện đồng bộ thay ô chọn của trình duyệt; bàn phím và trình đọc màn hình do Radix lo. Mã ở `src/components/ui/`, dùng token màu của golyson |
 | Chọn ngày | react-day-picker 10.0.3 | Chọn khoảng ngày, hỗ trợ bàn phím |
 | Bản đồ | maplibre-gl 6.23.1, react-map-gl 8.2.0 | Pin ảnh tuỳ ý, không tính phí theo lượt |
+| Mô hình 3D trang chủ | three 0.188.0 | Vẽ chuyến tàu Sa Kỳ → Bến Đình (quyết định ngày 2026-12-31). Dùng trực tiếp, không thêm lớp bọc React; chỉ tải ở trình duyệt, tách khỏi phần còn lại của trang |
 | Nền bản đồ | OpenFreeMap | Không cần khoá, cho dùng thương mại, bắt buộc ghi nguồn, không cam kết SLA |
 | Tìm địa điểm | Photon (dữ liệu OpenStreetMap) | Không cần khoá, gọi từ trình duyệt khi khách bấm Tìm (không gợi ý theo từng phím); không cam kết SLA, dữ liệu ở Lý Sơn còn mỏng. Mapbox Search Box không chọn vì không hỗ trợ Việt Nam và chỉ cho dùng kết quả tạm thời |
 | Thời tiết | Open-Meteo | Không cần khoá; bản miễn phí chỉ cho mục đích phi thương mại, dự báo tối đa 16 ngày, phải ghi nguồn |
@@ -243,15 +245,19 @@ Thời tiết ở giai đoạn này chỉ để hiển thị, không làm thay �
 
 Bản mẫu: [golyson UI design](https://claude.ai/artifact/5dPK1QpMThMQigZeCamxmi), 5 màn cho điện thoại và 5 màn cho máy tính. Canvas là chuẩn về bố cục và phong cách. Dữ liệu, ảnh và bản đồ trên đó chỉ là minh hoạ.
 
+Thanh đầu trang luôn ghim trên cùng khi cuộn; ở máy tính, form trang chủ bám theo khi cuộn (quyết định ngày 2026-12-31).
+
 | Trang | Điện thoại | Máy tính |
 |---|---|---|
-| Trang chủ | Phần giới thiệu trên, form dưới | Giới thiệu và ảnh bên trái, form bên phải |
+| Trang chủ | Phần giới thiệu và mô hình 3D trên, form dưới | Giới thiệu và mô hình 3D bên trái, form bên phải |
 | Lịch trình | Bản đồ trên, danh sách dưới, tab theo ngày kèm thời tiết | Danh sách bên trái, bản đồ bên phải, khung chi tiết cạnh bản đồ |
 | Chi tiết địa điểm | Ảnh lớn, rồi nội dung | Bộ ảnh, nội dung và cột dịch vụ |
 | Must try | Danh sách thẻ | Lưới thẻ có bộ lọc |
 | Di chuyển | Chuyển chiều đi và về | Hai chiều đặt cạnh nhau |
 
 Trên máy tính có thanh điều hướng: Trang chủ, Lịch trình, Must try, Di chuyển.
+
+**Mô hình 3D chuyến tàu** (quyết định ngày 2026-12-31): thay hình minh hoạ tĩnh ở trang chủ, mô phỏng tàu cao tốc chạy từ cảng Sa Kỳ ra đảo Lý Sơn. Công việc, quy định và quyết định chi tiết nằm ở [`docs/voyage-3d/`](voyage-3d/README.md).
 
 **Chức năng thêm từ bản mẫu** (trang chi tiết):
 

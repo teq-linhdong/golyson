@@ -46,7 +46,7 @@ function plantAlong(
         spots.push({
           x,
           z,
-          height: 1.4 + noise(seed, 3) * 0.4,
+          height: 2 + noise(seed, 3) * 0.5,
           heading: Math.atan2(nz, nx) + (noise(seed, 4) - 0.5) * 1.1,
         });
       }

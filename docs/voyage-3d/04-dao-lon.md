@@ -334,14 +334,14 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 | Đầu vào | Giá trị | Nguồn |
 |---|---|---|
 | Vị trí | Sát mép nước dọc bờ nam, hai bên cảng Bến Đình; đoạn bờ cụ thể là ước lượng | Chủ dự án chọn đảo |
-| Độ lớn | Không có số đo; cao 1,4–1,8 đơn vị, cách nhau khoảng 1 đơn vị (ước lượng) | Chủ dự án cho ước lượng |
+| Độ lớn | Không có số đo; cao 2–2,5 đơn vị, cách nhau khoảng 1 đơn vị (ước lượng) | Chủ dự án cho ước lượng |
 | Ảnh | 5 ảnh bãi biển có dừa, không đưa vào repo. Có ảnh mang dấu nơi khác nên chỉ dùng để lấy dáng cây | Chủ dự án |
 | Thông tin | Hàng dừa ven đảo, thân cong nghiêng ra biển, tàu lá dài rủ xuống | Chủ dự án, ảnh |
 
 **Cách dựng**
 
 - `coconut-layout.ts`: rải cây theo từng đoạn bờ, lùi vào đất 0,45–0,85 đơn vị, hướng nghiêng theo pháp tuyến ra biển. Chừa mặt bằng cảng và sườn núi.
-- `coconut-palm.ts`: thân bốn đoạn cong dần, 8 tàu lá gập hai mép (vẽ cả hai mặt), 3 quả dưới ngọn. Dùng chung cho Đảo Bé (6.8).
-- Bỏ bốn cây tán tròn ven cảng Bến Đình, chỉ để hàng dừa. Chủ dự án yêu cầu sau khi xem bản đầu (cao 0,9–1,3 đơn vị) và muốn dừa cao hơn.
+- `coconut-palm.ts`: thân bốn đoạn cong dần, 14 tàu lá gập hai mép (vẽ cả hai mặt) xếp ba tầng, đầu lá rủ xuống, 3 quả dưới ngọn. Dùng chung cho Đảo Bé (6.8).
+- Bỏ bốn cây tán tròn ven cảng Bến Đình, chỉ để hàng dừa. Chủ dự án yêu cầu sau khi xem bản đầu (cao 0,9–1,3 đơn vị) và muốn dừa cao hơn. Sau đó nâng lên 2–2,5 đơn vị, thêm lá và cho lá rủ sâu hơn, cũng theo yêu cầu.
 - Thay rặng dừa thân thẳng ở 4.15, vốn đã lùi xa đường bờ sau khi dựng lại đảo ở 4.25.
 - Dừa được phóng to so với tỉ lệ địa hình để còn nhìn thấy; ở đoạn nhìn từ trên cao hàng dừa gần như không nhận ra.

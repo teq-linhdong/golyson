@@ -16,7 +16,13 @@ import type { AddMesh } from './scene';
 
 const UP = new Vector3(0, 1, 0);
 const TRUNK_PARTS = 4;
-const FRONDS = 8;
+const FRONDS = 14;
+/** Ba tầng lá xen nhau: ngọn non vồng cao, lá giữa và lá già rủ dần; đầu lá nào cũng chúc xuống. */
+const TIERS = [
+  { rise: 0.75, droop: 0.95 },
+  { rise: 0.45, droop: 1.05 },
+  { rise: 0.15, droop: 1.1 },
+];
 
 /**
  * Một tàu lá chĩa theo +x: sống lá vồng lên rồi rủ xuống, hai mép thấp hơn sống. Vật liệu chỉ vẽ
@@ -29,8 +35,8 @@ function frondGeometry(length: number, rise: number, droop: number) {
   };
   const rib = (t: number) => new Vector3(length * t, rise * t - droop * t * t, 0);
   const edge = (t: number, side: number) => {
-    const width = Math.sin(Math.PI * Math.min(0.95, 0.12 + t * 0.88)) * length * 0.17;
-    return rib(t).add(new Vector3(0, -width * 0.5, side * width));
+    const width = Math.sin(Math.PI * Math.min(0.95, 0.12 + t * 0.88)) * length * 0.15;
+    return rib(t).add(new Vector3(0, -width * 0.8, side * width));
   };
   const steps = 5;
   for (let step = 0; step < steps; step++) {
@@ -63,7 +69,7 @@ export function createCoconutPalms(mesh: AddMesh, spots: PalmSpot[], ground: num
     for (let part = 0; part < TRUNK_PARTS; part++) {
       const [from, to] = [trunk(part / TRUNK_PARTS), trunk((part + 1) / TRUNK_PARTS)];
       const axis = to.clone().sub(from);
-      const radius = 0.095 - part * 0.012;
+      const radius = 0.11 - part * 0.014;
       const middle = from.clone().add(to).multiplyScalar(0.5);
       mesh(
         group,
@@ -77,11 +83,10 @@ export function createCoconutPalms(mesh: AddMesh, spots: PalmSpot[], ground: num
 
     const top = trunk(1);
     for (let leaf = 0; leaf < FRONDS; leaf++) {
-      // Xen lá non vươn cao với lá già rủ thấp.
-      const isYoung = leaf % 2 === 0;
-      const length = 0.75 + noise(index, leaf) * 0.25;
-      const frond = frondGeometry(length, isYoung ? 0.6 : 0.2, isYoung ? 0.68 : 0.75).rotateY(
-        (leaf / FRONDS) * Math.PI * 2 + noise(leaf, index) * 0.5,
+      const { rise, droop } = TIERS[leaf % TIERS.length]!;
+      const length = 0.95 + noise(index, leaf) * 0.3;
+      const frond = frondGeometry(length, rise, droop).rotateY(
+        (leaf / FRONDS) * Math.PI * 2 + noise(leaf, index) * 0.4,
       );
       mesh(group, frond, leaf % 3 ? 'grass' : 'forest', top.x, top.y, top.z);
     }

@@ -16,6 +16,19 @@
 - [ ] 4.10 Xác nhận vị trí cảng Bến Đình (xem "Cần xác nhận")
 - [x] 4.11 Bỏ tàu neo cạnh bến Bến Đình
 - [x] 4.12 Dựng lại núi Thới Lới theo ảnh và số đo mới
+- [x] 4.13 Dựng lại cột cờ Tổ quốc và sân lễ trên đỉnh Thới Lới
+- [x] 4.14 Cập nhật núi Thới Lới theo số đo mới: nón cụt, miệng 0,35 km, đá trần
+- [x] 4.15 Thảm thực vật Thới Lới: cỏ cháy, cây bụi, cây chắn gió, rặng dừa
+- [x] 4.16 Chỉnh núi Thới Lới theo bản đồ địa chất
+- [x] 4.17 Chỉnh lòng hồ Thới Lới khoảng 10 ha
+- [x] 4.18 Bỏ các khối đá nhô trên sườn Thới Lới
+- [x] 4.19 Chỉnh núi Thới Lới theo ảnh toàn cảnh: rừng, sườn tây, lòng chảo cổ
+- [x] 4.20 Chuyển đường lên và cột cờ Thới Lới sang sườn đông
+- [x] 4.21 Cột cờ lên mép bắc, trả lại đất phía đông Thới Lới theo ảnh vệ tinh
+- [x] 4.22 Gắn nhãn "Cột cờ" khi nhìn từ trên cao
+- [x] 4.23 Dựng Thới Lới theo lưới độ cao thật
+- [x] 4.24 Hòn đá mồ côi (hòn đá con trâu) trên vành núi Thới Lới
+- [x] 4.25 Dựng lại cả Đảo Lớn theo đường bờ và lưới độ cao thật
 
 ## Thành phần
 
@@ -26,7 +39,8 @@
 | Âu neo đậu An Hải | Vũng neo khoảng 21,6 ha, kè ba cánh, tàu cá thu nhỏ | `harbor.ts`, `harbor-layout.ts` |
 | Hòn Mù Cu | Đảo nhỏ cực đông, bãi đá đen, hải đăng, nối bằng đường bê tông | `harbor.ts`, `harbor-layout.ts` |
 | 5 ngọn núi | Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Vung, Hòn Tai | `volcanoes.ts` |
-| Núi Thới Lới | Hình riêng: miệng rộng, hồ, vách biển, đường lên, cột cờ | `thoi-loi.ts`, `thoi-loi-layout.ts` |
+| Núi Thới Lới | Hình riêng: miệng rộng, hồ, vách biển, đường lên | `thoi-loi.ts`, `thoi-loi-layout.ts` |
+| Cột cờ Tổ quốc | Sân lễ, bệ đỏ, thân vàng, đài lan can, cờ | `thoi-loi-flagpole.ts` |
 | Cổng Tò Vò | Vòm đá ở bờ bắc phía tây, chưa có nhãn | `ly-son-island.ts` |
 | Nhãn tên | 5 ngọn núi, âu neo đậu, Hòn Mù Cu | `landmarks.ts` |
 
@@ -108,3 +122,179 @@ z = -23 - (vĩ độ - 15.3808) × 110,6 × 17
 - `onFlank()` và `onWall()` cho điểm trên mặt núi để đặt đường, cây, nhà và cột cờ.
 - Thêm ba màu `--scene-scrub` (cỏ khô), `--scene-crag` (đá nâu), `--scene-pond` (nước hồ đục).
 - Đường bờ bắc đoạn chân núi lùi vào (z từ -42 và -43 còn khoảng -40,8) để vách nằm sát biển.
+
+### Dựng lại cột cờ Thới Lới (4.13)
+
+**Đầu vào** (số liệu chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Toạ độ | Khoảng 15°23′B 109°08′Đ, phía đông đảo | Chủ dự án |
+| Độ lớn | Cột cao 27,4 m | Chủ dự án |
+| Ảnh | 6 ảnh: nhìn từ trên cao, chính diện và đường lên | Chủ dự án, không đưa vào repo |
+| Thông tin | Cột cờ Tổ quốc trên đỉnh Thới Lới, sát đường lên, gần ngã ba rẽ xuống hồ | Chủ dự án |
+
+- Toạ độ chỉ chính xác tới phút (sai số hơn 1 km), nên chỉ dùng để chọn phía đông. Vị trí trên vành (chính đông, trên sống vành) ước lượng theo ảnh. Vị trí cũ ở mỏm tây nam bị bỏ.
+- Ước lượng theo ảnh: tỉ lệ các phần của cột, sân, bậc, bồn cây, bia và hướng mặt trước.
+- Cỡ theo tỉ lệ độ cao của núi (6,6 đơn vị = 169 m): cả cột và cờ cao khoảng 1,07 đơn vị; coi 27,4 m là tính tới đỉnh cờ. Sân thu theo cùng hệ số. Không theo tỉ lệ mặt bằng (khi đó chỉ 0,47) vì nhà và cây trên núi đều phóng to.
+
+**Cách dựng**
+
+- `flagpole` và `flagpoleSpot()` trong `thoi-loi-layout.ts` đặt sân; cây không mọc trong sân.
+- Sân nằm trên một nền đắp vì vành núi dốc hai phía. Đường trên vành dừng ở hai mép sân.
+- Chưa làm: chữ trên bệ (thay bằng hai vạch vàng), bậc thềm cong đầy đủ, hàng rào, cột đèn, nhánh đường xuống hồ.
+
+### Cập nhật núi Thới Lới theo số đo mới (4.14)
+
+**Đầu vào** (số liệu chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Rìa đông – đông bắc Đảo Lớn, giáp biển phía đông; toạ độ giữ theo `data/places.json` | Chủ dự án |
+| Độ lớn | Đường kính chân khoảng 1,4 km, cao 149–170 m, miệng rộng khoảng 0,35 km | Chủ dự án |
+| Ảnh | Các ảnh của 4.12 và 4.13 | Chủ dự án |
+| Thông tin | Nón cụt; vách trong dốc, có đập trữ nước ngọt; bề mặt chủ yếu đá trần, cây thưa | Chủ dự án |
+
+- Số đo này thay cho "diện tích khoảng 1,2 km²" và miệng rộng ước theo ảnh ở 4.12.
+- Màu đá và lượng cây theo mô tả mới, dù ảnh đợt 4.12 cho thấy rừng phủ vách trong.
+- Độ cao giữ 6,6 đơn vị (169 m, phóng đại khoảng 2,3 lần).
+- Chân núi nới ra phía bắc nên đường bờ ở hai điểm x = 44 và 52 lùi ra khoảng 1 đơn vị.
+- Giáp biển phía đông: chủ dự án cho biết sườn đông kéo ra sát biển, sóng gió bào thành vách cao hàng chục mét ở đoạn Hang Câu – Chùa Hang. Đường bờ đông bắc vẽ lại sát chân núi, đi gần toạ độ Chùa Hang và Hang Câu trong `data/places.json`; vách cao 2,3 đơn vị (khoảng 59 m theo tỉ lệ độ cao của núi). Phía bắc âu An Hải chỉ còn một dải đất để kè vẫn nối bờ.
+- Diện tích đảo trên mô hình giảm từ khoảng 10 km² xuống khoảng 8,9 km² vì bỏ phần đất thừa ở góc đông bắc.
+
+### Thảm thực vật Thới Lới (4.15)
+
+**Đầu vào** (chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Sườn và ven hồ; quanh cột cờ và đường lên đỉnh; vùng chân núi | Chủ dự án |
+| Độ lớn | Không có số đo; cỡ và mật độ ước lượng theo tỉ lệ độ cao của núi | Ước lượng |
+| Ảnh | Các ảnh của 4.12 và 4.13 | Chủ dự án |
+| Thông tin | Cỏ dại, cây bụi chịu hạn; trồng phi lao, bàng vuông, mù u, bồ đề, cây xác máu; chân núi có ruộng hành tỏi, hoa màu, rặng dừa | Chủ dự án |
+
+**Cách dựng**
+
+- Chọn cảnh mùa khô: sườn xen mảng cỏ vàng (`straw`), cỏ xanh quanh hồ.
+- Cây bụi là khối thấp, rải thêm trên sườn; không tách từng loài vì quá nhỏ để nhận ra.
+- `thoi-loi-plants.ts`: cây dáng nhọn (phi lao) xen tán tròn (bàng vuông) dọc nửa trên đường lên và sau sân cột cờ; rặng dừa dọc bờ nam.
+- Ruộng hành tỏi ở chân núi đã có từ trước; không thêm kiểu ruộng riêng cho đậu, bắp, dưa.
+
+### Chỉnh núi Thới Lới theo bản đồ địa chất (4.16)
+
+**Đầu vào** (chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Tâm chân giữ theo `data/places.json`; các phần bên trong đo so với tâm chân trên bản đồ | Bản đồ do chủ dự án gửi |
+| Độ lớn | Theo thước tỉ lệ: chân khoảng 1,3 km, miệng Thới Lới khoảng 0,65 km, hồ khoảng 0,32 km | Đo trên bản đồ, sai số khoảng 50 m |
+| Ảnh | Bản đồ các điểm địa chất (geosite), không đưa vào repo, chưa rõ tác giả | Chủ dự án |
+| Thông tin | Núi lửa lồng nhau Hang Câu – Chùa Hang và Thới Lới; vách biển phía bắc; hồ, suối, tháp đá | Bản đồ |
+
+- Miệng chuyển từ lệch tây nam sang **lệch đông nam**, hồ nằm ở nửa nam miệng.
+- Miệng rộng khoảng 0,68 km trên mô hình, thay cho 0,35 km ở 4.14: trên bản đồ, cỡ 0,35 km khớp với hồ hơn là vành miệng.
+- Chân núi giữ 1,4 km (số chủ dự án đưa), phía đông bắc bị đường biển cắt từ Chùa Hang tới Hang Câu (`seaLine`).
+- Thêm hai cung vành cổ, hai tháp đá và suối thoát nước phía nam. Đường bờ bắc vẽ lại theo bản đồ; diện tích đảo còn khoảng 8,7 km².
+- Cột cờ vẫn ở vành đông; bản đồ không đánh dấu cột cờ.
+- Chưa dựng: các đường giao thông quanh núi, thác lửa, Chùa Hang, Hang Câu.
+
+### Lòng hồ 10 ha (4.17)
+
+**Đầu vào** (chưa kiểm chứng): vị trí trên đỉnh Thới Lới (theo bản đồ ở 4.16); diện tích khoảng 10 ha, dung tích 270.000 m³ (thiết kế tới khoảng 300.000 m³), đáy có lớp sét dày hơn 5 m, thu nước mưa; ảnh và thông tin của 4.12, 4.16. Số liệu do chủ dự án cung cấp.
+
+Hồ nới từ khoảng 7 ha lên 10 ha và có test kiểm tra diện tích. Dung tích và lớp sét không thể hiện được trên mô hình.
+
+### Bỏ khối đá trên sườn (4.18)
+
+Theo yêu cầu của chủ dự án, bỏ bốn gờ đá nhô gần đỉnh sườn nam. Hai tháp đá và hai cung vành cổ theo bản đồ vẫn giữ.
+
+### Chỉnh theo ảnh toàn cảnh (4.19)
+
+**Đầu vào** (chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí, độ lớn | Giữ theo 4.14, 4.16, 4.17 | Các bước trước |
+| Ảnh | 5 ảnh nhìn từ trên cao, không đưa vào repo | Chủ dự án |
+| Thông tin | Sườn tây hướng vào đảo thoải hơn mặt biển; đường bê tông uốn lên đỉnh làm lộ khối nón cụt và khu cột cờ | Chủ dự án |
+
+- Cảnh chuyển sang **mùa xanh** theo ảnh: rừng phủ vách trong và sườn tây nam. Thay cho lựa chọn mùa khô ở 4.15 và bề mặt đá trần ở 4.14.
+- Vành tây hạ từ 6,3 còn 5,4 đơn vị để sườn thoải hơn; vách bắc tô đá nâu đỏ.
+- Nhà chuyển xuống lòng chảo cổ giữa hồ và vách biển, thêm một thửa ruộng và nhánh đường lên vành tây.
+- Chủ dự án mô tả đường lên ở mặt nam (hướng về Mù Cu), còn ảnh và bản đồ cho thấy đường và cột cờ ở phía giáp biển (bắc – đông bắc). Mô hình theo ảnh và bản đồ, cần xác nhận.
+
+### Đường lên và cột cờ ở sườn đông (4.20)
+
+**Đầu vào** (chưa kiểm chứng): vị trí ở sườn đông, hướng Mù Cu (chủ dự án xác nhận); cỡ giữ theo 4.13 và cột cao 27,4 m; ảnh của 4.13 và 4.19; thông tin: đường bê tông uốn lượn dẫn lên đỉnh và khu cột cờ.
+
+- Đường lên mới đi ngoặt chữ chi từ chân núi phía đông đông nam tới sân; bỏ đường vòng sườn bắc và nhánh lên vành tây.
+- Sân cột cờ hạ xuống sườn đông, ngay dưới vành miệng; nền đắp sâu hơn để không hở trên dốc.
+- Giải quyết điểm cần xác nhận ở 4.19.
+
+### Cột cờ và bờ đông theo ảnh vệ tinh (4.21)
+
+**Đầu vào** (chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Cột cờ ở mép bắc núi, hơi lệch tây, gần Chùa Hang; phía đông núi là đất bằng | Ảnh vệ tinh do chủ dự án gửi |
+| Độ lớn | Cột cách tâm núi khoảng 0,5 km (ước theo ảnh); cỡ cột giữ 27,4 m | Ước lượng |
+| Ảnh | Ảnh chụp màn hình bản đồ vệ tinh, không đưa vào repo | Chủ dự án |
+| Thông tin | Cột cờ Tổ quốc; đường lên từ phía đông | Chủ dự án, ảnh |
+
+- Thay vị trí sườn đông của 4.20. Đường lên đi từ chân núi phía đông, men sườn bắc tới cột, rồi lên vành miệng.
+- Sửa lại cách hiểu ở 4.14: chỉ sườn bắc giáp biển. Đất phía đông bắc đảo được trả lại, vách đá chỉ còn ở phía bắc; diện tích đảo khoảng 9,3 km².
+
+### Nhãn "Cột cờ" (4.22)
+
+Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự án yêu cầu gắn nhãn thay vì phóng to. Nhãn nằm trong `landmarks.ts`, vị trí tính từ `flagpoleSpot()`. Nhãn Hòn Vung dời sang trái để không đè nhau.
+
+### Địa hình theo lưới độ cao (4.23)
+
+**Đầu vào** (chưa kiểm chứng tại chỗ)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Cột cờ 15.3895°N, 109.1278°E; lưới 15.3770–15.3926°N, 109.118–109.135°E | Google Maps (liên kết chủ dự án gửi) |
+| Độ lớn | Lưới 25 × 25 điểm (cách nhau khoảng 75 m); đỉnh cao nhất trên lưới 165 m | SRTM 30 m qua api.opentopodata.org |
+| Ảnh | Bản đồ địa hình của Google Maps, không đưa vào repo | Chủ dự án |
+| Thông tin | Yêu cầu dựng theo địa hình và độ cao thực tế | Chủ dự án |
+
+- Mặt núi lấy từ `thoi-loi-dem.ts`, thay hình khối đắp bằng tay ở 4.12–4.21. Độ cao vẫn phóng đại khoảng 2,3 lần như trước.
+- Cột cờ đặt theo toạ độ; nằm trên sườn bắc, thấp hơn đỉnh, không còn ở mép vách.
+- Đường bờ bắc chỉnh theo vùng có độ cao bằng 0 trên lưới.
+- Vẫn là ước lượng: vị trí và hình hồ, đường bê tông, nhà, cây, màu mặt núi.
+- SRTM đo cả tán cây và làm nhẵn vách đá, nên vách và chi tiết nhỏ hơn khoảng 30 m không hiện ra.
+
+### Hòn đá mồ côi (4.24)
+
+**Đầu vào** (chưa kiểm chứng tại chỗ)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | 15.3827°N, 109.1322°E, mép vành đông của miệng núi | Liên kết Google Maps chủ dự án gửi |
+| Độ lớn | Cao khoảng 5 m, ngang khoảng 5 m | Ước lượng theo người đứng cạnh trong ảnh |
+| Ảnh | Ba ảnh chụp hòn đá, không đưa vào repo | Chủ dự án |
+| Thông tin | "Hòn đá mồ côi", còn gọi "hòn đá con trâu" | Chủ dự án |
+
+- Đá thu cùng tỉ lệ độ cao với núi nên rất nhỏ; có nhãn "Đá Mồ Côi" khi nhìn từ trên cao.
+- Chừa một chỏm cỏ không cây quanh đá như trong ảnh. Hướng đầu đá và mảng cây bụi là ước lượng.
+- Theo xác nhận của chủ dự án, mục "Hòn đá Con Trâu" trong `data/places.json` chính là hòn này: đã sửa mô tả và toạ độ, giữ `id`, vẫn `verified: false`.
+
+### Cả đảo theo bản đồ địa hình (4.25)
+
+**Đầu vào** (chưa kiểm chứng tại chỗ)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Đường bờ và đỉnh Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Vung | OpenStreetMap (© những người đóng góp, ODbL) |
+| Độ lớn | Lưới 40 × 88 điểm (cách nhau khoảng 65 m); đường bờ gốc khoảng 9,1 km² | SRTM 30 m qua api.opentopodata.org; OpenStreetMap |
+| Ảnh | Bản đồ địa hình Google Maps, không đưa vào repo | Liên kết chủ dự án gửi |
+| Thông tin | Yêu cầu cập nhật lại đảo | Chủ dự án |
+
+- Đường bờ (`island-coast.ts`) và mọi núi (`island-dem.ts`) lấy từ số liệu thật, thay đường bờ vẽ tay và các nón núi ước lượng. Trang ghi nguồn đường bờ dưới mô hình.
+- Đoạn bờ trước cảng Bến Đình và quanh âu neo đậu giữ theo mặt bằng cũ, vì cảng và âu đang đặt theo đó.
+- Hòn Vung thật (15.3736°N, 109.1177°E) trùng chỗ cảng Bến Đình trên mô hình, nên được dời lên bắc khoảng 0,6 km. Liên quan tới 4.10.
+- **Đã quyết định (tạm thời):** giữ cảng Bến Đình ở giữa đảo và giữ Hòn Vung dời bắc 0,6 km. Xem lại khi xác nhận vị trí cảng (4.10).
+- Hòn Tai không có toạ độ trên OpenStreetMap và lưới không có đỉnh riêng: giữ nhãn ở vị trí ước lượng cũ, không dựng núi.
+- Ruộng, nhà, cây, màu núi vẫn là ước lượng.

@@ -1,6 +1,6 @@
 /**
  * Đảo Lý Sơn giản lược theo ảnh chụp từ trên cao do chủ dự án cung cấp: nền đảo thấp viền cát,
- * ruộng tỏi chia ô, thị trấn ven bờ, núi lửa có hồ chứa nước trên miệng và biển nông bao quanh.
+ * ruộng tỏi chia ô, thị trấn ven bờ, núi lửa (địa hình theo lưới độ cao) và biển nông bao quanh.
  */
 
 import {
@@ -13,53 +13,23 @@ import {
   Group,
   IcosahedronGeometry,
   InstancedMesh,
-  LatheGeometry,
   type Material,
   Matrix4,
   Shape,
   TorusGeometry,
-  Vector2,
 } from 'three';
 
 import { DAO_BE } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
+import { coast } from './island-coast';
 import { basin } from './harbor-layout';
 import type { AddMesh, SceneColors } from './scene';
 import { createThoiLoi } from './thoi-loi';
-import { isOnThoiLoi } from './thoi-loi-layout';
-import { volcanoes, type Volcano } from './volcanoes';
+import { isOnSlope } from './thoi-loi-layout';
+import { createCoconutPalms } from './thoi-loi-plants';
 
 const GROUND = 0.9;
 
-// Đường bờ (x, z), diện tích khoảng 2.850 đơn vị vuông (≈ 10 km², xem `harbor-layout.ts`). Cảng Bến Đình ở giữa đảo theo chiều đông tây; bờ tây lùi vào để tàu đi qua.
-const coast: [number, number][] = [
-  [-20, -21],
-  [-17, -15],
-  [-8, -11],
-  [2, -10],
-  [10, -9],
-  [20, -7.5],
-  [26, -6],
-  [39, -5.5],
-  [46, -8],
-  [52, -10.5],
-  [60, -12],
-  [65, -15],
-  [66.5, -18.5],
-  [67, -25.5],
-  [77, -26],
-  [80, -30],
-  [76, -36],
-  [66, -39.5],
-  [52, -40.8],
-  [44, -40.7],
-  [30, -42],
-  [16, -41],
-  [4, -41],
-  [-6, -39],
-  [-13, -34],
-  [-18, -28],
-];
 const CENTER = { x: 31, z: -23 };
 
 /** Độ nông của biển quanh đảo, từ 0 (biển sâu) đến 1 (rạn nông). */
@@ -71,7 +41,7 @@ export function shallowness(x: number, z: number) {
     (1.22 - Math.hypot((x - cx) / rx, (z - cz) / rz) + ripple) / 0.22;
   return Math.min(
     1,
-    Math.max(0, reef(31, -23, 58, 23), reef(80, -22, 12, 10), reef(DAO_BE.x, DAO_BE.z, 17, 12)),
+    Math.max(0, reef(31, -23, 58, 27), reef(80, -22, 12, 10), reef(DAO_BE.x, DAO_BE.z, 17, 12)),
   );
 }
 
@@ -89,45 +59,9 @@ function landmass(scale: number, bottom: number, top: number) {
     .translate(0, bottom, 0);
 }
 
-/** Độ méo của sườn núi theo hướng, để miệng núi không tròn đều. */
-const bulge = (angle: number, seed: number) =>
-  1 + Math.sin(angle * 2 + seed) * 0.08 + Math.sin(angle * 5 + seed * 3) * 0.05;
-
-/** Nón núi lửa: sườn ngoài dốc lên vành miệng rồi trũng xuống đáy. */
-function crater({ radius, rim, height, segments }: Volcano, seed: number) {
-  const profile = [
-    [radius, 0],
-    [radius * 0.82, height * 0.4],
-    [(radius + rim) / 2, height * 0.8],
-    [rim, height],
-    [rim * 0.82, height * 0.96],
-    [rim * 0.55, height * 0.68],
-    [0.01, height * 0.66],
-  ].map(([x, y]) => new Vector2(x, y));
-  const geometry = new LatheGeometry(profile, segments);
-  const points = geometry.attributes.position!;
-  for (let index = 0; index < points.count; index++) {
-    const [x, z] = [points.getX(index), points.getZ(index)];
-    const scale = bulge(Math.atan2(x, z), seed);
-    points.setX(index, x * scale);
-    points.setZ(index, z * scale);
-  }
-  geometry.computeVertexNormals();
-  return geometry;
-}
-
 function isFree(x: number, z: number) {
   if (x > 21 && x < 39 && z > -16) return false; // cảng
-  return !isOnHill(x, z, 0.4);
-}
-
-/** Điểm có nằm trên chân một ngọn núi (nới thêm `margin`) không. */
-function isOnHill(x: number, z: number, margin = 0) {
-  return volcanoes.some((hill) =>
-    hill.name === 'Thới Lới'
-      ? isOnThoiLoi(x - hill.x, z - hill.z, margin)
-      : Math.hypot(x - hill.x, z - hill.z) < hill.radius + margin,
-  );
+  return !isOnSlope(x, z, 0.4);
 }
 
 function isInland(x: number, z: number, margin: number) {
@@ -165,7 +99,7 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
   };
   const tones = ['grass', 'straw', 'soil', 'grass', 'sand', 'straw'] as const;
   for (let x = -20; x < 81; x += 1.9) {
-    for (let z = -45; z < -6; z += 1.5) {
+    for (let z = -46; z < -2; z += 1.5) {
       const tone = tones[Math.floor(noise(x, z) * tones.length)]!;
       if (isFree(x, z) && isInland(x, z, 1.4)) plots[tone].push(at(x, GROUND + 0.03, z));
     }
@@ -190,7 +124,7 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
         const chance = noise(z, x);
         const px = x + (noise(x, 1) - 0.5) * 0.3 + (noise(x, z) - 0.5) * 0.4;
         if (chance < 0.22 || !isInland(px, z, 0.7)) continue;
-        if (isOnHill(px, z)) continue;
+        if (isOnSlope(px, z)) continue;
         const height = 0.45 + noise(px, z) * 0.45;
         walls.push(at(px, GROUND + height / 2, z, 0.8, height, 0.7));
         roofs[roofTones[Math.floor(chance * 31) % roofTones.length]!].push(
@@ -220,55 +154,12 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
     }
   }
 
-  // Năm ngọn núi lửa, cây phủ sườn.
-  const trees: Matrix4[] = [];
-  for (const [index, volcano] of volcanoes.entries()) {
-    const { x, z, radius, rim, height } = volcano;
-    if (volcano.name === 'Thới Lới') {
-      const thoiLoi = createThoiLoi(mesh, x, GROUND, z);
-      island.add(thoiLoi.group);
-      trees.push(...thoiLoi.trees);
-      continue;
-    }
-    mesh(island, crater(volcano, index * 1.7), 'forest', x, GROUND, z);
-    mesh(
-      island,
-      new CircleGeometry(rim * 0.55, volcano.segments).rotateX(-Math.PI / 2),
-      'field',
-      x,
-      GROUND + height * 0.67,
-      z,
-    );
-    if (volcano.name === 'Giếng Tiền') {
-      const road = mesh(
-        island,
-        new TorusGeometry((radius + rim) / 2, 0.14, 3, 24, Math.PI * 1.1),
-        'tile',
-        x,
-        GROUND + height * 0.8,
-        z,
-      );
-      road.rotation.set(Math.PI / 2, 0, -0.1);
-    }
-    for (let count = 0; count < radius * (volcano.name === 'Giếng Tiền' ? 26 : 9); count++) {
-      const angle = noise(count, index) * Math.PI * 2;
-      const climb = noise(index + 3, count);
-      // Phần lớn cây ở sườn ngoài, một ít trên vành.
-      const reach = (radius - (radius - rim) * climb) * bulge(angle, index * 1.7);
-      const y = climb < 0.4 ? height * climb : height * (0.4 + ((climb - 0.4) / 0.6) * 0.6);
-      const size = 0.18 + noise(count, count) * 0.26;
-      trees.push(
-        at(
-          x + Math.sin(angle) * reach,
-          GROUND + y + 0.1,
-          z + Math.cos(angle) * reach,
-          size,
-          size,
-          size,
-        ),
-      );
-    }
-  }
+  island.add(createCoconutPalms(mesh, GROUND));
+
+  // Các núi lửa, cây phủ sườn.
+  const terrain = createThoiLoi(mesh);
+  island.add(terrain.group);
+  const trees = terrain.trees;
   many(
     new IcosahedronGeometry(1, 0),
     'grass',
@@ -296,7 +187,7 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
       return at(
         31 + Math.cos(angle) * 55,
         0.3,
-        -23 + Math.sin(angle) * 22,
+        -23 + Math.sin(angle) * 25,
         0.5 + noise(index, 2),
         1,
         0.2,

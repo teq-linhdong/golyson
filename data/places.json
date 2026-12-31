@@ -736,6 +736,8 @@
     "id": "hon-da-con-trau",
     "name": "Hòn đá Con Trâu",
     "island": "lon",
+    "lat": 15.3826707,
+    "lng": 109.1322248,
     "themes": ["thien-nhien"],
     "popularity": 1,
     "openHours": [
@@ -745,8 +747,8 @@
       }
     ],
     "durationMinutes": 20,
-    "summary": "Tảng đá hình con trâu gần biển.",
-    "description": "Tảng đá lớn có dáng con trâu dưới chân đồi gần bãi biển, đi qua ruộng tỏi để đến.",
+    "summary": "Hòn đá mồ côi trên đỉnh núi Thới Lới.",
+    "description": "Tảng đá lớn đứng một mình trên đỉnh núi Thới Lới, còn gọi là hòn đá mồ côi.",
     "services": [],
     "thingsToTry": ["Chụp ảnh"],
     "images": [
@@ -757,7 +759,7 @@
       }
     ],
     "verified": false,
-    "sources": ["https://tourhoian.vn/dia-diem-du-liich-dao-ly-son/"]
+    "sources": ["https://www.google.com/maps/search/?api=1&query=15.3826707,109.1322248"]
   },
   {
     "id": "de-chan-song",

@@ -1,135 +1,80 @@
 /**
- * Mặt bằng núi Thới Lới (toạ độ tính từ tâm chân núi; -z là hướng bắc).
- *
- * Diện tích chân núi khoảng 1,2 km² và độ cao khoảng 169 m do chủ dự án cung cấp, chưa kiểm chứng.
- * Hình dáng ước lượng theo ảnh: miệng núi lệch về tây nam, vai núi rộng và thấp thoải ra đông bắc,
- * vách đá phía biển bắc. Độ cao phóng đại khoảng 2,3 lần để núi không dẹt.
+ * Địa hình các núi trên Đảo Lớn (-z là hướng bắc), lấy từ lưới độ cao thật (`island-dem.ts`), cùng
+ * hồ và cột cờ trên Thới Lới. Độ cao phóng đại khoảng 2,3 lần (6,6 đơn vị ứng với 169 m) để núi
+ * không dẹt, nên mặt ruộng cao khoảng 23 m trùng với mặt đất 0,9 của đảo.
  */
 
-/** Góc: 0 là nam, π/2 là đông, π là bắc, 3π/2 là tây. */
-type Angle = number;
+import { DEM, elevations } from './island-dem';
 
 export type Point = { x: number; y: number; z: number };
 
-/** Độ cao đáy miệng núi. */
-export const FLOOR = 3.2;
+/** Số đơn vị mô hình cho một mét độ cao. */
+export const RISE = 6.6 / 169;
 
-/** Tâm và bán kính vành miệng. */
-export const crater = { x: -2, z: 0.2, radius: 5.8 };
+/** Cao hơn mức này (mét) thì là sườn núi, thấp hơn là ruộng và nhà. */
+export const FOOT = 32;
 
-/** Bán kính vòng trong, tính theo bán kính vành: mép trong, mép đáy. */
-export const LIP = 0.9;
-export const FLOOR_EDGE = 0.72;
+/** Đổi vĩ độ, kinh độ sang toạ độ (x, z) của đảo. */
+export const geo = (lat: number, lng: number): [number, number] => [
+  31 + (lng - 109.1175) * 107.33 * 17,
+  -23 - (lat - 15.3808) * 110.6 * 17,
+];
 
-/** Bán kính chân núi theo hướng: dài theo đông tây, phía bắc vươn ra sát biển. */
-export function outline(angle: Angle) {
-  const [x, z] = [Math.sin(angle), Math.cos(angle)];
-  const radius = 1 / Math.hypot(x / 11.5, z / (z > 0 ? 8.5 : 11));
-  return radius * (1 + Math.sin(angle * 3 + 1) * 0.04 + Math.sin(angle * 7) * 0.02);
-}
-
-/** Điểm (dx, dz) tính từ tâm chân núi có nằm trong chân núi nới thêm `margin` không. */
-export const isOnThoiLoi = (dx: number, dz: number, margin = 0) =>
-  Math.hypot(dx, dz) <= outline(Math.atan2(dx, dz)) + margin;
-
-/** Độ dốc đứng của chân núi: 1 là vách đá phía biển bắc, 0 là sườn thoải. */
-export const cliffness = (angle: Angle) =>
-  Math.min(1, Math.max(0, (-Math.cos(angle) - 0.35) / 0.4));
-
-/** Khoảng cách góc (radian) giữa hai hướng. */
-export const away = (angle: Angle, center: Angle) =>
-  Math.abs(Math.atan2(Math.sin(angle - center), Math.cos(angle - center)));
-
-/** Độ cao vành miệng: cao nhất phía tây, thấp nhất phía bắc, có hai mỏm đá nhô lên. */
-export function rimHeight(angle: Angle) {
-  const heights = [5.8, 5.4, 4.5, 6.3] as const; // nam, đông, bắc, tây
-  const turn = (((angle / (Math.PI / 2)) % 4) + 4) % 4;
-  const from = Math.floor(turn);
-  const mix = (1 - Math.cos((turn - from) * Math.PI)) / 2;
-  const knob = (center: Angle, height: number) =>
-    height * Math.max(0, 1 - away(angle, center) / 0.45);
-  return (
-    heights[from % 4]! * (1 - mix) +
-    heights[(from + 1) % 4]! * mix +
-    knob(Math.PI * 1.6, 0.6) +
-    knob(Math.PI * 0.3, 0.6)
-  );
-}
-
-const along = (angle: Angle, radius: number, y: number): Point => ({
-  x: crater.x + Math.sin(angle) * radius,
-  y,
-  z: crater.z + Math.cos(angle) * radius,
-});
+/** Vùng có số liệu độ cao. */
+export const bounds = (() => {
+  const [minX, minZ] = geo(DEM.north, DEM.west);
+  const [maxX, maxZ] = geo(DEM.south, DEM.east);
+  return { minX, maxX, minZ, maxZ };
+})();
 
 /**
- * Các vòng sườn ngoài từ chân lên vành; `climb` là phần quãng đường từ chân (0) tới vành (1).
+ * Cảng Bến Đình đang đặt trùng chỗ Hòn Vung thật (vị trí cảng còn chờ xác nhận), nên Hòn Vung được
+ * dời lên phía bắc `HON_VUNG.shift` đơn vị.
  */
-export function flank(angle: Angle): (Point & { climb: number })[] {
-  const cliff = cliffness(angle);
-  const top = rimHeight(angle);
-  const radius = outline(angle);
-  const foot = { x: Math.sin(angle) * radius, z: Math.cos(angle) * radius };
-  const crest = along(angle, crater.radius, top);
-  // Khe xói chạy dọc sườn.
-  const gully = Math.sin(angle * 11 + 2) * 0.07 + Math.sin(angle * 17) * 0.04;
-  const rings = [
-    { climb: 0, y: 0, shift: 0 },
-    { climb: 0.24 - cliff * 0.19, y: top * 0.24 * (1 - cliff) + 2.3 * cliff, shift: gully * 0.5 },
-    { climb: 0.5, y: top * 0.55, shift: gully },
-    { climb: 0.78, y: top * 0.76, shift: -gully },
-    { climb: 1, y: top, shift: 0 },
+export const HON_VUNG = { x: 31.6, z: -10.1, radius: 5.5, shift: 10 };
+
+/** Độ cao (mét) tại (x, z) như trên mô hình, đã tính việc dời Hòn Vung. */
+export function elevationAt(x: number, z: number) {
+  const { x: hillX, z: hillZ, radius, shift } = HON_VUNG;
+  if (Math.hypot(x - hillX, z - (hillZ - shift)) < radius) return sample(x, z + shift);
+  const elevation = sample(x, z);
+  return Math.hypot(x - hillX, z - hillZ) < radius ? Math.min(elevation, FOOT) : elevation;
+}
+
+/** Độ cao thật (mét) tại (x, z), nội suy giữa các điểm lưới; ngoài lưới là 0. */
+function sample(x: number, z: number) {
+  const { minX, maxX, minZ, maxZ } = bounds;
+  if (x < minX || x > maxX || z < minZ || z > maxZ) return 0;
+  const column = ((x - minX) / (maxX - minX)) * (elevations[0]!.length - 1);
+  const row = ((z - minZ) / (maxZ - minZ)) * (elevations.length - 1);
+  const [left, top] = [Math.floor(column), Math.floor(row)];
+  const [right, bottom] = [
+    Math.min(left + 1, elevations[0]!.length - 1),
+    Math.min(top + 1, elevations.length - 1),
   ];
-  return rings.map(({ climb, y, shift }) => ({
-    climb,
-    x: foot.x + (crest.x - foot.x) * (climb + shift),
-    y,
-    z: foot.z + (crest.z - foot.z) * (climb + shift),
-  }));
+  const [u, v] = [column - left, row - top];
+  const north = elevations[top]![left]! * (1 - u) + elevations[top]![right]! * u;
+  const south = elevations[bottom]![left]! * (1 - u) + elevations[bottom]![right]! * u;
+  return north * (1 - v) + south * v;
 }
 
-/** Các vòng trong lòng miệng từ vành xuống tâm; `reach` là tỉ lệ so với bán kính vành. */
-export function bowl(angle: Angle): (Point & { reach: number })[] {
-  const top = rimHeight(angle);
-  return [
-    { reach: 1, y: top },
-    { reach: LIP, y: top - 0.3 },
-    { reach: FLOOR_EDGE, y: FLOOR },
-    { reach: 0, y: FLOOR },
-  ].map(({ reach, y }) => ({ reach, ...along(angle, crater.radius * reach, y) }));
-}
+/**
+ * Hồ nước trên đỉnh: bầu dục khoảng 10 ha, cạnh nam đông nam là đập thẳng. Vị trí theo vùng phẳng
+ * trên lưới độ cao và bản đồ; diện tích do chủ dự án cung cấp.
+ */
+const [lakeX, lakeZ] = geo(15.3826, 109.13);
+export const lake = {
+  x: lakeX,
+  z: lakeZ,
+  radiusX: 2.9,
+  radiusZ: 3.3,
+  damAngle: 0.45,
+  damDistance: 2.75,
+  /** Mực nước (mét). */
+  level: 112,
+};
 
-function between(from: Point, to: Point, mix: number): Point {
-  return {
-    x: from.x + (to.x - from.x) * mix,
-    y: from.y + (to.y - from.y) * mix,
-    z: from.z + (to.z - from.z) * mix,
-  };
-}
-
-/** Điểm trên sườn ngoài, `climb` từ 0 (chân) đến 1 (vành). */
-export function onFlank(angle: Angle, climb: number): Point {
-  const rings = flank(angle);
-  const index = Math.max(
-    1,
-    rings.findIndex((ring) => ring.climb >= climb),
-  );
-  const [low, high] = [rings[index - 1]!, rings[index]!];
-  return between(low, high, (climb - low.climb) / (high.climb - low.climb));
-}
-
-/** Điểm trên vách trong, `reach` từ `FLOOR_EDGE` (đáy) đến 1 (vành). */
-export function onWall(angle: Angle, reach: number): Point {
-  const rings = bowl(angle);
-  const index = reach > LIP ? 1 : 2;
-  const [outer, inner] = [rings[index - 1]!, rings[index]!];
-  return between(outer, inner, (outer.reach - reach) / (outer.reach - inner.reach));
-}
-
-/** Hồ nước trong miệng: bầu dục, cạnh nam đông nam là đập thẳng. */
-export const lake = { radiusX: 3.8, radiusZ: 3.5, damAngle: 0.45, damDistance: 2.5 };
-
-/** Đường bờ hồ (x, z), phóng theo `scale` quanh tâm miệng. */
+/** Đường bờ hồ (x, z), phóng theo `scale` quanh tâm hồ. */
 export function lakeShore(scale = 1): [number, number][] {
   const [dirX, dirZ] = [Math.sin(lake.damAngle), Math.cos(lake.damAngle)];
   return Array.from({ length: 36 }, (_, index) => {
@@ -138,6 +83,43 @@ export function lakeShore(scale = 1): [number, number][] {
     const z = Math.sin(turn) * lake.radiusZ * scale;
     // Phần lấn qua đập được ép về đúng mặt đập.
     const over = Math.max(0, x * dirX + z * dirZ - lake.damDistance * scale);
-    return [crater.x + x - dirX * over, crater.z + z - dirZ * over];
+    return [lake.x + x - dirX * over, lake.z + z - dirZ * over];
   });
+}
+
+/** Độ cao mặt núi trên mô hình; đáy hồ được hạ xuống dưới mực nước. */
+export function heightAt(x: number, z: number) {
+  const inLake = Math.hypot((x - lake.x) / lake.radiusX, (z - lake.z) / lake.radiusZ) < 1.15;
+  const elevation = elevationAt(x, z);
+  return (inLake ? Math.min(elevation, lake.level - 3) : elevation) * RISE;
+}
+
+/** Điểm (x, z) có nằm trên núi (nới thêm `margin`) không. */
+export const isOnSlope = (x: number, z: number, margin = 0) =>
+  [
+    [x, z],
+    [x - margin, z],
+    [x + margin, z],
+    [x, z - margin],
+    [x, z + margin],
+  ].some(([px, pz]) => elevationAt(px!, pz!) > FOOT);
+
+/**
+ * Cột cờ theo toạ độ trên Google Maps (15.3895°N 109.1278°E, chưa kiểm chứng tại chỗ). Cột cao
+ * 27,4 m (chủ dự án cung cấp), đổi theo cùng tỉ lệ độ cao với núi.
+ */
+const [poleX, poleZ] = geo(15.3894996, 109.1277867);
+const height = 27.4 * RISE;
+/** Độ cao mô hình gốc trước khi thu, tính từ mặt sân tới đỉnh lá cờ. */
+const scale = height / 4.22;
+export const flagpole = { x: poleX, z: poleZ, height, scale, radius: 1.4 * scale };
+
+/** Tâm sân cột cờ, đặt ngang điểm cao nhất dưới sân để sườn núi không lấn lên. */
+export function flagpoleSpot(): Point {
+  const { x, z, radius } = flagpole;
+  const around = Array.from({ length: 8 }, (_, index) => {
+    const angle = (index / 8) * Math.PI * 2;
+    return heightAt(x + Math.sin(angle) * radius, z + Math.cos(angle) * radius);
+  });
+  return { x, y: Math.max(heightAt(x, z), ...around) + 0.02, z };
 }

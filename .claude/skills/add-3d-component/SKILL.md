@@ -49,6 +49,20 @@ Hằng số gốc ghi ở đầu `harbor-layout.ts`; nếu code đổi thì theo
 - Tính xong, so với đường bờ và các thành phần lân cận: không đè lên nhau, thứ trên đất phải nằm trong đất, thứ trên biển phải nằm ngoài.
 - Nếu thành phần nằm ngoài khung nhìn hiện có, báo trước vì phải đổi máy quay.
 
+## Vẽ núi: dùng Google Maps chế độ địa hình
+
+Áp dụng khi dựng hoặc dựng lại núi, đồi. Không đắp hình bằng tay theo cảm tính: lấy mặt bằng từ bản đồ địa hình và độ cao từ số liệu thật.
+
+1. Mở Google Maps tại núi đó và bật lớp **Địa hình** ("Xem địa hình và độ cao"; liên kết có `!5m1!1e4`). Người dùng đã gửi liên kết thì mở đúng liên kết đó.
+2. Đọc trên bản đồ: đường viền chân núi, đường đồng mức, vị trí đỉnh, miệng núi, hồ, bờ biển, đường đi và toạ độ các mốc (lấy từ liên kết địa điểm, dạng `!3d<vĩ độ>!4d<kinh độ>`).
+3. Bản đồ chỉ để nhìn, không cho tải lưới độ cao. Lấy số từ SRTM 30 m: `https://api.opentopodata.org/v1/srtm30m?locations=<lat>,<lng>|...` (tối đa 100 điểm mỗi yêu cầu, khoảng 1 yêu cầu mỗi giây). Chỉ gửi toạ độ của vùng núi.
+4. Lưu lưới vào một file riêng, ghi nguồn và "chưa kiểm chứng tại chỗ", như `island-dem.ts`. Dựng mặt núi nội suy từ lưới, như `thoi-loi-layout.ts` và `thoi-loi.ts`.
+5. Độ cao được phóng đại để núi không dẹt (`RISE`, khoảng 2,3 lần); công trình và đá trên núi dùng cùng tỉ lệ độ cao.
+6. Đặt vật trên núi: lấy điểm cao nhất quanh chân (xem `flagpoleSpot`, `orphanRock`), nếu không lưới tam giác sẽ che mất phần dưới.
+7. So mô hình với bản đồ địa hình từ trên cao. Đường bờ chân núi phải khớp vùng độ cao bằng 0.
+
+SRTM đo cả tán cây và làm nhẵn vách đá, chi tiết nhỏ hơn khoảng 30 m không có. Vách, hang, hình hồ lấy theo ảnh và ghi là ước lượng. Không đưa ảnh chụp màn hình bản đồ vào repo.
+
 ## 3. Dựng
 
 - Mỗi thành phần một file kebab-case, export một hàm `createXxx` trả về `Group` (và `dispose` nếu tự tạo vật liệu, ảnh chữ hay `InstancedMesh`). Ghép trong `scene.ts`.

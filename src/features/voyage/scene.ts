@@ -61,6 +61,9 @@ export const sceneColorNames = [
   'zenith',
   'azure',
   'teal',
+  'scrub',
+  'crag',
+  'pond',
 ] as const;
 
 export type SceneColors = Record<(typeof sceneColorNames)[number], string>;

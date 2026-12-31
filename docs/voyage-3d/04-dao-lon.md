@@ -316,5 +316,5 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - Chủ dự án đưa toạ độ đỉnh khoảng 15.3869°N, 109.1000°E, lệch khoảng 430 m về phía tây so với vành miệng trên lưới độ cao (chỗ đó chỉ là sườn). `data/places.json` (15.3846°N, 109.1034°E) nằm trên vành nam. Mô hình theo lưới; `data/` giữ nguyên.
 - SRTM làm mòn vành bắc và tây bắc (chỉ cao bằng đáy), nên trong phạm vi chân núi, độ cao được dựng lại thành vành tròn khép kín: nam 90 m, đông 82 m, tây 76 m, bắc 62 m; đáy 34 m (`shapeGiengTien`). Ngoài chân núi vẫn theo lưới.
 - Ước lượng theo ảnh: độ cao từng phía của vành, đáy chảo, vách đá phía bắc, rừng, mảng đất đỏ, lối mòn. Độ cao phóng đại khoảng 2,3 lần như các núi khác.
-- Nhãn "Giếng Tiền" dời lên để không đè nhãn "Hòn Sỏi".
+- Nhãn "Giếng Tiền" đặt ngay trên miệng núi; nhãn "Hòn Sỏi" hạ về sát đỉnh để hai nhãn không đè nhau.
 - Chưa dựng: Chùa Đục và tượng Quan Âm (4.27), đường và khu dân cư sát chân núi.

@@ -12,6 +12,7 @@
 - [x] 6.6 Kiểm tra và xem thử trên máy tính, điện thoại
 - [ ] 6.7 Dựng Cầu Tình Yêu (chưa có toạ độ)
 - [x] 6.8 Dựng hàng dừa ven bãi biển
+- [x] 6.9 Dựng lại xóm nhà theo kiểu nhà mái dốc, giữ tông xanh
 
 ## Đầu vào
 
@@ -50,3 +51,8 @@
 - Đầu vào và dáng cây như [4.28](04-dao-lon.md). Vị trí: mũi tây, Bãi Ngang và bờ tây nam hai bên bến cano (ước lượng, chưa kiểm chứng ngoài thực địa).
 - Chừa lối xuống bến và khoảng trống quanh cây phong ba. Gốc chôn sâu 0,3 đơn vị để không hở ở mép đảo thấp hơn mặt đất.
 - Bỏ cây tán tròn ở dải ven bờ; giữ rừng và cây lác đác phía trong, cùng cây phong ba (địa điểm riêng).
+
+### Xóm nhà mái dốc (6.9)
+
+- Kiểu nhà như [4.29](04-dao-lon.md), sơn trắng và xanh nhạt, mái xanh đậm và xanh dương. Chủ dự án chọn giữ tông xanh dù ảnh tham khảo là ngói đỏ.
+- Vị trí giữ quanh làng bích hoạ, tối đa 8 × 4 căn (ước lượng).

@@ -11,7 +11,7 @@
 | 3 | [Tuyến đường biển và tàu xung quanh](03-tuyen-bien.md) | ✅ Hoàn thành (7/7) |
 | 4 | [Cảng Bến Đình và các địa điểm trên Đảo Lớn](04-dao-lon.md) | 🔶 Đang làm (27/29) |
 | 5 | [Tuyến cano Đảo Lớn – Đảo Bé](05-tuyen-cano.md) | ⬜ Chưa làm (0/5) |
-| 6 | [Đảo Bé](06-dao-be.md) | 🔶 Đang làm (7/8) |
+| 6 | [Đảo Bé](06-dao-be.md) | 🔶 Đang làm (8/9) |
 
 Mục 5 dùng bến cano đã dựng ở mục 6.
 

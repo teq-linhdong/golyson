@@ -34,6 +34,7 @@
 - [x] 4.28 Dựng hàng dừa dọc bờ nam với dáng cây mới
 - [x] 4.29 Dựng lại nhà dân theo ảnh làng chài: mái ngói hai dốc
 - [x] 4.30 Thu nhỏ hàng dừa, cho tàu lá rủ sâu hơn
+- [x] 4.31 Viền bãi cát quanh đảo
 
 ## Thành phần
 
@@ -365,3 +366,22 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - `houses.ts`: mái hai dốc có sống mái trắng, đầu hồi cùng màu tường, cửa gỗ giữa hai cửa sổ; khoảng một phần tám là nhà mái bằng, một số hai tầng, một phần quay ngang. Dáng cố định theo vị trí, vẽ bằng khối nhân bản, dùng chung cho Đảo Bé (6.9).
 - Màu lấy từ bảng màu cảnh sẵn có (`orange`, `tile`, `roof`), không thêm màu mới.
 - Giữ ba nhà cao tầng gần cảng. Nhà ở Sa Kỳ không đổi.
+
+### Bãi cát quanh đảo (4.31)
+
+**Đầu vào** (chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Dọc đường bờ Đảo Lớn, trừ mặt trước cảng Bến Đình và mép âu An Hải | Đường bờ đã có (4.25) |
+| Độ lớn | Không có số đo; rộng khoảng 1,8–2,6 đơn vị kể cả phần ngập nước (ước lượng) | Ước lượng |
+| Ảnh | Không có ảnh mới | — |
+| Thông tin | Xung quanh đảo là bãi cát; chỉ làm Đảo Lớn | Chủ dự án |
+
+**Cách dựng**
+
+- `beach-layout.ts` tính mép ngoài của bãi theo pháp tuyến đường bờ; `beach.ts` dựng mặt dốc từ mép đất xuống dưới mặt nước.
+- Theo yêu cầu làm mềm hơn: mép ngoài bo tròn, bề rộng lượn thoải dọc bờ, mặt cát thoải dần qua ba nấc.
+- `surf.ts`: dải bọt trắng mờ hai mép dọc chỗ cát gặp nước, dập dềnh nhẹ; không có ở mặt trước cảng và mép âu.
+- Theo yêu cầu mềm hơn nữa: bo tròn cả đường bờ dùng để dựng nền đảo (giữ nguyên chỗ cảng và âu), mép ngoài tròn hơn, mặt cát cong chữ S. Đường bờ OpenStreetMap trong `island-coast.ts` không đổi.
+- Bãi chạy cả dưới chân vách bắc. Thực tế đoạn nào là ghềnh đá thì chưa kiểm chứng.

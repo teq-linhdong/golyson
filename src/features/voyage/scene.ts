@@ -24,6 +24,7 @@ import {
   WebGLRenderer,
 } from 'three';
 
+import { beachPoints } from './beach-layout';
 import { createBenDinhPort } from './ben-dinh-port';
 import { createBoat, STERN } from './boat';
 import { createLySonIsland, shallowness } from './ly-son-island';
@@ -35,6 +36,7 @@ import { DAO_BE } from './dao-be-layout';
 import { mergeStatic } from './merge-static';
 import { createClouds, createFishingBoats, createSky } from './seascape';
 import { createSunShadow } from './sun-shadow';
+import { createSurf } from './surf';
 import type { Voyage } from './timeline';
 import { standUpright } from './upright';
 
@@ -199,6 +201,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   const { daoBe, dispose: disposeDaoBe } = createDaoBe(mesh, material);
   daoBe.position.set(DAO_BE.x, 0, DAO_BE.z);
   destination.add(island, benDinh, harbor, lighthouse, daoBe);
+  const surf = createSurf(beachPoints(), colors.foam);
+  destination.add(surf.surf);
   scene.add(destination);
   for (const group of [port, island, benDinh, harbor, lighthouse, daoBe]) mergeStatic(group);
 
@@ -312,6 +316,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     }
 
     clouds.position.x = Math.sin(time * 0.05) * 6;
+    surf.update(time);
 
     // Ở hai cảng máy quay nhìn mạn tàu cho rõ. Ra khơi thì hạ thấp phía sau đuôi, nhìn về
     // chân trời để thấy đảo lớn dần.
@@ -375,6 +380,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     disposeBenDinh();
     water.dispose();
     sunlight.dispose();
+    surf.dispose();
     disposeClouds();
     disposeSky();
     renderer.dispose();

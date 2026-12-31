@@ -14,7 +14,6 @@ import {
   type Material,
   Matrix4,
   Shape,
-  TorusGeometry,
 } from 'three';
 
 import { beachGeometry } from './beach';
@@ -29,6 +28,7 @@ import { basin } from './harbor-layout';
 import type { AddMesh, SceneColors } from './scene';
 import { createThoiLoi } from './thoi-loi';
 import { isOnSlope } from './thoi-loi-layout';
+import { createToVoArch } from './to-vo-arch';
 
 const GROUND = 0.9;
 
@@ -159,8 +159,7 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
     trees.filter((_, index) => index % 3 !== 0),
   );
   // Cổng Tò Vò và sóng vỗ rìa rạn.
-  const arch = mesh(island, new TorusGeometry(1.4, 0.4, 5, 9, Math.PI), 'rock', -3, 0.1, -42);
-  arch.rotation.y = 1;
+  island.add(createToVoArch(mesh));
   const surf = new CircleGeometry(1, 8).rotateX(-Math.PI / 2);
   many(
     surf,

@@ -25,6 +25,8 @@ import { DAO_BE } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
 import { basin } from './harbor-layout';
 import type { AddMesh, SceneColors } from './scene';
+import { createThoiLoi } from './thoi-loi';
+import { isOnThoiLoi } from './thoi-loi-layout';
 import { volcanoes, type Volcano } from './volcanoes';
 
 const GROUND = 0.9;
@@ -49,8 +51,8 @@ const coast: [number, number][] = [
   [80, -30],
   [76, -36],
   [66, -39.5],
-  [52, -42],
-  [44, -43],
+  [52, -40.8],
+  [44, -40.7],
   [30, -42],
   [16, -41],
   [4, -41],
@@ -116,7 +118,16 @@ function crater({ radius, rim, height, segments }: Volcano, seed: number) {
 
 function isFree(x: number, z: number) {
   if (x > 21 && x < 39 && z > -16) return false; // cảng
-  return volcanoes.every((hill) => Math.hypot(x - hill.x, z - hill.z) > hill.radius + 0.4);
+  return !isOnHill(x, z, 0.4);
+}
+
+/** Điểm có nằm trên chân một ngọn núi (nới thêm `margin`) không. */
+function isOnHill(x: number, z: number, margin = 0) {
+  return volcanoes.some((hill) =>
+    hill.name === 'Thới Lới'
+      ? isOnThoiLoi(x - hill.x, z - hill.z, margin)
+      : Math.hypot(x - hill.x, z - hill.z) < hill.radius + margin,
+  );
 }
 
 function isInland(x: number, z: number, margin: number) {
@@ -179,7 +190,7 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
         const chance = noise(z, x);
         const px = x + (noise(x, 1) - 0.5) * 0.3 + (noise(x, z) - 0.5) * 0.4;
         if (chance < 0.22 || !isInland(px, z, 0.7)) continue;
-        if (volcanoes.some((hill) => Math.hypot(px - hill.x, z - hill.z) < hill.radius)) continue;
+        if (isOnHill(px, z)) continue;
         const height = 0.45 + noise(px, z) * 0.45;
         walls.push(at(px, GROUND + height / 2, z, 0.8, height, 0.7));
         roofs[roofTones[Math.floor(chance * 31) % roofTones.length]!].push(
@@ -213,7 +224,12 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
   const trees: Matrix4[] = [];
   for (const [index, volcano] of volcanoes.entries()) {
     const { x, z, radius, rim, height } = volcano;
-    const isThoiLoi = volcano.name === 'Thới Lới';
+    if (volcano.name === 'Thới Lới') {
+      const thoiLoi = createThoiLoi(mesh, x, GROUND, z);
+      island.add(thoiLoi.group);
+      trees.push(...thoiLoi.trees);
+      continue;
+    }
     mesh(island, crater(volcano, index * 1.7), 'forest', x, GROUND, z);
     mesh(
       island,
@@ -223,29 +239,18 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
       GROUND + height * 0.67,
       z,
     );
-    // Thới Lới có hồ chứa nước trong miệng và đường đất lên đỉnh.
-    if (isThoiLoi) {
-      mesh(
-        island,
-        new CircleGeometry(rim * 0.36, 14).rotateX(-Math.PI / 2),
-        'shallow',
-        x - 0.6,
-        GROUND + height * 0.69,
-        z + 0.5,
-      );
-    }
-    if (index < 2) {
+    if (volcano.name === 'Giếng Tiền') {
       const road = mesh(
         island,
         new TorusGeometry((radius + rim) / 2, 0.14, 3, 24, Math.PI * 1.1),
-        isThoiLoi ? 'straw' : 'tile',
+        'tile',
         x,
         GROUND + height * 0.8,
         z,
       );
       road.rotation.set(Math.PI / 2, 0, -0.1);
     }
-    for (let count = 0; count < radius * (index < 2 ? 26 : 9); count++) {
+    for (let count = 0; count < radius * (volcano.name === 'Giếng Tiền' ? 26 : 9); count++) {
       const angle = noise(count, index) * Math.PI * 2;
       const climb = noise(index + 3, count);
       // Phần lớn cây ở sườn ngoài, một ít trên vành.
@@ -274,23 +279,6 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
     'forest',
     trees.filter((_, index) => index % 3 !== 0),
   );
-  // Vách đá ở sườn Thới Lới.
-  const thoiLoi = volcanoes[0];
-  for (const [dx, dz, size] of [
-    [7, 4.8, 1.6],
-    [8.7, 2.3, 1.4],
-    [5.2, 6.9, 1.2],
-  ] as const) {
-    mesh(
-      island,
-      new IcosahedronGeometry(size, 0),
-      'soil',
-      thoiLoi.x + dx,
-      GROUND + 1.1,
-      thoiLoi.z + dz,
-    );
-  }
-
   // Hàng cây ven cảng, cổng Tò Vò và sóng vỗ rìa rạn.
   for (const x of [20.5, 22.6, 36.5, 43.5]) {
     const z = x < 30 ? -8.3 : -7.4;

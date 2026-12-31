@@ -15,6 +15,7 @@
 - [x] 4.9 Xem lại nhãn và chạy kiểm tra sau lần đổi vị trí cuối
 - [ ] 4.10 Xác nhận vị trí cảng Bến Đình (xem "Cần xác nhận")
 - [x] 4.11 Bỏ tàu neo cạnh bến Bến Đình
+- [x] 4.12 Dựng lại núi Thới Lới theo ảnh và số đo mới
 
 ## Thành phần
 
@@ -25,6 +26,7 @@
 | Âu neo đậu An Hải | Vũng neo khoảng 21,6 ha, kè ba cánh, tàu cá thu nhỏ | `harbor.ts`, `harbor-layout.ts` |
 | Hòn Mù Cu | Đảo nhỏ cực đông, bãi đá đen, hải đăng, nối bằng đường bê tông | `harbor.ts`, `harbor-layout.ts` |
 | 5 ngọn núi | Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Vung, Hòn Tai | `volcanoes.ts` |
+| Núi Thới Lới | Hình riêng: miệng rộng, hồ, vách biển, đường lên, cột cờ | `thoi-loi.ts`, `thoi-loi-layout.ts` |
 | Cổng Tò Vò | Vòm đá ở bờ bắc phía tây, chưa có nhãn | `ly-son-island.ts` |
 | Nhãn tên | 5 ngọn núi, âu neo đậu, Hòn Mù Cu | `landmarks.ts` |
 
@@ -82,3 +84,27 @@ z = -23 - (vĩ độ - 15.3808) × 110,6 × 17
 **Nguồn tên núi** (không nguồn nào cho vị trí chính xác của cả 5 ngọn): [Tuổi Trẻ](https://tuoitre.vn/dulichtphcm/tram-tich-nui-lua-ku-thu-o-dao-ly-son-10778926.htm), [Thanh Niên](https://thanhnien.vn/trieu-nam-nui-lua-ly-son-18540520.htm), [CafeF](https://cafef.vn/dao-duy-nhat-o-viet-nam-co-5-ngon-nui-lua-cach-dat-lien-30km-du-khach-nhan-xet-canh-nhu-trong-phim-188250813090726761.chn), [Báo Quốc Tế](https://baoquocte.vn/hai-mieng-nui-lua-co-nien-dai-hang-trieu-nam-tai-dao-ly-son-261399.html).
 
 **Đã quyết định:** không đặt tàu neo cạnh bến Bến Đình; chỉ có tàu cao tốc cập bến.
+
+### Dựng lại núi Thới Lới (4.12)
+
+**Đầu vào** (số liệu chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Toạ độ | 15.384242°N 109.1262666°E | `data/places.json` |
+| Độ lớn | Diện tích sườn khoảng 1,2 km², cao khoảng 169 m | Chủ dự án |
+| Ảnh | Đợt 1: 5 ảnh. Đợt 2: 7 ảnh có ghi hướng chụp (trên cao; phía Hòn Mù Cu, đông nam, Hang Câu, cảng Bến Đình, cảng quân sự) | Chủ dự án, không đưa vào repo |
+| Thông tin | Núi lửa cổ phía đông bắc đảo, có hồ nước ngọt trong miệng và cột cờ | Chủ dự án, `data/` |
+
+- Chủ dự án cũng đưa toạ độ khoảng 15°23′00″N 109°07′34″E, lệch khoảng 100 m theo vĩ độ so với `data/places.json`. Chọn theo `data/` vì chính xác hơn; bố cục không đổi.
+- Đợt ảnh 2 làm thay đổi hình núi: miệng lệch tây nam, hồ lớn có đập thẳng, rừng phủ vách trong, sườn khô có khe xói, vai núi đông bắc có cụm nhà.
+- 1,2 km² được dùng làm diện tích chân núi: 11,5 đơn vị theo đông tây, 8,5 về nam, 11 về bắc.
+- Ước lượng theo ảnh: vành miệng (cao phía tây, thấp phía bắc), hồ và đập, gờ đá sườn nam, vách phía bắc, đường, cụm nhà, vị trí và cỡ cột cờ.
+- Độ cao phóng đại khoảng 2,3 lần (6,6 đơn vị, đúng tỉ lệ là khoảng 2,9).
+
+**Cách dựng**
+
+- Chân núi và vành miệng là hai đường cong có tâm khác nhau; sườn nối hai đường, lòng miệng tính từ tâm vành. Mỗi ô tô một màu.
+- `onFlank()` và `onWall()` cho điểm trên mặt núi để đặt đường, cây, nhà và cột cờ.
+- Thêm ba màu `--scene-scrub` (cỏ khô), `--scene-crag` (đá nâu), `--scene-pond` (nước hồ đục).
+- Đường bờ bắc đoạn chân núi lùi vào (z từ -42 và -43 còn khoảng -40,8) để vách nằm sát biển.

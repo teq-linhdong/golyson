@@ -54,6 +54,9 @@
   --scene-zenith: #5ea8ea;
   --scene-azure: #1593dd;
   --scene-teal: #1f9e7a;
+  --scene-scrub: #95864f;
+  --scene-crag: #745c49;
+  --scene-pond: #c3b596;
 }
 
 body {

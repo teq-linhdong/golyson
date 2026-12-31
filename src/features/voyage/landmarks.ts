@@ -7,6 +7,7 @@ import { DAO_BE } from './dao-be-layout';
 import { basin, muCu } from './harbor-layout';
 import { flagpole, flagpoleSpot, heightAt } from './thoi-loi-layout';
 import { orphanRock } from './thoi-loi-rock';
+import { toVo } from './to-vo-arch';
 import { volcanoes } from './volcanoes';
 
 /** Giữa khung bao của một vùng trên mặt bằng. */
@@ -27,6 +28,7 @@ export const landmarks = [
   { name: 'Cột cờ', x: yard.x, y: yard.y + flagpole.height, z: yard.z },
   { name: 'Đá Mồ Côi', x: orphanRock.x, y: orphanRock.y, z: orphanRock.z },
   { name: 'Âu neo đậu An Hải', y: 0, ...center(basin) },
+  { name: 'Cổng Tò Vò', x: toVo.x, y: toVo.top, z: toVo.z },
   { name: 'Đảo Bé', x: DAO_BE.x, y: 3, z: DAO_BE.z },
   { name: 'Hòn Mù Cu', x: muCu.lighthouse.x, y: 3, z: muCu.lighthouse.z },
 ];

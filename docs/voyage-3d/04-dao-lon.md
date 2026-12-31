@@ -35,6 +35,7 @@
 - [x] 4.29 Dựng lại nhà dân theo ảnh làng chài: mái ngói hai dốc
 - [x] 4.30 Thu nhỏ hàng dừa, cho tàu lá rủ sâu hơn
 - [x] 4.31 Viền bãi cát quanh đảo
+- [x] 4.32 Dựng lại cổng Tò Vò theo ảnh và gắn nhãn
 
 ## Thành phần
 
@@ -48,8 +49,8 @@
 | Núi Thới Lới | Hình riêng: miệng rộng, hồ, vách biển, đường lên | `thoi-loi.ts`, `thoi-loi-layout.ts` |
 | Núi Giếng Tiền | Miệng tròn 500 m, lòng chảo cỏ, rừng, vách biển, lối mòn | `gieng-tien.ts`, `gieng-tien-layout.ts` |
 | Cột cờ Tổ quốc | Sân lễ, bệ đỏ, thân vàng, đài lan can, cờ | `thoi-loi-flagpole.ts` |
-| Cổng Tò Vò | Vòm đá ở bờ bắc phía tây, chưa có nhãn | `ly-son-island.ts` |
-| Nhãn tên | 5 ngọn núi, âu neo đậu, Hòn Mù Cu | `landmarks.ts` |
+| Cổng Tò Vò | Vòm đá bazan sát mép biển phía tây bắc | `to-vo-arch.ts` |
+| Nhãn tên | 5 ngọn núi, âu neo đậu, Hòn Mù Cu, Cổng Tò Vò và các điểm khác | `landmarks.ts` |
 
 ## Tỉ lệ và toạ độ
 
@@ -385,3 +386,23 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - `surf.ts`: dải bọt trắng mờ hai mép dọc chỗ cát gặp nước, dập dềnh nhẹ; không có ở mặt trước cảng và mép âu.
 - Theo yêu cầu mềm hơn nữa: bo tròn cả đường bờ dùng để dựng nền đảo (giữ nguyên chỗ cảng và âu), mép ngoài tròn hơn, mặt cát cong chữ S. Đường bờ OpenStreetMap trong `island-coast.ts` không đổi.
 - Bãi chạy cả dưới chân vách bắc. Thực tế đoạn nào là ghềnh đá thì chưa kiểm chứng.
+
+### Dựng lại cổng Tò Vò (4.32)
+
+**Đầu vào** (chưa kiểm chứng tại chỗ)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | 15.389188°N, 109.099072°E | `data/places.json` |
+| Độ lớn | Cao khoảng 2–2,5 m; bề ngang không có số đo (ước lượng theo ảnh) | `data/places.json`, ảnh |
+| Ảnh | 10 ảnh chụp từ bãi và từ biển, không đưa vào repo | Chủ dự án |
+| Thông tin | Vòm đá núi lửa sát biển, điểm ngắm hoàng hôn | Chủ dự án, `data/` |
+
+**Cách dựng**
+
+- `to-vo-arch.ts`: đường viền chính diện được đùn dày, thêm khối đá ở hai trụ, gờ trên nhịp, đá rời quanh chân và nhiều mảng đá nhỏ phủ hai mặt. Dùng màu `crag` và `rock` sẵn có.
+- Trụ to ở phía bờ, nhịp mỏng và thấp dần ra biển; nhịp đâm từ bờ ra biển theo hướng tây bắc, một chân trên bờ và một chân dưới nước, theo ảnh chủ dự án gửi thêm (hướng là ước lượng).
+- Phóng to để còn nhìn thấy: cao khoảng 1,3 đơn vị, dài khoảng 3,6 (thu còn 60% so với bản đầu theo yêu cầu chủ dự án).
+- Tâm vòm đặt lệch về phía tây khoảng 3 đơn vị (khoảng 190 m) so với toạ độ, để chân phía bờ đứng trên bãi cát và chân kia ở dưới nước.
+- Chưa dựng: bãi đá đen và vũng nước rêu xanh quanh cổng.
+- Ở đoạn nhìn từ trên cao cổng rất nhỏ nên có nhãn "Cổng Tò Vò". Chủ dự án duyệt bản xem trước.

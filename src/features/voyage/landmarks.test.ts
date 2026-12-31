@@ -5,6 +5,7 @@ import { basin, muCu } from './harbor-layout';
 import { landmarks } from './landmarks';
 import { flagpoleSpot, geo, heightAt } from './thoi-loi-layout';
 import { orphanRock } from './thoi-loi-rock';
+import { toVo } from './to-vo-arch';
 import { volcanoes } from './volcanoes';
 
 const xs = basin.map(([x]) => x);
@@ -16,6 +17,7 @@ const places = [
   { name: 'Cột cờ', ...flagpoleSpot() },
   { name: 'Đá Mồ Côi', ...orphanRock },
   { name: 'Âu neo đậu An Hải', x: middle(xs), z: middle(zs) },
+  { name: 'Cổng Tò Vò', ...toVo },
   { name: 'Đảo Bé', ...DAO_BE },
   { name: 'Hòn Mù Cu', ...muCu.lighthouse },
 ];

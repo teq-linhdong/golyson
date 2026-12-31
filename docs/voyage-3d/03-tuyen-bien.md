@@ -10,6 +10,7 @@
 - [x] 3.4 Áp dụng luật xa gần: sương, trời, mây, máy quay bám đuôi
 - [x] 3.5 Bỏ phao xanh, đỏ trên biển
 - [x] 3.6 Dựng lại tàu cá theo ảnh tàu cá miền Trung
+- [x] 3.7 Đổi vài tàu sang mẫu tàu xa bờ cỡ lớn
 
 - Đường tàu là một đường cong từ Sa Kỳ tới Bến Đình, vẽ nét đứt trên mặt biển.
 - Tàu cá ngoài khơi, có cờ Việt Nam.
@@ -60,3 +61,16 @@
 - Số hiệu chỉ là các vạch trắng, không chép số của tàu thật.
 - Một hàm `addFishingBoat` dùng chung cho ngoài khơi, âu An Hải và bến Sa Kỳ; âu thu nhỏ còn 0,36, bến Sa Kỳ phóng 1,2.
 - Tàu cá đứng yên, không nhấp nhô theo sóng, để gộp khối được.
+
+### Tàu xa bờ cỡ lớn (3.7)
+
+**Đầu vào**
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Ba tàu ngoài khơi và chiếc neo gần cầu tàu Sa Kỳ, giữ nguyên chỗ | Code đã có |
+| Độ lớn | Dài khoảng 4,4 đơn vị, dài hơn tàu thường khoảng 1,2 lần; **ước lượng** từ ảnh | So với mẫu 3.6 |
+| Ảnh tham khảo | Một ảnh tàu cá ở bến, không đưa vào repo | Chủ dự án |
+| Thông tin | Cabin dài nhiều cửa sổ, cột trắng đầu đỏ, nhiều dây chằng, lốp đệm, số hiệu dài, thuyền viên | Đọc từ ảnh |
+
+`addLargeFishingBoat` dùng chung thân tàu với `addFishingBoat`. Số hiệu chỉ là các vạch trắng.

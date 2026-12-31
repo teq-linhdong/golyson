@@ -8,7 +8,7 @@ import { volcanoes, type Volcano } from './volcanoes';
 
 /** Độ dời (x, y) của nhãn so với đỉnh núi, để tên các núi đứng gần nhau không đè lên nhau. */
 const labelShift: Partial<Record<Volcano['name'], [number, number]>> = {
-  'Giếng Tiền': [-18, 2],
+  'Giếng Tiền': [-17, 7],
   'Hòn Sỏi': [0, 16],
   'Hòn Tai': [-17, -2],
   'Hòn Vung': [-1, -7],

@@ -19,6 +19,8 @@ import {
 } from 'three';
 
 import { noise } from './geometry';
+import { crater, fromCrater } from './gieng-tien-layout';
+import { giengTienTone, giengTienTrees, giengTienPath } from './gieng-tien';
 import type { AddMesh, SceneColors } from './scene';
 import { createThoiLoiFlagpole } from './thoi-loi-flagpole';
 import {
@@ -52,6 +54,7 @@ function tone(x: number, z: number, steep: number, facing: number): keyof SceneC
   const patch = noise(Math.floor(x / 1.6), Math.floor(z / 1.6));
   // Chỏm trống cỏ và đất quanh hòn đá mồ côi.
   if (Math.hypot(x - orphanRock.x, z - orphanRock.z) < 2.2) return 'grass';
+  if (fromCrater(x, z).reach < crater.radius + 2.6) return giengTienTone(x, z, steep, facing);
   // Vách đá quay ra biển bắc.
   if (steep > 1 && facing < -0.5) return patch < 0.5 ? 'soil' : 'crag';
   // Các núi phía tây cây phủ gần kín.
@@ -102,7 +105,7 @@ function body() {
 }
 
 /** Đường bê tông bám mặt núi qua các mốc (x, z). */
-function road(stops: [number, number][]) {
+function road(stops: [number, number][], width = 0.11) {
   const points: Vector3[] = [];
   for (let index = 1; index < stops.length; index++) {
     const [fromX, fromZ] = stops[index - 1]!;
@@ -113,7 +116,7 @@ function road(stops: [number, number][]) {
       points.push(new Vector3(x, heightAt(x, z) + 0.14, z));
     }
   }
-  return new TubeGeometry(new CatmullRomCurve3(points), points.length * 2, 0.11, 4);
+  return new TubeGeometry(new CatmullRomCurve3(points), points.length * 2, width, 4);
 }
 
 /** Cây rừng và cây bụi. */
@@ -127,6 +130,8 @@ function trees() {
     if (Math.hypot(x - flagpole.x, z - flagpole.z) < flagpole.radius + 0.6) continue;
     if (Math.hypot((x - lake.x) / lake.radiusX, (z - lake.z) / lake.radiusZ) < 1.2) continue;
     if (Math.hypot(x - orphanRock.x, z - orphanRock.z) < 2.6) continue;
+    // Giếng Tiền có rừng riêng (`giengTienTrees`).
+    if (fromCrater(x, z).reach < crater.radius + 2.6) continue;
     const wooded = x < THOI_LOI_WEST || isWooded(x, z);
     // Ngoài rừng chỉ lác đác cây bụi thấp.
     if (!wooded && noise(count, count) > 0.25) continue;
@@ -137,7 +142,7 @@ function trees() {
         .setPosition(x, heightAt(x, z) + 0.08, z),
     );
   }
-  return places;
+  return [...places, ...giengTienTrees()];
 }
 
 /** Mặt phẳng nằm ngang theo đường viền (x, z). */
@@ -183,6 +188,8 @@ export function createThoiLoi(mesh: AddMesh) {
     const roof = new ConeGeometry(0.55, 0.26, 4).rotateY(Math.PI / 4);
     mesh(group, roof, 'roof', x, y + 0.53, z);
   }
+
+  mesh(group, road(giengTienPath, 0.07), 'sand');
 
   // Đường từ phía đông men sườn bắc tới cột cờ, và nhánh lên hồ; vị trí ước lượng theo ảnh vệ tinh.
   for (const stops of [

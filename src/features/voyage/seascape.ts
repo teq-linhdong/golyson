@@ -14,7 +14,7 @@ import {
   SphereGeometry,
 } from 'three';
 
-import { addFishingBoat } from './fishing-boat';
+import { addFishingBoat, addLargeFishingBoat } from './fishing-boat';
 import type { AddMesh, SceneColors } from './scene';
 
 /** Vòm trời đi theo máy quay; chân trời cùng màu sương để biển xa tan vào trời. */
@@ -70,11 +70,8 @@ export function createFishingBoats(mesh: AddMesh) {
 
   // Tàu cá ngoài khơi.
   for (const [x, z, turn, livery] of [
-    [-12, -22, 0.4, 'blue'],
     [2, 15, -0.6, 'teal'],
     [8, -34, 2.6, 'blue'],
-    [22, -23, 1.1, 'blue'],
-    [27, 17, 0.2, 'red'],
     [40, -40, -2.2, 'teal'],
     [30, -18, 0.9, 'blue'],
     [52, 14, 2.9, 'blue'],
@@ -83,6 +80,15 @@ export function createFishingBoats(mesh: AddMesh) {
     [86, 16, -1.4, 'blue'],
   ] as const) {
     addFishingBoat(mesh, boats, x, z, turn, 1, livery);
+  }
+
+  // Vài tàu xa bờ cỡ lớn.
+  for (const [x, z, turn] of [
+    [-12, -22, 0.4],
+    [22, -23, 1.1],
+    [27, 17, 0.2],
+  ] as const) {
+    addLargeFishingBoat(mesh, boats, x, z, turn);
   }
 
   return boats;

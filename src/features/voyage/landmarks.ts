@@ -1,45 +1,32 @@
-/** Những nơi được gắn tên khi máy quay nhìn đảo từ trên cao; (x, y, z) theo toạ độ của đảo. */
+/**
+ * Những nơi được gắn tên khi máy quay nhìn đảo từ trên cao; (x, y, z) theo toạ độ của đảo và là
+ * điểm trên chính vật thể. Không dời điểm này để tránh đè nhãn: việc xếp nhãn ở `label-layout.ts`.
+ */
 
 import { DAO_BE } from './dao-be-layout';
-import { muCu } from './harbor-layout';
+import { basin, muCu } from './harbor-layout';
 import { flagpole, flagpoleSpot } from './thoi-loi-layout';
 import { orphanRock } from './thoi-loi-rock';
-import { volcanoes, type Volcano } from './volcanoes';
+import { volcanoes } from './volcanoes';
 
-/** Độ dời (x, y) của nhãn so với đỉnh núi, để tên các núi đứng gần nhau không đè lên nhau. */
-const labelShift: Partial<Record<Volcano['name'], [number, number]>> = {
-  'Giếng Tiền': [0, 3],
-  'Hòn Sỏi': [3, 1],
-  'Hòn Tai': [-23, -2],
-  'Hòn Vung': [-13, -7],
-  'Thới Lới': [5, -3],
-};
+/** Giữa khung bao của một vùng trên mặt bằng. */
+function center(shape: [number, number][]) {
+  const xs = shape.map(([x]) => x);
+  const zs = shape.map(([, z]) => z);
+  return {
+    x: (Math.min(...xs) + Math.max(...xs)) / 2,
+    z: (Math.min(...zs) + Math.max(...zs)) / 2,
+  };
+}
 
-// Cột cờ rất nhỏ khi nhìn từ cao nên gắn tên ngay trên đỉnh cột.
 const yard = flagpoleSpot();
-const flagLabel = {
-  name: 'Cột cờ',
-  x: yard.x,
-  y: yard.y + flagpole.height,
-  z: yard.z,
-};
 
-// Hòn đá cũng nhỏ nên gắn tên; nhãn hạ xuống dưới tên núi.
-const rockLabel = {
-  name: 'Đá Mồ Côi',
-  x: orphanRock.x,
-  y: orphanRock.y - 14,
-  z: orphanRock.z,
-};
-
+/** Theo thứ tự ưu tiên: nhãn đứng trước được chọn chỗ trước. */
 export const landmarks = [
-  ...volcanoes.map(({ name, x, z, height }) => {
-    const [dx, dy] = labelShift[name] ?? [0, 0];
-    return { name, x: x + dx, y: height + 1.3 + dy, z };
-  }),
-  flagLabel,
-  rockLabel,
-  { name: 'Âu neo đậu An Hải', x: 74, y: 0, z: -8 },
-  { name: 'Đảo Bé', x: DAO_BE.x, y: 16, z: DAO_BE.z },
-  { name: 'Hòn Mù Cu', x: muCu.lighthouse.x + 8, y: 5, z: muCu.lighthouse.z - 3 },
+  ...volcanoes.map(({ name, x, z, height }) => ({ name, x, y: height, z })),
+  { name: 'Cột cờ', x: yard.x, y: yard.y + flagpole.height, z: yard.z },
+  { name: 'Đá Mồ Côi', x: orphanRock.x, y: orphanRock.y, z: orphanRock.z },
+  { name: 'Âu neo đậu An Hải', y: 0, ...center(basin) },
+  { name: 'Đảo Bé', x: DAO_BE.x, y: 3, z: DAO_BE.z },
+  { name: 'Hòn Mù Cu', x: muCu.lighthouse.x, y: 3, z: muCu.lighthouse.z },
 ];

@@ -95,7 +95,7 @@ z = -23 - (vĩ độ - 15.3808) × 110,6 × 17
 **Vướng mắc và cách xử lý**
 
 - Dựng hình không có GPU làm test e2e quá giờ: xem [ghi chép chung](qua-trinh-chung.md).
-- Nhãn chồng nhau, nhất là trên điện thoại: giãn vị trí núi, rồi thêm độ dời riêng cho nhãn (`landmarks.ts`).
+- Nhãn chồng nhau, nhất là trên điện thoại: hàm xếp nhãn tự tìm chỗ trống (`label-layout.ts`).
 - Âu đúng tỉ lệ khá nhỏ khi nhìn toàn đảo: có thể thêm đoạn máy quay lại gần phía đông (chưa làm).
 
 **Nguồn tên núi** (không nguồn nào cho vị trí chính xác của cả 5 ngọn): [Tuổi Trẻ](https://tuoitre.vn/dulichtphcm/tram-tich-nui-lua-ku-thu-o-dao-ly-son-10778926.htm), [Thanh Niên](https://thanhnien.vn/trieu-nam-nui-lua-ly-son-18540520.htm), [CafeF](https://cafef.vn/dao-duy-nhat-o-viet-nam-co-5-ngon-nui-lua-cach-dat-lien-30km-du-khach-nhan-xet-canh-nhu-trong-phim-188250813090726761.chn), [Báo Quốc Tế](https://baoquocte.vn/hai-mieng-nui-lua-co-nien-dai-hang-trieu-nam-tai-dao-ly-son-261399.html).
@@ -319,6 +319,8 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - Nhãn "Giếng Tiền" đặt ngay trên miệng núi; nhãn "Hòn Sỏi" hạ về sát đỉnh để hai nhãn không đè nhau.
 - Chưa dựng: Chùa Đục và tượng Quan Âm (4.27), đường và khu dân cư sát chân núi.
 
-### Nhãn "Thới Lới"
+### Xếp nhãn trên đảo
 
-Nhãn đặt trên thân núi, ngay dưới nhãn "Cột cờ". Nhãn "Cột cờ" nằm ngay trên đỉnh cột, không nâng hay dời ngang; nhãn tên núi nằm dưới nó, rồi đến "Đá Mồ Côi". Nhãn "Hòn Vung", "Hòn Tai" và "Hòn Mù Cu" dời ngang một chút để nhường chỗ.
+- Mỗi nhãn neo vào đúng một điểm trên vật thể (`landmarks.ts`), có chấm ở điểm đó và đường nối tới nhãn. Không dời điểm neo để tránh đè (`landmarks.test.ts`).
+- Chỗ đặt nhãn do `layoutLabels` (`label-layout.ts`) tự chọn trên màn hình: ưu tiên ngay trên điểm, bận thì thử dưới, hai bên, các góc, rồi xa dần. Nhãn giữ chỗ của khung hình trước nếu còn trống.
+- Quy định này thay các độ dời chỉnh tay từng nhãn trước đây, kể cả các ghi chú về vị trí nhãn ở những bước trên.

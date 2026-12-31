@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { layoutLabels } from '@/features/voyage/label-layout';
 import { landmarks } from '@/features/voyage/landmarks';
 import {
   createVoyageScene,
@@ -32,11 +33,54 @@ function place(label: HTMLElement | null, point: LabelPoint) {
   label.style.transform = `translate(${-point.x * 100}%, -100%)`;
 }
 
+/** Nhãn trên đảo: chấm ở đúng vật thể, đường nối tới nhãn, chỗ đặt do `layoutLabels` chọn. */
+function placeLandmarks(
+  points: LabelPoint[],
+  tags: (HTMLElement | null)[],
+  leaders: (SVGGElement | null)[],
+  slots: (number | undefined)[],
+) {
+  const frame = tags[0]?.parentElement;
+  if (!frame) return;
+  const { clientWidth: width, clientHeight: height } = frame;
+  // Hiện trước rồi mới đo: phần tử đang ẩn có kích thước bằng 0.
+  points.forEach((point, index) => {
+    tags[index]!.hidden = !point;
+    leaders[index]!.style.display = point ? '' : 'none';
+  });
+  const items = points.map((point, index) =>
+    point
+      ? {
+          x: point.x * width,
+          y: point.y * height,
+          width: tags[index]!.offsetWidth,
+          height: tags[index]!.offsetHeight,
+        }
+      : null,
+  );
+  layoutLabels(items, { width, height }, slots).forEach((box, index) => {
+    const item = items[index];
+    slots[index] = box?.slot;
+    if (!box || !item) return;
+    tags[index]!.style.left = `${box.left}px`;
+    tags[index]!.style.top = `${box.top}px`;
+    const [line, dot] = leaders[index]!.children;
+    line!.setAttribute('x1', `${item.x}`);
+    line!.setAttribute('y1', `${item.y}`);
+    line!.setAttribute('x2', `${box.left + item.width / 2}`);
+    line!.setAttribute('y2', `${box.top + item.height / 2}`);
+    dot!.setAttribute('cx', `${item.x}`);
+    dot!.setAttribute('cy', `${item.y}`);
+  });
+}
+
 export function VoyageCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const saKy = useRef<HTMLSpanElement>(null);
   const benDinh = useRef<HTMLSpanElement>(null);
   const tags = useRef<(HTMLSpanElement | null)[]>([]);
+  const leaders = useRef<(SVGGElement | null)[]>([]);
+  const slots = useRef<(number | undefined)[]>([]);
   const progress = useRef<HTMLDivElement>(null);
   const [isPlaying, setPlaying] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -71,7 +115,7 @@ export function VoyageCanvas() {
       const labels = scene.current.render(voyage, elapsed.current);
       place(saKy.current, labels.saKy);
       place(benDinh.current, labels.benDinh);
-      labels.landmarks.forEach((point, index) => place(tags.current[index]!, point));
+      placeLandmarks(labels.landmarks, tags.current, leaders.current, slots.current);
       if (progress.current) progress.current.style.width = `${voyage.distance * 100}%`;
       setPhase(voyage.phase);
     };
@@ -149,6 +193,20 @@ export function VoyageCanvas() {
         <span ref={benDinh} hidden className={label}>
           Cảng Bến Đình
         </span>
+        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
+          {landmarks.map(({ name }, index) => (
+            <g
+              key={name}
+              ref={(element) => {
+                leaders.current[index] = element;
+              }}
+              style={{ display: 'none' }}
+            >
+              <line className="stroke-card" strokeWidth={1} />
+              <circle r={2.5} className="fill-accent stroke-card" />
+            </g>
+          ))}
+        </svg>
         {landmarks.map(({ name }, index) => (
           <span
             key={name}

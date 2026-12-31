@@ -341,6 +341,11 @@ export function createBoat(mesh: AddMesh, colors: SceneColors) {
     }
   }
   rail(-3.5, -2.45, 0.8, () => 0.68);
+  // Thanh chắn ngang cuối đuôi, nối hai lan can bên; hai cột góc đã có sẵn.
+  mesh(boat, box(0.025, 0.025, 1.36), 'white', -3.5, 1.1);
+  for (const z of [-0.34, 0, 0.34]) {
+    mesh(boat, box(0.025, 0.3, 0.025), 'white', -3.5, 0.95, z);
+  }
   for (const side of [-1, 1]) {
     for (const x of [-3.3, -2.7]) {
       mesh(boat, new TorusGeometry(0.15, 0.065, 6, 12), 'glass', x, 0.55, side * 0.78);

@@ -7,7 +7,7 @@
 | # | Công việc | Trạng thái |
 |---|---|---|
 | 1 | [Nhà ga cảng Sa Kỳ](01-nha-ga-sa-ky.md) | 🔶 Đang làm (5/6) |
-| 2 | [Tàu cao tốc ra đảo](02-tau-cao-toc.md) | ✅ Hoàn thành (4/4) |
+| 2 | [Tàu cao tốc ra đảo](02-tau-cao-toc.md) | ✅ Hoàn thành (5/5) |
 | 3 | [Tuyến đường biển và tàu xung quanh](03-tuyen-bien.md) | ✅ Hoàn thành (7/7) |
 | 4 | [Cảng Bến Đình và các địa điểm trên Đảo Lớn](04-dao-lon.md) | 🔶 Đang làm (29/31) |
 | 5 | [Tuyến cano Đảo Lớn – Đảo Bé](05-tuyen-cano.md) | ⬜ Chưa làm (0/5) |

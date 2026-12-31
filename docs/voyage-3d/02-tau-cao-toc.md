@@ -8,6 +8,7 @@
 - [x] 2.2 Ghi tên "Go Lý Sơn" trên thân tàu
 - [x] 2.3 Thêm cờ Việt Nam
 - [x] 2.4 Cho tàu chạy theo kịch bản, có bọt sóng phía đuôi
+- [x] 2.5 Thêm thanh chắn ngang ở cuối đuôi tàu
 
 - Kiểu dáng mô phỏng tàu cao tốc tuyến Sa Kỳ – Lý Sơn theo ảnh tham khảo.
 - Tên trên thân là "Go Lý Sơn", không dùng tên hãng tàu thật.
@@ -24,6 +25,7 @@
 | 2 | Dựng lại theo ảnh: thân xanh đậm mũi vát, sọc đỏ viền trắng, cabin hai dãy kính, buồng lái kính nghiêng, cột đèn, ra đa, phao bè cam, boong sau có mái che. |
 | 3 | Đổi tên trên thân thành "GO LÝ SƠN", phóng chữ to gấp rưỡi vì tên ngắn hơn. |
 | 4 | Cờ và sao dùng chung `flag.ts` với các tàu khác. |
+| 5 | Thêm thanh chắn ngang cuối đuôi, nối hai lan can boong sau. |
 
 **Cách dựng**
 

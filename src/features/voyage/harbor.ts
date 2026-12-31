@@ -77,21 +77,22 @@ export function createHarbor(mesh: AddMesh) {
     mesh(harbor, new IcosahedronGeometry(0.35, 0), 'grass', x + dx, 0.65, z + dz).scale.y = 0.5;
   }
 
-  // Hải đăng thân sọc trắng đỏ.
+  // Hải đăng thân sọc trắng đỏ. Tháp là nhóm riêng, gốc ở chân tháp, để cảnh chỉnh cho đứng thẳng.
   mesh(harbor, new CylinderGeometry(0.55, 0.65, 0.4, 8), 'concrete', x, 0.75, z);
+  const lighthouse = new Group();
+  lighthouse.position.set(x, 0.95, z);
   for (let band = 0; band < 5; band++) {
     mesh(
-      harbor,
+      lighthouse,
       new CylinderGeometry(0.25 - band * 0.015, 0.265 - band * 0.015, 0.4, 10),
       band % 2 ? 'roof' : 'white',
-      x,
-      1.15 + band * 0.4,
-      z,
+      0,
+      0.2 + band * 0.4,
     );
   }
-  mesh(harbor, new CylinderGeometry(0.31, 0.31, 0.07, 10), 'concrete', x, 2.98, z);
-  mesh(harbor, new CylinderGeometry(0.17, 0.17, 0.25, 8), 'white', x, 3.14, z);
-  mesh(harbor, new SphereGeometry(0.17, 8, 5), 'concrete', x, 3.27, z);
+  mesh(lighthouse, new CylinderGeometry(0.31, 0.31, 0.07, 10), 'concrete', 0, 2.03);
+  mesh(lighthouse, new CylinderGeometry(0.17, 0.17, 0.25, 8), 'white', 0, 2.19);
+  mesh(lighthouse, new SphereGeometry(0.17, 8, 5), 'concrete', 0, 2.32);
 
   // Tàu cá neo san sát trong âu; vẽ thu nhỏ so với tàu ngoài khơi cho vừa vũng.
   for (let row = 0; row < 4; row++) {
@@ -109,5 +110,5 @@ export function createHarbor(mesh: AddMesh) {
     }
   }
 
-  return harbor;
+  return { harbor, lighthouse };
 }

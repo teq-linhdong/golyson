@@ -22,6 +22,11 @@ Khi cảnh nặng lên, test e2e có lần quá giờ lúc dựng hình bằng p
 
 Để thử lại chế độ này, tạo cấu hình Playwright tạm với tham số Chrome `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`, chạy với `CI=1`, xong thì xoá file.
 
+## Đổ bóng (7.6)
+
+- Theo yêu cầu chủ dự án, để cảnh chân thật hơn. Một bản đồ bóng 2048 đi theo điểm đang nhìn, dời theo từng điểm ảnh để mép bóng không rung.
+- Đã chạy e2e ở chế độ dựng hình bằng phần mềm và đạt. Chưa đo trên điện thoại thật (7.4).
+
 ## Lỗi đã gặp
 
 - Lint `react-hooks/set-state-in-effect`: chuyển việc tạo cảnh WebGL vào lần gọi đầu của `ResizeObserver`.

@@ -9,7 +9,7 @@
 | 1 | [Nhà ga cảng Sa Kỳ](01-nha-ga-sa-ky.md) | 🔶 Đang làm (5/6) |
 | 2 | [Tàu cao tốc ra đảo](02-tau-cao-toc.md) | ✅ Hoàn thành (4/4) |
 | 3 | [Tuyến đường biển và tàu xung quanh](03-tuyen-bien.md) | ✅ Hoàn thành (7/7) |
-| 4 | [Cảng Bến Đình và các địa điểm trên Đảo Lớn](04-dao-lon.md) | 🔶 Đang làm (27/29) |
+| 4 | [Cảng Bến Đình và các địa điểm trên Đảo Lớn](04-dao-lon.md) | 🔶 Đang làm (29/31) |
 | 5 | [Tuyến cano Đảo Lớn – Đảo Bé](05-tuyen-cano.md) | ⬜ Chưa làm (0/5) |
 | 6 | [Đảo Bé](06-dao-be.md) | 🔶 Đang làm (8/9) |
 
@@ -22,6 +22,7 @@ Mục 5 dùng bến cano đã dựng ở mục 6.
 - [x] 7.3 Viết test cho kịch bản và component
 - [ ] 7.4 Thử trên điện thoại thật
 - [ ] 7.5 Đưa phần đã dựng lên `main` qua PR
+- [x] 7.6 Đổ bóng cho các vật thể
 
 Lịch sử dựng từng phần nằm trong mục "Quá trình dựng" của mỗi công việc; phần dùng chung ở [ghi chép chung](qua-trinh-chung.md). Tuyến cano chưa dựng.
 
@@ -43,6 +44,7 @@ Dùng skill [`add-3d-component`](../../.claude/skills/add-3d-component/SKILL.md)
 - **Hệ trục:** `+x` là hướng đông, `-z` là hướng bắc, mặt nước ở `y = 0`. Đảo Lớn được đặt lệch theo trục x một đoạn `ISLAND_X` (trong `scene.ts`).
 - **Tỉ lệ:** vị trí trên đảo theo khoảng 17 đơn vị = 1 km, xem [mục 4](04-dao-lon.md). Tàu, nhà, cảng và quãng đường từ đất liền ra đảo không theo tỉ lệ; giao diện ghi rõ "Hình minh hoạ, không theo tỉ lệ".
 - **Trải nghiệm:** tạm dừng và xem từ đầu được; máy đặt giảm chuyển động thì không tự chạy; không có WebGL thì hiện thông báo, form vẫn dùng được.
+- **Ánh sáng:** một mặt trời đổ bóng (`sun-shadow.ts`), nắng chiếu từ phía tây để bóng hiện ngang khung hình. Vùng có bóng đi theo điểm đang nhìn, mở rộng khi nhìn từ trên cao. Mặt biển hứng bóng nhưng không đổ bóng.
 - **Hiệu năng:** gộp khối tĩnh (`merge-static.ts`), tối đa 30 khung hình/giây, tỉ lệ điểm ảnh tối đa 1,5.
 
 ## Kịch bản chuyến đi

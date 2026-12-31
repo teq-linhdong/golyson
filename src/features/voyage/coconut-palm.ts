@@ -19,9 +19,9 @@ const TRUNK_PARTS = 4;
 const FRONDS = 14;
 /** Ba tầng lá xen nhau: ngọn non vồng cao, lá giữa và lá già rủ dần; đầu lá nào cũng chúc xuống. */
 const TIERS = [
-  { rise: 0.75, droop: 0.95 },
-  { rise: 0.45, droop: 1.05 },
-  { rise: 0.15, droop: 1.1 },
+  { rise: 0.44, droop: 0.75 },
+  { rise: 0.26, droop: 0.83 },
+  { rise: 0.085, droop: 0.87 },
 ];
 
 /**
@@ -69,7 +69,7 @@ export function createCoconutPalms(mesh: AddMesh, spots: PalmSpot[], ground: num
     for (let part = 0; part < TRUNK_PARTS; part++) {
       const [from, to] = [trunk(part / TRUNK_PARTS), trunk((part + 1) / TRUNK_PARTS)];
       const axis = to.clone().sub(from);
-      const radius = 0.11 - part * 0.014;
+      const radius = 0.095 - part * 0.012;
       const middle = from.clone().add(to).multiplyScalar(0.5);
       mesh(
         group,
@@ -84,7 +84,7 @@ export function createCoconutPalms(mesh: AddMesh, spots: PalmSpot[], ground: num
     const top = trunk(1);
     for (let leaf = 0; leaf < FRONDS; leaf++) {
       const { rise, droop } = TIERS[leaf % TIERS.length]!;
-      const length = 0.95 + noise(index, leaf) * 0.3;
+      const length = 0.54 + noise(index, leaf) * 0.17;
       const frond = frondGeometry(length, rise, droop).rotateY(
         (leaf / FRONDS) * Math.PI * 2 + noise(leaf, index) * 0.4,
       );
@@ -94,7 +94,7 @@ export function createCoconutPalms(mesh: AddMesh, spots: PalmSpot[], ground: num
       const angle = (nut / 3) * Math.PI * 2;
       mesh(
         group,
-        new IcosahedronGeometry(0.075, 0),
+        new IcosahedronGeometry(0.065, 0),
         'straw',
         top.x + Math.cos(angle) * 0.08,
         top.y - 0.08,

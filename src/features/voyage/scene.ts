@@ -24,6 +24,7 @@ import {
   WebGLRenderer,
 } from 'three';
 
+import { beachPoints } from './beach-layout';
 import { createBenDinhPort } from './ben-dinh-port';
 import { createBoat, STERN } from './boat';
 import { createLySonIsland, shallowness } from './ly-son-island';
@@ -34,6 +35,8 @@ import { createDaoBe } from './dao-be';
 import { DAO_BE } from './dao-be-layout';
 import { mergeStatic } from './merge-static';
 import { createClouds, createFishingBoats, createSky } from './seascape';
+import { createSunShadow } from './sun-shadow';
+import { createSurf } from './surf';
 import type { Voyage } from './timeline';
 import { standUpright } from './upright';
 
@@ -130,9 +133,11 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
 
   const camera = new PerspectiveCamera(50, 1, 0.5, 900);
 
-  const sunlight = new DirectionalLight(colors.white, 1.7);
-  sunlight.position.set(-12, 30, 18);
-  scene.add(sunlight, new HemisphereLight(colors.sky, colors.sand, 1.6));
+  const sunlight = new DirectionalLight(colors.white, 2.1);
+  // Nắng mạnh hơn ánh sáng trời để vùng trong bóng tách khỏi vùng được chiếu.
+  sunlight.position.set(-22, 24, 10);
+  scene.add(sunlight, sunlight.target, new HemisphereLight(colors.sky, colors.sand, 1.3));
+  const followShadow = createSunShadow(renderer, sunlight);
 
   // Vật liệu dùng chung theo màu, tạo một lần.
   const materials = new Map<string, MeshLambertMaterial>();
@@ -179,9 +184,10 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   );
   seaGeometry.setAttribute('color', new Float32BufferAttribute(tints.flat(), 3));
   const water = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
-  scene.add(new Mesh(seaGeometry, water));
+  const waves = new Mesh(seaGeometry, water);
   // Mặt biển phẳng nằm dưới lớp sóng, kéo ra tận chân trời.
-  mesh(scene, new PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), 'sea', 40, -0.5);
+  const flatSea = mesh(scene, new PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), 'sea', 40, -0.5);
+  scene.add(waves);
 
   const { port, dispose: disposePort } = createSaKyPort(mesh, material, colors);
   scene.add(port);
@@ -195,6 +201,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   const { daoBe, dispose: disposeDaoBe } = createDaoBe(mesh, material);
   daoBe.position.set(DAO_BE.x, 0, DAO_BE.z);
   destination.add(island, benDinh, harbor, lighthouse, daoBe);
+  const surf = createSurf(beachPoints(), colors.foam);
+  destination.add(surf.surf);
   scene.add(destination);
   for (const group of [port, island, benDinh, harbor, lighthouse, daoBe]) mergeStatic(group);
 
@@ -227,6 +235,14 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   );
   course.computeLineDistances();
   scene.add(course);
+
+  // Khối nhận ánh sáng thì vừa đổ bóng vừa hứng bóng; mặt biển chỉ hứng.
+  scene.traverse((object) => {
+    if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
+    if (!(object.material instanceof MeshLambertMaterial)) return;
+    object.receiveShadow = true;
+    object.castShadow = object !== waves && object !== flatSea;
+  });
 
   const labelAnchors = {
     saKy: new Vector3(-28.4, 6.2, -4.6),
@@ -300,6 +316,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     }
 
     clouds.position.x = Math.sin(time * 0.05) * 6;
+    surf.update(time);
 
     // Ở hai cảng máy quay nhìn mạn tàu cho rõ. Ra khơi thì hạ thấp phía sau đuôi, nhìn về
     // chân trời để thấy đảo lớn dần.
@@ -337,6 +354,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     camera.lookAt(target);
     sky.position.copy(camera.position);
     standUpright(lighthouse, camera);
+    // Vùng có bóng đi theo điểm đang nhìn, nhìn từ cao thì mở rộng ra cả đảo.
+    followShadow(target, MathUtils.lerp(40, 90, overview));
 
     renderer.render(scene, camera);
     const isOverview = overview > 0.6;
@@ -360,6 +379,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     disposeDaoBe();
     disposeBenDinh();
     water.dispose();
+    sunlight.dispose();
+    surf.dispose();
     disposeClouds();
     disposeSky();
     renderer.dispose();

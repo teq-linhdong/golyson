@@ -3,6 +3,7 @@
  * biển theo ảnh tham khảo. Đoạn bờ được chọn và khoảng cách giữa các cây là ước lượng.
  */
 
+import { shoreline } from './beach-layout';
 import { daoBeCoast, daoBeSpots } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
 import { coast } from './island-coast';
@@ -46,7 +47,7 @@ function plantAlong(
         spots.push({
           x,
           z,
-          height: 2 + noise(seed, 3) * 0.5,
+          height: 1.45 + noise(seed, 3) * 0.35,
           heading: Math.atan2(nz, nx) + (noise(seed, 4) - 0.5) * 1.1,
         });
       }
@@ -75,7 +76,12 @@ export function daoLonPalms() {
     [62, -17],
   ];
   // Chừa mặt bằng cảng và các núi.
-  return plantAlong([west, east], coast, (x, z) => (x < 21 || x > 39) && !isOnSlope(x, z, 0.3));
+  // Góc bờ đã bo tròn nên bỏ những cây rơi ra ngoài nền đất.
+  return plantAlong(
+    [west, east],
+    coast,
+    (x, z) => (x < 21 || x > 39) && !isOnSlope(x, z, 0.3) && isInPolygon(shoreline, x, z),
+  );
 }
 
 /** Đảo Bé: mũi tây, Bãi Ngang và bờ tây nam hai bên bến cano. */

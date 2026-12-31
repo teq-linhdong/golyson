@@ -17,6 +17,8 @@ import {
   TorusGeometry,
 } from 'three';
 
+import { beachGeometry } from './beach';
+import { beachPoints, shoreline } from './beach-layout';
 import { daoLonPalms } from './coconut-layout';
 import { createCoconutPalms } from './coconut-palm';
 import { DAO_BE } from './dao-be-layout';
@@ -48,7 +50,7 @@ export function shallowness(x: number, z: number) {
 /** Khối đất có viền theo đường bờ, thu vào tâm theo `scale`. */
 function landmass(scale: number, bottom: number, top: number) {
   const shape = new Shape();
-  coast.forEach(([x, z], index) => {
+  shoreline.forEach(([x, z], index) => {
     const px = CENTER.x + (x - CENTER.x) * scale;
     const pz = CENTER.z + (z - CENTER.z) * scale;
     if (index) shape.lineTo(px, -pz);
@@ -89,6 +91,7 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
 
   mesh(island, landmass(1, -0.6, GROUND - 0.12), 'sand');
   mesh(island, landmass(0.93, GROUND - 0.2, GROUND), 'field');
+  mesh(island, beachGeometry(beachPoints(), GROUND - 0.12, -0.35), 'sand');
 
   // Ruộng tỏi, hành chia ô.
   const plots: Record<'grass' | 'straw' | 'soil' | 'sand', Matrix4[]> = {

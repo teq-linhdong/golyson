@@ -19,7 +19,7 @@ import {
   TorusGeometry,
 } from 'three';
 
-import { addFishingBoat } from './fishing-boat';
+import { addFishingBoat, addLargeFishingBoat } from './fishing-boat';
 import type { AddMesh, SceneColors } from './scene';
 import { textTexture } from './text-texture';
 
@@ -193,9 +193,9 @@ export function createSaKyPort(
     }
   }
 
-  // Tàu cá neo dọc bến, phía trái cầu tàu khách.
+  // Tàu cá neo dọc bến, phía trái cầu tàu khách; chiếc gần cầu tàu là tàu xa bờ cỡ lớn.
+  addLargeFishingBoat(mesh, port, -37.2, EDGE + 0.95, 0, 1.1);
   for (const [x, livery] of [
-    [-37.2, 'blue'],
     [-42.4, 'red'],
     [-47.4, 'teal'],
   ] as const) {

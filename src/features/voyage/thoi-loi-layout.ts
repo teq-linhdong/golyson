@@ -4,6 +4,7 @@
  * không dẹt, nên mặt ruộng cao khoảng 23 m trùng với mặt đất 0,9 của đảo.
  */
 
+import { shapeGiengTien } from './gieng-tien-layout';
 import { DEM, elevations } from './island-dem';
 
 export type Point = { x: number; y: number; z: number };
@@ -38,7 +39,8 @@ export function elevationAt(x: number, z: number) {
   const { x: hillX, z: hillZ, radius, shift } = HON_VUNG;
   if (Math.hypot(x - hillX, z - (hillZ - shift)) < radius) return sample(x, z + shift);
   const elevation = sample(x, z);
-  return Math.hypot(x - hillX, z - hillZ) < radius ? Math.min(elevation, FOOT) : elevation;
+  if (Math.hypot(x - hillX, z - hillZ) < radius) return Math.min(elevation, FOOT);
+  return shapeGiengTien(x, z, elevation);
 }
 
 /** Độ cao thật (mét) tại (x, z), nội suy giữa các điểm lưới; ngoài lưới là 0. */

@@ -29,6 +29,8 @@
 - [x] 4.23 Dựng Thới Lới theo lưới độ cao thật
 - [x] 4.24 Hòn đá mồ côi (hòn đá con trâu) trên vành núi Thới Lới
 - [x] 4.25 Dựng lại cả Đảo Lớn theo đường bờ và lưới độ cao thật
+- [x] 4.26 Dựng lại núi Giếng Tiền: miệng tròn, lòng chảo cỏ, rừng và vách biển
+- [ ] 4.27 Dựng Chùa Đục và tượng Quan Âm trên sườn núi Giếng Tiền
 
 ## Thành phần
 
@@ -40,6 +42,7 @@
 | Hòn Mù Cu | Đảo nhỏ cực đông, bãi đá đen, hải đăng, nối bằng đường bê tông | `harbor.ts`, `harbor-layout.ts` |
 | 5 ngọn núi | Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Vung, Hòn Tai | `volcanoes.ts` |
 | Núi Thới Lới | Hình riêng: miệng rộng, hồ, vách biển, đường lên | `thoi-loi.ts`, `thoi-loi-layout.ts` |
+| Núi Giếng Tiền | Miệng tròn 500 m, lòng chảo cỏ, rừng, vách biển, lối mòn | `gieng-tien.ts`, `gieng-tien-layout.ts` |
 | Cột cờ Tổ quốc | Sân lễ, bệ đỏ, thân vàng, đài lan can, cờ | `thoi-loi-flagpole.ts` |
 | Cổng Tò Vò | Vòm đá ở bờ bắc phía tây, chưa có nhãn | `ly-son-island.ts` |
 | Nhãn tên | 5 ngọn núi, âu neo đậu, Hòn Mù Cu | `landmarks.ts` |
@@ -298,3 +301,20 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - **Đã quyết định (tạm thời):** giữ cảng Bến Đình ở giữa đảo và giữ Hòn Vung dời bắc 0,6 km. Xem lại khi xác nhận vị trí cảng (4.10).
 - Hòn Tai không có toạ độ trên OpenStreetMap và lưới không có đỉnh riêng: giữ nhãn ở vị trí ước lượng cũ, không dựng núi.
 - Ruộng, nhà, cây, màu núi vẫn là ước lượng.
+
+### Dựng lại núi Giếng Tiền (4.26)
+
+**Đầu vào** (chưa kiểm chứng tại chỗ)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Tâm miệng 15.3866°N, 109.1040°E | Đo trên lưới SRTM đã có (`island-dem.ts`) |
+| Độ lớn | Miệng rộng 500 m, đỉnh cao 86–90 m, diện tích vật liệu phun trào khoảng 0,45 km² | Chủ dự án |
+| Ảnh | 3 ảnh nhìn từ trên cao phía biển, không đưa vào repo | Chủ dự án |
+| Thông tin | Núi lửa đã tắt ở phía tây đảo; lòng chảo rất tròn, sâu, đất đỏ bazan và cỏ xanh, không có hồ | Chủ dự án, `data/` |
+
+- Chủ dự án đưa toạ độ đỉnh khoảng 15.3869°N, 109.1000°E, lệch khoảng 430 m về phía tây so với vành miệng trên lưới độ cao (chỗ đó chỉ là sườn). `data/places.json` (15.3846°N, 109.1034°E) nằm trên vành nam. Mô hình theo lưới; `data/` giữ nguyên.
+- SRTM làm mòn vành bắc và tây bắc (chỉ cao bằng đáy), nên trong phạm vi chân núi, độ cao được dựng lại thành vành tròn khép kín: nam 90 m, đông 82 m, tây 76 m, bắc 62 m; đáy 34 m (`shapeGiengTien`). Ngoài chân núi vẫn theo lưới.
+- Ước lượng theo ảnh: độ cao từng phía của vành, đáy chảo, vách đá phía bắc, rừng, mảng đất đỏ, lối mòn. Độ cao phóng đại khoảng 2,3 lần như các núi khác.
+- Nhãn "Giếng Tiền" đặt ngay trên miệng núi; nhãn "Hòn Sỏi" hạ về sát đỉnh để hai nhãn không đè nhau.
+- Chưa dựng: Chùa Đục và tượng Quan Âm (4.27), đường và khu dân cư sát chân núi.

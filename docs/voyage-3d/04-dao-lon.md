@@ -33,6 +33,7 @@
 - [ ] 4.27 Dựng Chùa Đục và tượng Quan Âm trên sườn núi Giếng Tiền
 - [x] 4.28 Dựng hàng dừa dọc bờ nam với dáng cây mới
 - [x] 4.29 Dựng lại nhà dân theo ảnh làng chài: mái ngói hai dốc
+- [x] 4.30 Thu nhỏ hàng dừa, cho tàu lá rủ sâu hơn
 
 ## Thành phần
 
@@ -344,6 +345,7 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - `coconut-layout.ts`: rải cây theo từng đoạn bờ, lùi vào đất 0,45–0,85 đơn vị, hướng nghiêng theo pháp tuyến ra biển. Chừa mặt bằng cảng và sườn núi.
 - `coconut-palm.ts`: thân bốn đoạn cong dần, 14 tàu lá gập hai mép (vẽ cả hai mặt) xếp ba tầng, đầu lá rủ xuống, 3 quả dưới ngọn. Dùng chung cho Đảo Bé (6.8).
 - Bỏ bốn cây tán tròn ven cảng Bến Đình, chỉ để hàng dừa. Chủ dự án yêu cầu sau khi xem bản đầu (cao 0,9–1,3 đơn vị) và muốn dừa cao hơn. Sau đó nâng lên 2–2,5 đơn vị, thêm lá và cho lá rủ sâu hơn, cũng theo yêu cầu.
+- 4.30: theo yêu cầu chủ dự án, cho đầu lá rủ sâu hơn ở cả ba tầng, rồi thu nhỏ cả cây (cao 1,45–1,8 đơn vị, lá, thân và quả nhỏ theo; ước lượng). Sau đó thu ngắn tàu lá còn 0,54–0,71 đơn vị (hai lượt), bề ngang và độ rủ nhỏ theo cùng tỉ lệ. Áp dụng cho cả hai đảo.
 - Thay rặng dừa thân thẳng ở 4.15, vốn đã lùi xa đường bờ sau khi dựng lại đảo ở 4.25.
 - Dừa được phóng to so với tỉ lệ địa hình để còn nhìn thấy; ở đoạn nhìn từ trên cao hàng dừa gần như không nhận ra.
 

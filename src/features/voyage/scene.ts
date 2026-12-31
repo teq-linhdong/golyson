@@ -35,6 +35,7 @@ import { DAO_BE } from './dao-be-layout';
 import { mergeStatic } from './merge-static';
 import { createClouds, createFishingBoats, createSky } from './seascape';
 import type { Voyage } from './timeline';
+import { standUpright } from './upright';
 
 export const sceneColorNames = [
   'sky',
@@ -190,12 +191,12 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   // Đảo và cảng Bến Đình đặt ra xa để quãng đường trên biển đủ dài.
   const destination = new Group();
   destination.position.x = ISLAND_X;
-  const harbor = createHarbor(mesh);
+  const { harbor, lighthouse } = createHarbor(mesh);
   const { daoBe, dispose: disposeDaoBe } = createDaoBe(mesh, material);
   daoBe.position.set(DAO_BE.x, 0, DAO_BE.z);
-  destination.add(island, benDinh, harbor, daoBe);
+  destination.add(island, benDinh, harbor, lighthouse, daoBe);
   scene.add(destination);
-  for (const group of [port, island, benDinh, harbor, daoBe]) mergeStatic(group);
+  for (const group of [port, island, benDinh, harbor, lighthouse, daoBe]) mergeStatic(group);
 
   const { clouds, dispose: disposeClouds } = createClouds(colors);
   const { sky, dispose: disposeSky } = createSky(colors);
@@ -335,6 +336,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     camera.position.lerp(overviewCamera, overview);
     camera.lookAt(target);
     sky.position.copy(camera.position);
+    standUpright(lighthouse, camera);
 
     renderer.render(scene, camera);
     const isOverview = overview > 0.6;

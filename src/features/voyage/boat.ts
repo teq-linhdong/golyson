@@ -25,6 +25,7 @@ import type { AddMesh, SceneColors } from './scene';
 import { textTexture } from './text-texture';
 
 const NAME = 'GO LÝ SƠN';
+const SOVEREIGNTY = 'Hoàng Sa, Trường Sa, Việt Nam';
 
 /** Khoảng cách từ tâm tàu đến đuôi, để vệt bọt bắt đầu đúng chỗ. */
 export const STERN = 3.6;
@@ -131,6 +132,30 @@ function band(from: number, to: number, low: number, high: number) {
   return quads(faces);
 }
 
+/**
+ * Mặt dán chữ ôm theo một bên mạn, từ `from` đến `to` theo chiều dài tàu. Chữ đọc xuôi khi nhìn
+ * từ ngoài vào, nên mạn trái chạy từ mũi về đuôi.
+ */
+function sideDecal(from: number, to: number, low: number, high: number, side: 1 | -1) {
+  const inner = stations.map((s) => s.deckX).filter((x) => x > from && x < to);
+  const cuts = [from, ...inner, to];
+  if (side < 0) cuts.reverse();
+  const faces: Point[][] = [];
+  const uvs: number[] = [];
+  for (let index = 1; index < cuts.length; index++) {
+    const [a, b] = [cuts[index - 1]!, cuts[index]!];
+    faces.push([
+      onSide(a, low, side, 0.03),
+      onSide(b, low, side, 0.03),
+      onSide(b, high, side, 0.03),
+      onSide(a, high, side, 0.03),
+    ]);
+    const [u, v] = [a, b].map((x) => Math.abs(x - cuts[0]!) / (to - from)) as [number, number];
+    uvs.push(u, 0, v, 0, v, 1, u, 0, v, 1, u, 1);
+  }
+  return quads(faces).setAttribute('uv', new Float32BufferAttribute(uvs, 2));
+}
+
 /** Sọc chéo ở mạn, đầu trên ngả về phía mũi. */
 function slash(x: number, width: number) {
   const lean = 0.45;
@@ -208,6 +233,15 @@ export function createBoat(mesh: AddMesh, colors: SceneColors) {
       name.rotation.y = side > 0 ? 0 : Math.PI;
       boat.add(name);
     }
+  }
+
+  // Dòng chữ chủ quyền trên thân, giữa hai cụm sọc ở mũi và đuôi.
+  const motto = new MeshBasicMaterial({
+    map: textTexture(SOVEREIGNTY, colors.white, 1152),
+    transparent: true,
+  });
+  for (const side of [-1, 1] as const) {
+    boat.add(new Mesh(sideDecal(-1.75, 1.2, 0.4, 0.74, side), motto));
   }
 
   // Buồng lái: kính trước nghiêng.
@@ -318,6 +352,8 @@ export function createBoat(mesh: AddMesh, colors: SceneColors) {
     paints.forEach((material) => material.dispose());
     lettering.map?.dispose();
     lettering.dispose();
+    motto.map?.dispose();
+    motto.dispose();
   }
 
   return { boat, dispose };

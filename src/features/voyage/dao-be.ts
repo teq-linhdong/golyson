@@ -20,6 +20,7 @@ import { daoBePalms } from './coconut-layout';
 import { createCoconutPalms } from './coconut-palm';
 import { daoBeCoast, daoBeSpots } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
+import { BLUE_VILLAGE, createHouses } from './houses';
 import type { AddMesh, SceneColors } from './scene';
 
 const GROUND = 0.9;
@@ -123,26 +124,18 @@ export function createDaoBe(mesh: AddMesh, material: (color: keyof SceneColors) 
   });
 
   // Xóm nhà tông xanh quanh làng bích hoạ, gần bến.
-  const walls: Matrix4[] = [];
-  const roofs: Record<'hull' | 'white' | 'tile', Matrix4[]> = { hull: [], white: [], tile: [] };
-  const roofTones = ['hull', 'hull', 'white', 'hull', 'tile'] as const;
+  const homes: { x: number; z: number }[] = [];
   const { muralVillage } = daoBeSpots;
-  for (let column = 0; column < 9; column++) {
+  for (let column = 0; column < 8; column++) {
     for (let row = 0; row < 4; row++) {
-      const x = muralVillage.x - 3.4 + column * 0.85 + (noise(row, column) - 0.5) * 0.3;
-      const z = muralVillage.z - 1.8 + row * 0.8;
-      if (!isInland(x, z, 0.88) || noise(x, z) < 0.15) continue;
-      walls.push(at(x, GROUND + 0.25, z, 0.55, 0.45, 0.45));
-      roofs[roofTones[(column * 3 + row) % roofTones.length]!].push(
-        at(x, GROUND + 0.55, z, 0.65, 0.16, 0.55),
-      );
+      const x = muralVillage.x - 3.4 + column * 0.98 + (noise(row, column) - 0.5) * 0.2;
+      const z = muralVillage.z - 1.9 + row * 0.85;
+      if (isInland(x, z, 0.88) && noise(x, z) >= 0.15) homes.push({ x, z });
     }
   }
-  const unit = new BoxGeometry(1, 1, 1);
-  many(unit, 'white', walls);
-  for (const [color, places] of Object.entries(roofs)) {
-    many(unit, color as keyof typeof roofs, places);
-  }
+  const village = createHouses(homes, GROUND, BLUE_VILLAGE, material);
+  daoBe.add(village.group);
+  instanced.push(...village.meshes);
   // Vài mảng tường vẽ tranh.
   (['shallow', 'sun', 'orange', 'shallow'] as const).forEach((color, index) => {
     mesh(

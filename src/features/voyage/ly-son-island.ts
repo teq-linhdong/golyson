@@ -8,7 +8,6 @@ import {
   type BufferGeometry,
   CircleGeometry,
   ConeGeometry,
-  CylinderGeometry,
   ExtrudeGeometry,
   Group,
   IcosahedronGeometry,
@@ -19,6 +18,8 @@ import {
   TorusGeometry,
 } from 'three';
 
+import { daoLonPalms } from './coconut-layout';
+import { createCoconutPalms } from './coconut-palm';
 import { DAO_BE } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
 import { coast } from './island-coast';
@@ -26,7 +27,6 @@ import { basin } from './harbor-layout';
 import type { AddMesh, SceneColors } from './scene';
 import { createThoiLoi } from './thoi-loi';
 import { isOnSlope } from './thoi-loi-layout';
-import { createCoconutPalms } from './thoi-loi-plants';
 
 const GROUND = 0.9;
 
@@ -154,7 +154,7 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
     }
   }
 
-  island.add(createCoconutPalms(mesh, GROUND));
+  island.add(createCoconutPalms(mesh, daoLonPalms(), GROUND, 0.15));
 
   // Các núi lửa, cây phủ sườn.
   const terrain = createThoiLoi(mesh);
@@ -170,12 +170,7 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
     'forest',
     trees.filter((_, index) => index % 3 !== 0),
   );
-  // Hàng cây ven cảng, cổng Tò Vò và sóng vỗ rìa rạn.
-  for (const x of [20.5, 22.6, 36.5, 43.5]) {
-    const z = x < 30 ? -8.3 : -7.4;
-    mesh(island, new CylinderGeometry(0.08, 0.13, 1.4, 6), 'wood', x, GROUND + 0.7, z);
-    mesh(island, new IcosahedronGeometry(0.55, 0), 'grass', x, GROUND + 1.6, z);
-  }
+  // Cổng Tò Vò và sóng vỗ rìa rạn.
   const arch = mesh(island, new TorusGeometry(1.4, 0.4, 5, 9, Math.PI), 'rock', -3, 0.1, -42);
   arch.rotation.y = 1;
   const surf = new CircleGeometry(1, 8).rotateX(-Math.PI / 2);

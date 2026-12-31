@@ -163,7 +163,7 @@ Ngày dạng `YYYY-MM-DD`, giờ trong ngày dạng `HH:mm`, đều theo `Asia/H
 | `pnpm test:e2e` | Playwright, cả khung hình điện thoại và máy tính |
 
 - Khi commit (lefthook): format và lint file đã đổi.
-- CI (`.github/workflows/ci.yml`) chạy trên mọi PR và khi vào `main`: một job `check` gồm `pnpm check` (đã có lint và type) rồi `pnpm test:e2e`. Trace của test e2e lỗi hoặc chập chờn được giữ 7 ngày.
+- CI (`.github/workflows/ci.yml`) chạy trên mọi PR và khi vào `main`: các job `lint` (gồm `format:check`), `type`, `test`, `e2e` chạy song song, mỗi bước một lần (`e2e` tự build nên không có job build riêng); job `check` chỉ đạt khi cả bốn job đạt. Trace của test e2e lỗi hoặc chập chờn được giữ 7 ngày.
 - Branch protection của `main` (bật ngày 2026-12-28): chỉ merge qua PR, job `check` phải đạt trên nhánh đã cập nhật theo `main`, áp dụng cả với admin, không force push hay xoá nhánh. Không bắt buộc người duyệt. Đổi tên hoặc thêm job thì cập nhật quy tắc này.
 - Tên nhánh phải bắt đầu bằng tiền tố theo loại thay đổi và mô tả ngắn bằng tiếng Anh (quy định ở `.claude/rules/general.md`); job `check` kiểm tra trên PR, để lịch sử dễ đọc và khớp với Conventional Commits.
 - Chưa có CD (bước Ra mắt tạm bỏ qua).

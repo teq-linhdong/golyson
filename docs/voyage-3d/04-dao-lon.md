@@ -32,6 +32,7 @@
 - [x] 4.26 Dựng lại núi Giếng Tiền: miệng tròn, lòng chảo cỏ, rừng và vách biển
 - [ ] 4.27 Dựng Chùa Đục và tượng Quan Âm trên sườn núi Giếng Tiền
 - [x] 4.28 Dựng hàng dừa dọc bờ nam với dáng cây mới
+- [x] 4.29 Dựng lại nhà dân theo ảnh làng chài: mái ngói hai dốc
 
 ## Thành phần
 
@@ -345,3 +346,20 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - Bỏ bốn cây tán tròn ven cảng Bến Đình, chỉ để hàng dừa. Chủ dự án yêu cầu sau khi xem bản đầu (cao 0,9–1,3 đơn vị) và muốn dừa cao hơn. Sau đó nâng lên 2–2,5 đơn vị, thêm lá và cho lá rủ sâu hơn, cũng theo yêu cầu.
 - Thay rặng dừa thân thẳng ở 4.15, vốn đã lùi xa đường bờ sau khi dựng lại đảo ở 4.25.
 - Dừa được phóng to so với tỉ lệ địa hình để còn nhìn thấy; ở đoạn nhìn từ trên cao hàng dừa gần như không nhận ra.
+
+### Nhà dân mái ngói (4.29)
+
+**Đầu vào** (chưa kiểm chứng)
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Giữ các xóm nhà đã dựng ở 4.2 và 4.25 | Mô hình hiện có |
+| Độ lớn | Không có số đo; giữ lưới đặt nhà, mỗi căn khoảng 0,8–1,0 × 0,6–0,7 đơn vị, tường cao 0,3–0,45 (nhà hai tầng gấp 1,8) | Ước lượng |
+| Ảnh | 6 ảnh làng chài ở Phú Yên (Làng Lò và nhà vườn), không đưa vào repo. Chỉ dùng để lấy kiểu nhà | Chủ dự án |
+| Thông tin | Sửa nhà theo kiểu trong ảnh: ngói đỏ cam, tường vàng, trắng, kem | Chủ dự án, ảnh |
+
+**Cách dựng**
+
+- `houses.ts`: mái hai dốc có sống mái trắng, đầu hồi cùng màu tường, cửa gỗ giữa hai cửa sổ; khoảng một phần tám là nhà mái bằng, một số hai tầng, một phần quay ngang. Dáng cố định theo vị trí, vẽ bằng khối nhân bản, dùng chung cho Đảo Bé (6.9).
+- Màu lấy từ bảng màu cảnh sẵn có (`orange`, `tile`, `roof`), không thêm màu mới.
+- Giữ ba nhà cao tầng gần cảng. Nhà ở Sa Kỳ không đổi.

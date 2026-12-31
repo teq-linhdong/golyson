@@ -7,7 +7,6 @@ import {
   BoxGeometry,
   type BufferGeometry,
   CircleGeometry,
-  ConeGeometry,
   ExtrudeGeometry,
   Group,
   IcosahedronGeometry,
@@ -22,6 +21,7 @@ import { daoLonPalms } from './coconut-layout';
 import { createCoconutPalms } from './coconut-palm';
 import { DAO_BE } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
+import { createHouses, TILE_VILLAGE } from './houses';
 import { coast } from './island-coast';
 import { basin } from './harbor-layout';
 import type { AddMesh, SceneColors } from './scene';
@@ -109,27 +109,14 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
     many(plot, color as keyof typeof plots, places);
   }
 
-  // Thị trấn: nhà nhỏ san sát ven bờ, vài nhà cao tầng gần cảng.
-  const walls: Matrix4[] = [];
-  const roofs: Record<'roof' | 'hull' | 'tile' | 'white', Matrix4[]> = {
-    roof: [],
-    hull: [],
-    tile: [],
-    white: [],
-  };
-  const roofTones = ['roof', 'tile', 'white', 'white', 'hull', 'tile'] as const;
+  // Thị trấn: nhà dân san sát ven bờ, vài nhà cao tầng gần cảng.
+  const homes: { x: number; z: number }[] = [];
   function addHouses(fromX: number, toX: number, fromZ: number, toZ: number) {
     for (let x = fromX; x < toX; x += 1.15) {
       for (let z = fromZ; z < toZ; z += 1.15) {
-        const chance = noise(z, x);
         const px = x + (noise(x, 1) - 0.5) * 0.3 + (noise(x, z) - 0.5) * 0.4;
-        if (chance < 0.22 || !isInland(px, z, 0.7)) continue;
-        if (isOnSlope(px, z)) continue;
-        const height = 0.45 + noise(px, z) * 0.45;
-        walls.push(at(px, GROUND + height / 2, z, 0.8, height, 0.7));
-        roofs[roofTones[Math.floor(chance * 31) % roofTones.length]!].push(
-          at(px, GROUND + height + 0.14, z, 0.9, 1, 0.8),
-        );
+        if (noise(z, x) < 0.22 || !isInland(px, z, 0.7) || isOnSlope(px, z)) continue;
+        homes.push({ x: px, z });
       }
     }
   }
@@ -137,11 +124,9 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
   addHouses(55, 66, -24, -14);
   addHouses(-9, 21, -18, -9);
   addHouses(24, 40, -23, -17);
-  many(new BoxGeometry(1, 1, 1), 'white', walls);
-  const pyramid = new ConeGeometry(0.72, 0.3, 4).rotateY(Math.PI / 4);
-  for (const [color, places] of Object.entries(roofs)) {
-    many(pyramid, color as keyof typeof roofs, places);
-  }
+  const village = createHouses(homes, GROUND, TILE_VILLAGE, material);
+  island.add(village.group);
+  instanced.push(...village.meshes);
   for (const [x, z, width, height, roof] of [
     [38, -12.5, 1.8, 3.6, 'tile'],
     [40.8, -9.5, 2.6, 1.9, 'hull'],

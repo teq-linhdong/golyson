@@ -16,6 +16,8 @@ import {
   Shape,
 } from 'three';
 
+import { daoBePalms } from './coconut-layout';
+import { createCoconutPalms } from './coconut-palm';
 import { daoBeCoast, daoBeSpots } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
 import type { AddMesh, SceneColors } from './scene';
@@ -98,8 +100,8 @@ export function createDaoBe(mesh: AddMesh, material: (color: keyof SceneColors) 
     for (let z = -6.2; z < 6; z += 0.6) {
       const px = x + (noise(x, z) - 0.5) * 0.4;
       const pz = z + (noise(z, x) - 0.5) * 0.4;
-      // Rừng dày ở phía đông bắc; nơi khác chỉ lác đác cây.
-      if (!isInland(px, pz, 0.9) || (!isForest(px, pz) && noise(px, pz) < 0.93)) continue;
+      // Rừng dày ở phía đông bắc; nơi khác chỉ lác đác cây. Dải ven bờ chừa cho hàng dừa.
+      if (!isInland(px, pz, 0.78) || (!isForest(px, pz) && noise(px, pz) < 0.93)) continue;
       const size = 0.22 + noise(pz, px) * 0.2;
       trees.push(at(px, GROUND + size * 0.8, pz, size, size, size));
     }
@@ -152,6 +154,9 @@ export function createDaoBe(mesh: AddMesh, material: (color: keyof SceneColors) 
       muralVillage.z + 1.45,
     );
   });
+
+  // Hàng dừa ven bãi; mép đảo thấp hơn mặt đất 0,3.
+  daoBe.add(createCoconutPalms(mesh, daoBePalms(), GROUND, 0.3));
 
   // Cây phong ba đứng riêng.
   const { phongBa } = daoBeSpots;

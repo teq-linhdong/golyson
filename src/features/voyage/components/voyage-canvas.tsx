@@ -140,7 +140,7 @@ export function VoyageCanvas() {
         <canvas
           ref={canvas}
           role="img"
-          aria-label="Mô hình 3D: tàu rời cảng Sa Kỳ, vượt biển và cập cảng Bến Đình trên đảo Lý Sơn, đảo có năm ngọn núi lửa Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Vung và Hòn Tai; phía đông có âu neo đậu An Hải và Hòn Mù Cu; phía tây bắc là Đảo Bé"
+          aria-label="Mô hình 3D: tàu rời cảng Sa Kỳ, vượt biển và cập cảng Bến Đình trên đảo Lý Sơn, đảo có năm ngọn núi lửa Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Vung và Hòn Tai, trên Thới Lới có cột cờ và Hòn đá mồ côi; phía đông có âu neo đậu An Hải và Hòn Mù Cu; phía tây bắc là Đảo Bé"
           className="block h-full w-full"
         />
         <span ref={saKy} hidden className={label}>
@@ -173,7 +173,9 @@ export function VoyageCanvas() {
         <button type="button" onClick={handleRestart} className={control}>
           Xem từ đầu
         </button>
-        <span className="text-xs text-muted">Hình minh hoạ, không theo tỉ lệ.</span>
+        <span className="text-xs text-muted">
+          Hình minh hoạ, không theo tỉ lệ. Đường bờ © OpenStreetMap.
+        </span>
       </div>
     </div>
   );

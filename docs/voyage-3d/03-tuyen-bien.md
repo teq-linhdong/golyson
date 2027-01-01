@@ -32,7 +32,7 @@
 
 - Đường tàu là đường cong Catmull-Rom; vị trí và tốc độ lấy từ `voyageAt` trong `timeline.ts`, các giai đoạn nối nhau không giật.
 - Sóng tính bằng tổng ba hàm sin; lưới biển 160 × 100 ô, đổi màu xanh ngọc trên rạn quanh đảo. Một mặt phẳng nằm dưới kéo ra tận chân trời.
-- Vệt bọt gồm 40 đốm ở những vị trí tàu vừa đi qua, mờ dần theo tuổi và tốc độ.
+- Vệt bọt của ca nô gồm 40 đốm ở những vị trí vừa đi qua, mờ dần theo tuổi và tốc độ. Bọt của tàu cao tốc xem [mục 2](02-tau-cao-toc.md).
 - Sương từ 35 đến 230 đơn vị; khi nhìn từ trên cao thì đẩy ra xa để đảo không mờ.
 - Vòm trời đi theo máy quay, màu chân trời trùng màu sương.
 

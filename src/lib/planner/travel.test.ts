@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { nearbyPlaces, roadDistances, travelMinutes } from '@/lib/planner/travel';
+import { nearbyPlaces, roadDistances, travelMinutes, withNearbyRoads } from '@/lib/planner/travel';
 
 const at = (id: string, lng: number, island = 'lon') => ({ id, island, lat: 15.38, lng });
 
@@ -27,4 +27,13 @@ test('có đường bộ thì tính theo quãng đường thật, không theo ch
   const b = at('b', 109.1);
   expect(travelMinutes(a, b, roads)).toBe(22);
   expect(travelMinutes(b, a, roads)).toBe(5);
+});
+
+test('điểm khách chọn mượn đường của điểm quen sát bên; ở xa thì giữ nguyên', () => {
+  const roads = { 'gan>b': 10, 'b>gan': 12 };
+  const known = [at('gan', 109.1), at('b', 109.12)];
+  const added = withNearbyRoads(at('nha', 109.1), known, roads);
+  expect(added['nha>b']).toBeCloseTo(10);
+  expect(added['b>nha']).toBeCloseTo(12);
+  expect(withNearbyRoads(at('nha', 109.15), known, roads)).toEqual(roads);
 });

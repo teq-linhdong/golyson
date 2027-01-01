@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { searchUrl, toResults } from '@/features/itinerary/search-places';
+import { searchUrl, toResults } from '@/lib/geo/search-places';
 
 describe('tìm địa điểm', () => {
   it('chỉ tìm trong vùng Lý Sơn', () => {

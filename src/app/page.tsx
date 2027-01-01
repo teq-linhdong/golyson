@@ -1,5 +1,7 @@
 import { connection } from 'next/server';
 
+import { geocoderUrl } from '@/config/geocoder';
+import { mapStyleUrl } from '@/config/map';
 import { TripForm } from '@/features/trip-form/components/trip-form';
 import { VoyageScene } from '@/features/voyage/components/voyage-scene';
 import { getFerries, getLodgingAreas } from '@/lib/data/content';
@@ -29,6 +31,8 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
           today={todayInVietnam(new Date())}
           ferries={getFerries().filter((route) => !route.id.startsWith('dao-'))}
           areas={getLodgingAreas()}
+          geocoderUrl={geocoderUrl}
+          mapStyle={mapStyleUrl}
         />
       </div>
     </div>

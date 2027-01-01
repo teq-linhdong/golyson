@@ -1,7 +1,7 @@
 # golyson: Design Doc
 
 - **Tên dự án:** `golyson` (dùng cho tên package và thư mục gốc), web du lịch đảo Lý Sơn
-- **Cập nhật:** 2026-12-28
+- **Cập nhật:** 2027-01-02
 - **Trạng thái:** đã duyệt, gồm thiết kế giao diện ở mục 13; đã dựng bước 1 (nền tảng), bước 2 (giao diện) và bước 3 (tính năng), dữ liệu vẫn là mẫu; bước 4 (ra mắt) tạm bỏ qua theo quyết định ngày 2026-12-28
 - **Phạm vi chi tiết:** giai đoạn 1 của sản phẩm (lên kế hoạch và lộ trình tham quan), chia thành 4 bước
 
@@ -15,7 +15,7 @@ Tính năng:
 
 - Trải nghiệm must try trên đảo.
 - Hướng dẫn di chuyển, gồm lịch tàu tại cảng Sa Kỳ.
-- Lập lịch trình theo khoảng ngày và chủ đề. Ưu tiên địa điểm phổ biến, thuận đường, đúng khung giờ đẹp, đi được nhiều nơi.
+- Lập lịch trình theo khoảng ngày, chủ đề và điểm xuất phát của khách (nơi khách ở). Ưu tiên địa điểm phổ biến, thuận đường, đúng khung giờ đẹp, đi được nhiều nơi.
 - Chọn ngày đi và ngày về bằng date picker.
 - Thời tiết theo các ngày đã chọn.
 - Bản đồ có pin ảnh đánh số theo thứ tự di chuyển.
@@ -38,7 +38,7 @@ Bản đồ vẽ đường nối theo đường bộ (quyết định ngày 2026
 
 ## 3. Kiến trúc
 
-Một ứng dụng Next.js, không có backend riêng.
+Một ứng dụng Next.js, không có backend riêng (chỉ một đường dẫn server mở link rút gọn, mục 6).
 
 ```
 data/*.json ──> lib/data (đọc, kiểm tra bằng Zod) ──> trang (Server Component)
@@ -63,14 +63,14 @@ src/
   app/                 route: /, /lich-trinh, /dia-diem/[id], /trai-nghiem, /di-chuyen
   features/
     voyage/            mô hình 3D chuyến tàu ở trang chủ
-    trip-form/         chọn ngày, chủ đề, nhịp đi, chuyến tàu, khu lưu trú
+    trip-form/         chọn ngày, chủ đề, nhịp đi, chuyến tàu, điểm và giờ xuất phát
     itinerary/         bản đồ, danh sách theo ngày, sửa lịch, chia sẻ
     places/            chi tiết địa điểm
     experiences/       must try
     transport/         lịch tàu, đi lại
     weather/           thời tiết
   components/          giao diện dùng chung
-  lib/                 data/, planner/, date/, trip/ (đọc và tạo link lịch trình)
+  lib/                 data/, planner/, date/, geo/ (tìm chỗ, đọc toạ độ và link Google Maps), trip/ (đọc và tạo link lịch trình)
   config/              đọc biến môi trường
 scripts/               chép web worker của MapLibre; lấy đường đi vào data/routes.json
 tests/data/            kiểm tra file dữ liệu
@@ -112,7 +112,7 @@ Schema Zod ở `src/lib/data/schema.ts` là nguồn chung; kiểu TypeScript suy
 | `places.json` | `id`, `name`, `island` (`lon` \| `be`), `lat`, `lng`, `themes`, `popularity` (1–5), `openHours`, `bestHours`, `durationMinutes`, `summary`, `description`, `services`, `thingsToTry`, `images` (kèm `alt` và nguồn), `verified`, `sources`. Mục chưa biết vị trí thì bỏ trống `lat`, `lng`: vẫn nằm trong file nhưng app chưa hiển thị hay xếp lịch |
 | `experiences.json` | trải nghiệm must try, liên kết `placeIds` |
 | `ferries.json` | tuyến (Sa Kỳ ↔ Lý Sơn, Đảo Lớn ↔ Đảo Bé), giờ chạy, thời gian chạy, `validFrom`, `validTo`, `updatedAt`, số liên hệ, `verified` |
-| `lodging-areas.json` | vài khu lưu trú kèm toạ độ, làm điểm xuất phát mỗi ngày |
+| `lodging-areas.json` | toạ độ cảng Lý Sơn và vài khu; khu chỉ còn dùng cho link cũ và làm điểm mốc đường đi |
 | `climate.json` | khí hậu trung bình theo tháng, kèm nguồn |
 | `check-in-spots.json`, `lodging.json`, `eateries.json`, `specialties.json`, `festivals.json` | điểm check-in, nơi lưu trú, quán xá, đặc sản, lễ hội; tổng hợp từ trang công khai ngày 2026-12-28, `verified: false`, app chưa hiển thị. Khác `lodging-areas.json`, là khu xuất phát để xếp lịch |
 | `routes.json` | đường bộ giữa các cặp địa điểm cùng đảo và khu lưu trú, do script sinh |
@@ -122,6 +122,12 @@ Chủ đề: `thien-nhien` (Thiên nhiên và check-in), `van-hoa` (Văn hoá v�
 ### Thời gian đi giữa hai điểm
 
 Quãng đường bộ lấy từ `data/routes.json` (mục dưới) ở tốc độ 20 km/h, cộng 5 phút gửi xe _(tự chọn, cần đo thực tế)_. Cặp chưa có đường (Đảo Bé) thì ước tính bằng đường chim bay × 1,4. Quyết định ngày 2026-12-28: thay cho ước tính chim bay trước đó, vì nhiều cặp lệch hơn gấp đôi nên lịch không đi kịp. Link đã chia sẻ giữ nguyên địa điểm và thứ tự, nhưng giờ có thể khác.
+
+Điểm xuất phát do khách chọn không có đường tính sẵn: nếu cách một địa điểm hoặc khu đã biết trên Đảo Lớn không quá 1 km thì mượn đường của điểm đó, cộng đoạn đi tới nó (chim bay × 1,4); xa hơn thì ước tính chim bay × 1,4. Không gọi dịch vụ chỉ đường để giờ trong lịch không phụ thuộc mạng.
+
+### Tìm điểm xuất phát
+
+Một ô nhận tên chỗ ở (Photon), toạ độ, hoặc link Google Maps; kèm nút đặt pin trên bản đồ (quyết định ngày 2027-01-02). Link đầy đủ đọc ngay trong trình duyệt. Link rút gọn (`maps.app.goo.gl`) trình duyệt không đọc được đích nên gọi `POST /api/mo-link`: server chỉ gửi yêu cầu tới tên miền rút gọn của Google, đọc địa chỉ chuyển hướng, không tải trang đích và không ghi log. Đây là đường dẫn server duy nhất của app.
 
 ### Đường nối trên bản đồ
 
@@ -133,9 +139,13 @@ Cặp không có đường (Đảo Bé chưa có trên OSM, chặng qua biển) 
 
 ### Link lịch trình
 
-`/lich-trinh?v=1&from=YYYY-MM-DD&to=YYYY-MM-DD&themes=...&pace=...&out=<ferryId>&back=<ferryId>&stay=<areaId>&plan=<id,id;id,id>`
+`/lich-trinh?v=3&from=YYYY-MM-DD&to=YYYY-MM-DD&themes=...&pace=...&out=<ferryId>&back=<ferryId>&at=<vĩ độ,kinh độ>&atn=<tên>&leave=<HH:mm,,HH:mm>&plan=<id,id;id,id>`
 
-- `mine=` (chỉ có ở `v=2`): nơi khách tự thêm, mảng JSON, mỗi mục `[ngày, từ, đến, tên, ghi chú, vĩ độ?, kinh độ?]`. Tối đa 10 mục, tên 60 ký tự, ghi chú 100 ký tự. Link không có `mine` vẫn ghi `v=1`. Mục sai thì bỏ và báo cho người xem.
+- `at` (từ `v=3`, quyết định ngày 2027-01-02): điểm xuất phát do khách chọn; `atn` là tên hiển thị, tối đa 60 ký tự. Vị trí ngoài Lý Sơn là tham số sai; ở Đảo Bé thì tính từ cảng và báo.
+- `leave`: giờ rời chỗ ở của từng ngày, cách nhau bằng dấu phẩy, để trống là không chọn; từ 05:00 đến 18:00.
+- Link `v=1`, `v=2` có `stay=<areaId>` vẫn mở và tính như cũ.
+
+- `mine=` (chỉ có ở `v=2`): nơi khách tự thêm, mảng JSON, mỗi mục `[ngày, từ, đến, tên, ghi chú, vĩ độ?, kinh độ?]`. Tối đa 10 mục, tên 60 ký tự, ghi chú 100 ký tự. Link có `at` ghi `v=3`; không có `at` thì có `mine` ghi `v=2`, còn lại `v=1`. Mục sai thì bỏ và báo cho người xem.
 - Chưa có `plan`: xếp lịch mới rồi ghi `plan` vào URL.
 - Có `plan`: giữ đúng địa điểm và thứ tự, chỉ tính lại giờ theo dữ liệu hiện tại.
 - `id` không còn tồn tại thì bỏ qua và báo cho người xem. Tham số sai thì báo lỗi kèm đường về trang chủ.
@@ -182,11 +192,12 @@ Trang `/lich-trinh` đọc một địa điểm từ `places.json`, hiện một
 
 ## 10. Cách xếp lịch
 
-Đầu vào: khoảng ngày, chủ đề, nhịp đi, chuyến tàu đi và về, khu lưu trú. Cùng đầu vào và dữ liệu thì luôn ra cùng kết quả.
+Đầu vào: khoảng ngày, chủ đề, nhịp đi, chuyến tàu đi và về, điểm xuất phát (bắt buộc trên form), giờ xuất phát từng ngày (không bắt buộc). Cùng đầu vào và dữ liệu thì luôn ra cùng kết quả.
 
 **Khung giờ** _(tự chọn)_
-- Ngày thường: 05:00–19:00, tính cả đi và về khu lưu trú.
-- Ngày đến: bắt đầu sau giờ tàu cập đảo 30 phút. Ngày về: phải có mặt ở cảng trước giờ tàu 45 phút. Đi về trong ngày thì áp cả hai.
+- Ngày thường: 05:00–19:00, tính cả đi và về chỗ ở. Khách chọn giờ xuất phát thì ngày đó bắt đầu từ giờ ấy.
+- Ngày đến (quyết định ngày 2027-01-02): từ cảng về chỗ ở cất đồ rồi mới tham quan. Giờ xuất phát sớm hơn lúc về tới nơi thì tính từ lúc về tới nơi và báo.
+- Ngày đến: rời cảng sau giờ tàu cập đảo 30 phút. Ngày về: phải có mặt ở cảng trước giờ tàu 45 phút. Đi về trong ngày thì áp cả hai.
 - Ăn trưa 11:30–13:00 và ăn tối 18:00–19:00 không xếp tham quan, trừ địa điểm có giờ đẹp rơi vào khung đó.
 - Nhịp đi: thong thả tối đa 4, vừa 6, kín lịch 8 địa điểm mỗi ngày.
 - Số ngày: 1–7, không chọn ngày đã qua.

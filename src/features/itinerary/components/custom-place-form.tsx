@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { searchPlaces, type SearchResult } from '@/features/itinerary/search-places';
+import { searchPlaces, type SearchResult } from '@/lib/geo/search-places';
 import { findConflict, freeSlots, type BusySlot } from '@/lib/planner/custom';
 import { toMinutes, toTime } from '@/lib/planner/time';
 import { MAX_NAME, MAX_NOTE, type CustomPlace } from '@/lib/trip/custom';

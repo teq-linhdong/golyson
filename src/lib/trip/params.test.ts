@@ -28,3 +28,22 @@ test.each([
 ])('từ chối link có %s', (_, params) => {
   expect(parseTrip(params)).toBeNull();
 });
+
+test('điểm xuất phát và giờ đi làm link thành v=3 và đọc lại được', () => {
+  const trip = { from: base.from, to: base.to, themes: [], pace: 'vua' as const };
+  const query = tripQuery({ ...trip, at: '15.38,109.12', atn: 'Nhà, trọ', leave: ',07:30,' });
+  expect(parseTrip(Object.fromEntries(new URLSearchParams(query)))).toMatchObject({
+    v: '3',
+    at: '15.38,109.12',
+    atn: 'Nhà, trọ',
+    leave: ',07:30,',
+  });
+});
+
+test.each([
+  ['điểm xuất phát ngoài Lý Sơn', { ...base, at: '21.02,105.85' }],
+  ['điểm xuất phát sai dạng', { ...base, at: 'abc' }],
+  ['giờ xuất phát ngoài khung', { ...base, leave: '23:00' }],
+])('từ chối link có %s', (_, params) => {
+  expect(parseTrip(params)).toBeNull();
+});

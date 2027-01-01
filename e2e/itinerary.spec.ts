@@ -45,13 +45,36 @@ test('chọn ngày, tạo lịch, thấy pin đánh số và mở được chi t
   await expect(page.getByRole('grid')).toBeVisible();
   await page.getByRole('button', { name: /Ngày về/ }).click();
   await choose(page, 'Tàu ra đảo', '10:30 (mẫu)');
+  // Link rút gọn của Google Maps được mở qua server; ở đây chặn để không gọi mạng ngoài.
+  await page.route('**/api/mo-link', (route) =>
+    route.fulfill({ json: { point: { lat: 15.3755, lng: 109.11 } } }),
+  );
+  await page.getByLabel('Điểm xuất phát (nơi bạn ở)').fill('https://maps.app.goo.gl/abc');
+  await page.getByRole('button', { name: 'Tìm' }).click();
+  await expect(page.getByText('Đã chọn: Chỗ bạn ở')).toBeVisible();
+  await page.getByRole('button', { name: 'Đặt pin trên bản đồ' }).click();
+  await expect(page.getByRole('button', { name: 'Đặt ở giữa bản đồ' })).toBeVisible();
+  await noHorizontalScroll(page);
+  await page.getByRole('button', { name: 'Đóng bản đồ' }).click();
+  await page.locator('input[type="time"]').nth(1).fill('07:30');
   await page.getByRole('button', { name: 'Tạo lịch trình' }).click();
 
-  await expect(page).toHaveURL(/lich-trinh\?v=1&from=/);
+  await expect(page).toHaveURL(/lich-trinh\?v=3&from=/);
   await expect(page.locator('[data-map-state="ready"]')).toBeVisible();
   await noHorizontalScroll(page);
   await expect(page).toHaveURL(/plan=/);
-  await expect(page).toHaveURL(/out=out-1030&back=back-1600&stay=cang-ly-son/);
+  await expect(page).toHaveURL(/out=out-1030&back=back-1600&at=15\.3755/);
+  await expect(page.getByText(/về Chỗ bạn ở cất đồ/)).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Điểm xuất phát: Chỗ bạn ở' })).toBeVisible();
+  await page
+    .getByRole('button', { name: /^(CN|T\d) \d\d\/\d\d/ })
+    .nth(1)
+    .click();
+  await expect(page.getByText('Xuất phát từ Chỗ bạn ở lúc 07:30')).toBeVisible();
+  await page
+    .getByRole('button', { name: /^(CN|T\d) \d\d\/\d\d/ })
+    .first()
+    .click();
   const pin = page.getByRole('button', { name: /^1\. / });
   const name = (await pin.getAttribute('aria-label'))!.slice(3);
   await pin.click();
@@ -221,8 +244,12 @@ test('bấm Đổi thì form giữ lựa chọn đã tạo lịch', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: 'Biển, lặn ngắm' }).click();
   await choose(page, 'Tàu ra đảo', '10:30 (mẫu)');
+  await page.getByLabel('Điểm xuất phát (nơi bạn ở)').fill('15.3755, 109.11');
+  await page.getByLabel('Điểm xuất phát (nơi bạn ở)').press('Enter');
+  await expect(page.getByText('Đã chọn:')).toBeVisible();
   await page.getByRole('button', { name: 'Tạo lịch trình' }).click();
   await page.getByRole('link', { name: 'Đổi', exact: true }).click();
+  await expect(page.getByText('Đã chọn: Chỗ bạn ở (15.3755, 109.11)')).toBeVisible();
 
   await expect(page.getByRole('button', { name: 'Biển, lặn ngắm' })).toHaveAttribute(
     'aria-pressed',

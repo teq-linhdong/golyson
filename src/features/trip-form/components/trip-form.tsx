@@ -14,14 +14,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { DEFAULT_START_NAME, StartPicker } from '@/features/trip-form/components/start-picker';
 import type { FerryRoute, LodgingArea } from '@/lib/data/schema';
-import { addDays, formatDay, fromCalendarDate, toCalendarDate } from '@/lib/date/date';
+import { addDays, dayCount, formatDay, fromCalendarDate, toCalendarDate } from '@/lib/date/date';
 import { MAX_DAYS, paceLabels, themeLabels, tripQuery, type Trip } from '@/lib/trip/params';
+import type { TripStart } from '@/lib/trip/setup';
+import {
+  EARLIEST_LEAVE,
+  LATEST_LEAVE,
+  decodePoint,
+  encodeLeave,
+  encodePoint,
+  isLeaveTime,
+} from '@/lib/trip/start';
 
 type Props = {
   today: string;
   ferries: FerryRoute[];
   areas: LodgingArea[];
+  geocoderUrl: string;
+  mapStyle: string;
   /** Lựa chọn của lịch đã tạo, khi khách bấm "Đổi". */
   initial?: Trip;
 };
@@ -30,7 +42,15 @@ const chip =
   'min-h-11 rounded-full border border-link text-sm aria-pressed:bg-selected aria-pressed:text-selected-ink';
 const field = 'min-h-12 rounded-xl border border-line bg-card px-3 font-normal';
 
-export function TripForm({ today, ferries, areas, initial }: Props) {
+/** Lịch cũ dùng khu lưu trú thì lấy luôn khu đó làm điểm xuất phát. */
+function initialStart(initial: Trip | undefined, areas: LodgingArea[]): TripStart | null {
+  const point = initial?.at ? decodePoint(initial.at) : null;
+  if (point) return { name: initial?.atn || DEFAULT_START_NAME, ...point };
+  const area = areas.find((item) => item.id === initial?.stay);
+  return area ? { name: area.name, lat: area.lat, lng: area.lng } : null;
+}
+
+export function TripForm({ today, ferries, areas, geocoderUrl, mapStyle, initial }: Props) {
   const router = useRouter();
   // Lịch cũ có ngày đã qua thì chọn lại ngày, các lựa chọn khác vẫn giữ.
   const dates = initial && initial.from >= today ? initial : undefined;
@@ -39,6 +59,15 @@ export function TripForm({ today, ferries, areas, initial }: Props) {
   const [open, setOpen] = useState<'from' | 'to' | null>(null);
   const [themes, setThemes] = useState<Trip['themes']>(initial?.themes ?? []);
   const [pace, setPace] = useState<Trip['pace']>(initial?.pace ?? 'vua');
+  const [start, setStart] = useState(() => initialStart(initial, areas));
+  const [startError, setStartError] = useState('');
+  const [leaveError, setLeaveError] = useState('');
+  // Giữ theo ngày, để đổi khoảng ngày không làm giờ đã nhập chạy sang ngày khác.
+  const [leaves, setLeaves] = useState<Record<string, string>>(() => {
+    const times = dates?.leave?.split(',') ?? [];
+    return Object.fromEntries(times.map((time, i) => [addDays(dates!.from, i), time]));
+  });
+  const days = Array.from({ length: dayCount(from, to) }, (_, i) => addDays(from, i));
 
   const lastDay = (start: string) => addDays(start, MAX_DAYS - 1);
 
@@ -59,6 +88,16 @@ export function TripForm({ today, ferries, areas, initial }: Props) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    if (!start) {
+      setStartError('Hãy chọn điểm xuất phát: bấm Tìm rồi chọn vị trí, hoặc đặt pin.');
+      document.getElementById('start')?.focus();
+      return;
+    }
+    const times = days.map((day) => leaves[day] ?? '');
+    if (times.some((time) => time && !isLeaveTime(time))) {
+      setLeaveError(`Giờ xuất phát phải từ ${EARLIEST_LEAVE} đến ${LATEST_LEAVE}.`);
+      return;
+    }
     const query = tripQuery({
       from,
       to,
@@ -66,13 +105,19 @@ export function TripForm({ today, ferries, areas, initial }: Props) {
       pace,
       out: String(data.get('out') ?? ''),
       back: String(data.get('back') ?? ''),
-      stay: String(data.get('stay') ?? ''),
+      at: encodePoint(start),
+      atn: start.name,
+      leave: encodeLeave(times),
     });
     router.push(`/lich-trinh?${query}`);
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4 rounded-3xl bg-card p-5 md:p-7">
+    <form
+      noValidate
+      onSubmit={submit}
+      className="flex flex-col gap-4 rounded-3xl bg-card p-5 md:p-7"
+    >
       <div className="grid grid-cols-2 gap-3">
         {(['from', 'to'] as const).map((key) => (
           <button
@@ -162,12 +207,41 @@ export function TripForm({ today, ferries, areas, initial }: Props) {
           );
         })}
       </div>
-      <Choice
-        name="stay"
-        label="Bạn ở khu nào?"
-        defaultValue={(areas.find((area) => area.id === initial?.stay) ?? areas[0])?.id}
-        options={areas.map((area) => ({ value: area.id, label: area.name }))}
+      <StartPicker
+        value={start}
+        geocoderUrl={geocoderUrl}
+        mapStyle={mapStyle}
+        error={startError}
+        onChange={(value) => {
+          setStart(value);
+          setStartError('');
+        }}
       />
+      <Group title="Giờ xuất phát (không bắt buộc)">
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+          {days.map((day) => (
+            <label key={day} className="flex flex-col gap-1 text-xs text-muted">
+              {formatDay(day)}
+              <input
+                type="time"
+                min={EARLIEST_LEAVE}
+                max={LATEST_LEAVE}
+                value={leaves[day] ?? ''}
+                onChange={(event) => {
+                  setLeaves({ ...leaves, [day]: event.target.value });
+                  setLeaveError('');
+                }}
+                className={`${field} text-base text-header-ink`}
+              />
+            </label>
+          ))}
+        </div>
+        {leaveError && (
+          <p role="alert" className="text-sm font-semibold text-warning">
+            {leaveError}
+          </p>
+        )}
+      </Group>
       <button type="submit" className="min-h-13 rounded-2xl bg-primary font-bold text-primary-ink">
         Tạo lịch trình
       </button>

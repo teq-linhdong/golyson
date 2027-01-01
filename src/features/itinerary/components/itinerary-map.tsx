@@ -21,6 +21,8 @@ const ACCENT = '#c2410c';
 
 type Props = {
   stops: MapStop[];
+  /** Nơi khách ở, khi khách tự chọn. */
+  start?: MapPoint & { name: string };
   /** Địa điểm khách tự thêm có vị trí. */
   custom: (MapPoint & { key: string; name: string })[];
   /** Đang chờ khách đặt pin; `picked` là vị trí đang chọn. */
@@ -38,6 +40,7 @@ type Props = {
 export function ItineraryMap(props: Props) {
   const { stops, custom, path, routes, isPicking, picked, onPick, mapStyle, selectedId, onSelect } =
     props;
+  const { start } = props;
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const map = useRef<MapRef>(null);
 
@@ -46,7 +49,7 @@ export function ItineraryMap(props: Props) {
 
   // Đưa mọi điểm của ngày đang xem vào khung, chừa chỗ cho dòng ghi nguồn và khung chi tiết.
   const fit = useCallback(() => {
-    const [first, ...rest] = [...stops, ...custom];
+    const [first, ...rest] = [...stops, ...custom, ...(start ? [start] : [])];
     if (!first) return;
     const bounds = new LngLatBounds([first.lng, first.lat], [first.lng, first.lat]);
     for (const stop of rest) bounds.extend([stop.lng, stop.lat]);
@@ -61,7 +64,7 @@ export function ItineraryMap(props: Props) {
       maxZoom: 14,
       duration: 0,
     });
-  }, [stops, custom, path, routes, isPanelOpen]);
+  }, [stops, custom, start, path, routes, isPanelOpen]);
 
   useEffect(fit, [fit]);
 
@@ -123,6 +126,18 @@ export function ItineraryMap(props: Props) {
             </button>
           </Marker>
         ))}
+        {start && (
+          <Marker latitude={start.lat} longitude={start.lng}>
+            <span
+              role="img"
+              aria-label={`Điểm xuất phát: ${start.name}`}
+              title={start.name}
+              className="flex size-9 items-center justify-center rounded-full border-2 border-card bg-primary text-lg text-primary-ink shadow-md"
+            >
+              ⌂
+            </span>
+          </Marker>
+        )}
         {custom.map((item) => (
           <Marker key={item.key} latitude={item.lat} longitude={item.lng}>
             <span

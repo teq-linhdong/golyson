@@ -3,6 +3,8 @@ import type { IslandBoats, Pace, PlanContext, Point, RoadDistances } from '@/lib
 
 export const DAY_START = toMinutes('05:00');
 export const DAY_END = toMinutes('19:00');
+/** Ngày có điểm buổi tối được về muộn hơn. */
+const EVENING_END = toMinutes('21:00');
 export const AFTER_ARRIVAL = 30;
 const BEFORE_DEPARTURE = 45;
 
@@ -31,8 +33,10 @@ export function buildContext(input: Input): PlanContext {
     return {
       start: Math.max(DAY_START, ready, input.leaves?.[index] ?? 0),
       end: isLastDay ? Math.min(DAY_END, input.departure - BEFORE_DEPARTURE) : DAY_END,
+      eveningEnd: isLastDay ? undefined : EVENING_END,
       from: isFirstDay && input.dropOff === undefined ? input.port : input.stay,
       to: isLastDay ? input.port : input.stay,
+      isLeaveSet: input.leaves?.[index] !== undefined,
     };
   });
   return { days, pace: input.pace, boats: input.boats, roads: input.roads };

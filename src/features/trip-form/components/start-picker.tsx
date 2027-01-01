@@ -70,7 +70,7 @@ export function StartPicker({ value, geocoderUrl, mapStyle, error, onChange }: P
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor="start" className="text-sm font-semibold">
-        Điểm xuất phát (nơi bạn ở)
+        Điểm xuất phát (nơi bạn lưu trú trên đảo)
       </label>
       <div className="flex gap-2">
         <input

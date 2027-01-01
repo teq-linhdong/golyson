@@ -19,7 +19,7 @@ export function PlaceDetails({ place }: { place: Place }) {
       <h2 className="text-2xl font-bold">{place.name}</h2>
       {place.bestHours && (
         <p className="w-fit rounded-full bg-selected px-3 py-1 text-sm text-selected-ink">
-          Giờ đẹp: {place.bestHours.from}–{place.bestHours.to}
+          Giờ đẹp: {place.bestHours.map((r) => `${r.from}–${r.to}`).join(', ')}
         </p>
       )}
       <p className="leading-relaxed">{place.description}</p>

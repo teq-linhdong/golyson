@@ -1,5 +1,12 @@
-import { HARD_WARNINGS, PACE_LIMIT, allWarnings, scheduleDay } from '@/lib/planner/schedule';
-import type { PlanContext, PlanPlace, Warning } from '@/lib/planner/types';
+import {
+  HARD_WARNINGS,
+  PACE_LIMIT,
+  allWarnings,
+  isEveningOnly,
+  scheduleDay,
+} from '@/lib/planner/schedule';
+import { toMinutes } from '@/lib/planner/time';
+import type { DayWindow, PlanContext, PlanPlace, ScheduledDay, Warning } from '@/lib/planner/types';
 import type { Theme } from '@/lib/data/schema';
 
 /** Mục 10: chủ đề đã chọn và điểm phổ biến mức 5 đứng trước, rồi đến độ phổ biến. */
@@ -18,6 +25,9 @@ function oneBeVisit(list: PlanPlace[]) {
 }
 
 const offGolden = (warnings: Warning[]) => warnings.filter((w) => w === 'off-golden').length;
+
+/** Sai số khi so hai số lệch là số thực. */
+const EPSILON = 1e-9;
 
 type Option = { day: number; list: PlanPlace[]; added: number; size: number };
 
@@ -91,6 +101,23 @@ function* moves(plan: PlanPlace[][]): Generator<PlanPlace[][]> {
 /** Càng lệch số điểm giữa các ngày thì càng lớn. */
 const unevenness = (plan: PlanPlace[][]) => plan.reduce((sum, list) => sum + list.length ** 2, 0);
 
+const NOON = toMinutes('12:00');
+const AFTERNOON = { from: toMinutes('13:00'), to: toMinutes('18:00') };
+
+/** Số điểm buổi sáng lệch bao nhiêu so với phần thời gian buổi sáng của ngày đó. */
+function imbalance(window: DayWindow, list: PlanPlace[], day: ScheduledDay) {
+  const morning = Math.max(0, Math.min(window.end, NOON) - window.start);
+  const afternoon = Math.max(
+    0,
+    Math.min(window.end, AFTERNOON.to) - Math.max(window.start, AFTERNOON.from),
+  );
+  if (morning + afternoon === 0) return 0;
+  const inMorning = day.stops.filter((stop) => stop.start < NOON).length;
+  // Điểm buổi tối không thuộc buổi sáng hay chiều.
+  const daytime = list.filter((place) => !isEveningOnly(place)).length;
+  return (inMorning - (daytime * morning) / (morning + afternoon)) ** 2;
+}
+
 /** Số đo một ngày, và ngày đó có giữ đúng ràng buộc bắt buộc không. */
 function measureDay(list: PlanPlace[], day: number, context: PlanContext) {
   const scheduled = scheduleDay(context.days[day]!, list, context);
@@ -99,7 +126,8 @@ function measureDay(list: PlanPlace[], day: number, context: PlanContext) {
     list.length <= PACE_LIMIT[context.pace] &&
     oneBeVisit(list) &&
     !warnings.some((w) => HARD_WARNINGS.includes(w));
-  return { isValid, travel: scheduled.travel, off: offGolden(warnings) };
+  const skew = imbalance(context.days[day]!, list, scheduled);
+  return { isValid, travel: scheduled.travel, off: offGolden(warnings), skew };
 }
 
 /**
@@ -129,8 +157,9 @@ function balance(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
 }
 
 /**
- * Bớt đi vòng: đổi thứ tự hoặc đổi ngày khi tổng thời gian di chuyển hay số điểm lệch giờ đẹp
- * giảm mà cái còn lại không tăng. Không bỏ hay thêm địa điểm, không làm các ngày lệch nhau hơn.
+ * Đổi thứ tự hoặc đổi ngày để sáng và chiều cân hơn, chấp nhận đi vòng; đã cân như nhau thì để
+ * bớt đi vòng hoặc bớt điểm lệch giờ đẹp. Không bao giờ thêm điểm lệch giờ đẹp, không bỏ hay
+ * thêm địa điểm, không làm các ngày lệch nhau hơn.
  */
 function improve(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
   const measure = (list: PlanPlace[], day: number) => measureDay(list, day, context);
@@ -144,6 +173,7 @@ function improve(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
       if (next.filter((list) => list.some((p) => p.island === 'be')).length > 1) continue;
       let travel = 0;
       let off = 0;
+      let skew = 0;
       const nextScores = [...scores];
       let isValid = true;
       for (let day = 0; day < next.length && isValid; day++) {
@@ -154,9 +184,12 @@ function improve(plan: PlanPlace[][], context: PlanContext): PlanPlace[][] {
         isValid = score.isValid;
         travel += score.travel - scores[day]!.travel;
         off += score.off - scores[day]!.off;
+        skew += score.skew - scores[day]!.skew;
         nextScores[day] = score;
       }
-      if (isValid && travel <= 0 && off <= 0 && travel + off < 0) {
+      const isMoreEven = skew < -EPSILON;
+      const isShorter = skew < EPSILON && travel <= 0 && travel + off < 0;
+      if (isValid && off <= 0 && (isMoreEven || isShorter)) {
         current = next;
         scores = nextScores;
         continue search;

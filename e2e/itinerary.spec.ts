@@ -49,7 +49,9 @@ test('chọn ngày, tạo lịch, thấy pin đánh số và mở được chi t
   await page.route('**/api/mo-link', (route) =>
     route.fulfill({ json: { point: { lat: 15.3755, lng: 109.11 } } }),
   );
-  await page.getByLabel('Điểm xuất phát (nơi bạn ở)').fill('https://maps.app.goo.gl/abc');
+  await page
+    .getByLabel('Điểm xuất phát (nơi bạn lưu trú trên đảo)')
+    .fill('https://maps.app.goo.gl/abc');
   await page.getByRole('button', { name: 'Tìm' }).click();
   await expect(page.getByText('Đã chọn: Chỗ bạn ở')).toBeVisible();
   await page.getByRole('button', { name: 'Đặt pin trên bản đồ' }).click();
@@ -244,8 +246,8 @@ test('bấm Đổi thì form giữ lựa chọn đã tạo lịch', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: 'Biển, lặn ngắm' }).click();
   await choose(page, 'Tàu ra đảo', '10:30 (mẫu)');
-  await page.getByLabel('Điểm xuất phát (nơi bạn ở)').fill('15.3755, 109.11');
-  await page.getByLabel('Điểm xuất phát (nơi bạn ở)').press('Enter');
+  await page.getByLabel('Điểm xuất phát (nơi bạn lưu trú trên đảo)').fill('15.3755, 109.11');
+  await page.getByLabel('Điểm xuất phát (nơi bạn lưu trú trên đảo)').press('Enter');
   await expect(page.getByText('Đã chọn:')).toBeVisible();
   await page.getByRole('button', { name: 'Tạo lịch trình' }).click();
   await page.getByRole('link', { name: 'Đổi', exact: true }).click();

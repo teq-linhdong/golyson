@@ -103,7 +103,7 @@ test('mở lịch thì tô các ngày từ ngày đi đến ngày về', () => {
 });
 
 async function enterStart(text: string) {
-  fireEvent.change(screen.getByLabelText('Điểm xuất phát (nơi bạn ở)'), {
+  fireEvent.change(screen.getByLabelText('Điểm xuất phát (nơi bạn lưu trú trên đảo)'), {
     target: { value: text },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Tìm' }));

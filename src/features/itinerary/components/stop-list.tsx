@@ -20,6 +20,7 @@ export const warningLabels: Record<Warning, string> = {
 };
 
 const waitLabels: Record<WaitReason, string> = {
+  free: 'thời gian tự do',
   golden: 'đợi giờ đẹp',
   lunch: 'nghỉ ăn trưa',
   dinner: 'nghỉ ăn tối',

@@ -15,12 +15,21 @@ export type PlanPlace = Point & {
   themes: Theme[];
   popularity: number;
   openHours: { from: string; to: string }[];
-  bestHours?: { from: string; to: string };
+  bestHours?: { from: string; to: string }[];
   durationMinutes: number;
 };
 
 /** Mọi mốc giờ tính bằng phút từ 0 giờ, theo giờ Việt Nam. */
-export type DayWindow = { start: number; end: number; from: Point; to: Point };
+export type DayWindow = {
+  start: number;
+  end: number;
+  from: Point;
+  to: Point;
+  /** Giờ muộn nhất cho điểm chỉ mở buổi tối; không có thì dùng `end`. */
+  eveningEnd?: number;
+  /** Khách tự chọn giờ rời chỗ ở: điểm đầu đi ngay, không dàn thêm giờ rảnh trước đó. */
+  isLeaveSet?: boolean;
+};
 
 export type IslandBoats = {
   port: Point;
@@ -40,7 +49,7 @@ export type PlanContext = {
 export type Warning = 'closed' | 'late' | 'no-boat' | 'off-golden' | 'over-pace';
 
 /** Vì sao phải chờ trước khi vào một điểm. */
-export type WaitReason = 'golden' | 'lunch' | 'dinner' | 'open';
+export type WaitReason = 'free' | 'golden' | 'lunch' | 'dinner' | 'open';
 
 export type ScheduledStop = {
   id: string;

@@ -19,7 +19,15 @@ const catalogFields = z.strictObject({
   themes: z.array(themeSchema).min(1),
   popularity: z.number().int().min(1).max(5),
   openHours: z.array(timeRange).min(1),
-  bestHours: timeRange.optional(),
+  /** Các khung giờ đẹp trong ngày, xếp từ sớm đến muộn. */
+  bestHours: z
+    .array(timeRange)
+    .min(1)
+    .refine(
+      (ranges) => ranges.every((r, i) => i === 0 || ranges[i - 1]!.to < r.from),
+      'Khung giờ đẹp phải theo thứ tự và không chồng nhau',
+    )
+    .optional(),
   durationMinutes: z.number().int().positive(),
   summary: z.string().min(1),
   description: z.string().min(1),

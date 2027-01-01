@@ -34,7 +34,7 @@ export function PlacePage({ place, nearby, action }: Props) {
           <ul className="flex flex-wrap gap-2 text-sm">
             {place.bestHours && (
               <li className="rounded-full bg-highlight px-3 py-1">
-                Giờ đẹp: {place.bestHours.from}–{place.bestHours.to}
+                Giờ đẹp: {place.bestHours.map((r) => `${r.from}–${r.to}`).join(', ')}
               </li>
             )}
             <li className="rounded-full bg-header px-3 py-1">

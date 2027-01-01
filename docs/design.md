@@ -109,7 +109,7 @@ Schema Zod ở `src/lib/data/schema.ts` là nguồn chung; kiểu TypeScript suy
 
 | File | Nội dung chính |
 |---|---|
-| `places.json` | `id`, `name`, `island` (`lon` \| `be`), `lat`, `lng`, `themes`, `popularity` (1–5), `openHours`, `bestHours`, `durationMinutes`, `summary`, `description`, `services`, `thingsToTry`, `images` (kèm `alt` và nguồn), `verified`, `sources`. Mục chưa biết vị trí thì bỏ trống `lat`, `lng`: vẫn nằm trong file nhưng app chưa hiển thị hay xếp lịch |
+| `places.json` | `id`, `name`, `island` (`lon` \| `be`), `lat`, `lng`, `themes`, `popularity` (1–5), `openHours`, `bestHours` (một hoặc nhiều khung giờ đẹp), `durationMinutes`, `summary`, `description`, `services`, `thingsToTry`, `images` (kèm `alt` và nguồn), `verified`, `sources`. Mục chưa biết vị trí thì bỏ trống `lat`, `lng`: vẫn nằm trong file nhưng app chưa hiển thị hay xếp lịch |
 | `experiences.json` | trải nghiệm must try, liên kết `placeIds` |
 | `ferries.json` | tuyến (Sa Kỳ ↔ Lý Sơn, Đảo Lớn ↔ Đảo Bé), giờ chạy, thời gian chạy, `validFrom`, `validTo`, `updatedAt`, số liên hệ, `verified` |
 | `lodging-areas.json` | toạ độ cảng Lý Sơn và vài khu; khu chỉ còn dùng cho link cũ và làm điểm mốc đường đi |
@@ -198,15 +198,26 @@ Trang `/lich-trinh` đọc một địa điểm từ `places.json`, hiện một
 - Ngày thường: 05:00–19:00, tính cả đi và về chỗ ở. Khách chọn giờ xuất phát thì ngày đó bắt đầu từ giờ ấy.
 - Ngày đến (quyết định ngày 2027-01-02): từ cảng về chỗ ở cất đồ rồi mới tham quan. Giờ xuất phát sớm hơn lúc về tới nơi thì tính từ lúc về tới nơi và báo.
 - Ngày đến: rời cảng sau giờ tàu cập đảo 30 phút. Ngày về: phải có mặt ở cảng trước giờ tàu 45 phút. Đi về trong ngày thì áp cả hai.
+- Điểm chỉ mở buổi tối như Chợ đêm (quyết định ngày 2027-01-02): xếp từ 18:00, ngày đó được kết thúc lúc 21:00 _(tự chọn)_, trừ ngày về. Điểm ban ngày vẫn phải xong trước 19:00.
+  - Hiện dữ liệu chỉ có một điểm buổi tối là Chợ đêm Lý Sơn. Chủ dự án sẽ bổ sung thêm điểm ban đêm (ghi nhận ngày 2027-01-02). Điểm mới được tính là buổi tối khi `openHours` bắt đầu từ 18:00 trở đi; nên ghi thêm `bestHours`. Khi có nhiều điểm buổi tối cần xem lại giờ kết thúc 21:00 và việc chúng dùng chung giới hạn số điểm của nhịp đi.
 - Ăn trưa 11:30–13:00 và ăn tối 18:00–19:00 không xếp tham quan, trừ địa điểm có giờ đẹp rơi vào khung đó.
 - Nhịp đi: thong thả tối đa 4, vừa 6, kín lịch 8 địa điểm mỗi ngày.
 - Số ngày: 1–7, không chọn ngày đã qua.
 
-**Giải thích khoảng chờ:** phải chờ từ 30 phút trở lên trước một điểm thì danh sách ghi lý do (đợi giờ đẹp, nghỉ ăn trưa, nghỉ ăn tối, đợi mở cửa) _(tự chọn)_. Chờ tàu thì đã có dòng ghi chuyến và giờ.
+**Nhiều khung giờ đẹp** (quyết định ngày 2027-01-02): một địa điểm có thể có hơn một khung, ví dụ cả bình minh và hoàng hôn. Vào đúng khung nào cũng được tính là đúng giờ đẹp; khi xếp lịch thì đợi khung sớm nhất còn kịp. Khung giờ dùng chung cả năm, chưa đổi theo mùa _(tự chọn)_.
+
+**Không có giờ đẹp** (xác nhận ngày 2027-01-02): địa điểm không ghi giờ đẹp thì tham quan lúc nào cũng được, miễn trong giờ mở cửa và khung giờ của ngày.
+
+**Dàn trải trong ngày** (quyết định ngày 2027-01-02): lịch không dồn hết vào một buổi.
+- Thời gian rảnh được giãn đều trước các điểm không có giờ đẹp, giữa những mốc cố định là điểm có giờ đẹp, chuyến tàu và 18:00 _(tự chọn)_. Khách đã chọn giờ xuất phát thì điểm đầu đi ngay.
+- Áp dụng cả cho lịch khách tự sửa và link cũ: giữ địa điểm và thứ tự, giờ có thể khác.
+- Khi xếp lịch, số điểm buổi sáng và buổi chiều của mỗi ngày theo tỉ lệ thời gian của từng buổi, chấp nhận đi vòng hơn nhưng không làm thêm điểm lệch giờ đẹp.
+
+**Giải thích khoảng chờ:** phải chờ từ 30 phút trở lên trước một điểm thì danh sách ghi lý do (thời gian tự do, đợi giờ đẹp, nghỉ ăn trưa, nghỉ ăn tối, đợi mở cửa) _(tự chọn)_. Chờ tàu thì đã có dòng ghi chuyến và giờ.
 
 **Ràng buộc bắt buộc:** đúng giờ tàu, trong giờ mở cửa, không trùng thời gian, mỗi địa điểm một lần, địa điểm Đảo Bé gom vào một buổi có đủ chuyến đi và về.
 
-**Thứ tự ưu tiên khi chọn:** mức phổ biến, đúng khung giờ đẹp, ít đi vòng, số địa điểm.
+**Thứ tự ưu tiên khi chọn:** mức phổ biến, đúng khung giờ đẹp, cân sáng và chiều, ít đi vòng, số địa điểm.
 
 **Chủ đề:** ưu tiên địa điểm thuộc chủ đề đã chọn; địa điểm phổ biến mức 5 luôn được xét _(tự chọn)_. Không chọn chủ đề nghĩa là tất cả.
 

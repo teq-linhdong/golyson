@@ -6,7 +6,6 @@
 import {
   BoxGeometry,
   type BufferGeometry,
-  CircleGeometry,
   ExtrudeGeometry,
   Group,
   IcosahedronGeometry,
@@ -174,24 +173,8 @@ export function createLySonIsland(mesh: AddMesh, material: (color: keyof SceneCo
     'forest',
     trees.filter((_, index) => index % 3 !== 0),
   );
-  // Cổng Tò Vò và sóng vỗ rìa rạn.
+  // Cổng Tò Vò.
   island.add(createToVoArch(mesh));
-  const surf = new CircleGeometry(1, 8).rotateX(-Math.PI / 2);
-  many(
-    surf,
-    'foam',
-    Array.from({ length: 36 }, (_, index) => {
-      const angle = (index / 36) * Math.PI * 1.5 + Math.PI * 0.75;
-      return at(
-        31 + Math.cos(angle) * 55,
-        0.3,
-        -23 + Math.sin(angle) * 25,
-        0.5 + noise(index, 2),
-        1,
-        0.2,
-      );
-    }),
-  );
 
   function dispose() {
     instanced.forEach((item) => item.dispose());

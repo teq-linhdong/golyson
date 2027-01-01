@@ -13,6 +13,7 @@
 - [x] 3.7 Đổi vài tàu sang mẫu tàu xa bờ cỡ lớn
 - [x] 3.8 Cờ trên tàu cá đang neo lay chậm, nhẹ
 - [x] 3.9 Vài tàu cá ngoài khơi chạy chậm, cờ phấp phới, có vệt nước
+- [x] 3.10 Bỏ các vệt trắng trên biển quanh Đảo Lớn
 
 - Đường tàu là một đường cong từ Sa Kỳ tới Bến Đình, vẽ nét đứt trên mặt biển.
 - Tàu cá ngoài khơi, có cờ Việt Nam.
@@ -22,6 +23,7 @@
 
 ## Quá trình dựng
 
+- 3.10: bỏ 36 đốm trắng dẹt quanh Đảo Lớn (dựng làm sóng vỗ rìa rạn) theo yêu cầu của chủ dự án. Bọt ở mép cát (`surf.ts`) giữ nguyên.
 - 3.9: ba tàu cá ngoài khơi chuyển từ đứng yên sang chạy vòng bầu dục, 0,8 đơn vị mỗi giây (`moving-boats.ts`, mặt bằng ở `moving-boats-layout.ts`). Cờ bay nhanh và rộng hơn tàu neo, sau đuôi có vệt nước. Đường chạy là ước lượng; test giữ cho nó không lên đảo, không cắt đường tàu khách và không đâm tàu neo.
 - 3.8: cờ của mọi tàu cá gộp vào một khối và uốn bằng shader (`fishing-flags.ts`), để thêm chuyển động mà không tăng số lần vẽ. Kiểu bay mạnh cho tàu đang chạy thêm ở 3.9.
 

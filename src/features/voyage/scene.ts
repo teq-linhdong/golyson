@@ -131,6 +131,11 @@ const OVERVIEW_DIRECTION = new Vector3(0.09, 1.37, 1);
 const OVERVIEW_FILL = 0.86;
 /** Cỡ vệt bọt của ca nô. */
 const CANO_WAKE = 0.45;
+/** Độ ngóc mũi (radian) khi chạy hết tốc. Ca nô nhẹ, lướt nên đuôi chìm, mũi cất cao hơn hẳn tàu. */
+const SHIP_TRIM = 0.05;
+const CANO_TRIM = 0.14;
+/** Ca nô lướt thì cả thân nhích lên, để đuôi không chìm hẳn dưới sóng. */
+const CANO_LIFT = 0.04;
 const UP = new Vector3(0, 1, 0);
 
 function waveHeight(x: number, z: number, time: number) {
@@ -331,14 +336,17 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     curve: CatmullRomCurve3,
     { distance, speed }: { distance: number; speed: number },
     time: number,
+    trim = SHIP_TRIM,
+    lift = 0,
   ) {
     curve.getPointAt(distance, position);
     curve.getTangentAt(distance, tangent);
-    vessel.position.set(position.x, waveHeight(position.x, position.z, time) * 0.7, position.z);
+    const y = waveHeight(position.x, position.z, time) * 0.7 + speed * lift;
+    vessel.position.set(position.x, y, position.z);
     vessel.rotation.set(
       Math.sin(time * 1.6) * 0.035,
       Math.atan2(-tangent.z, tangent.x),
-      Math.sin(time * 1.1) * 0.02 + speed * 0.05,
+      Math.sin(time * 1.1) * 0.02 + speed * trim,
       'YXZ',
     );
   }
@@ -456,7 +464,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     seaPositions.needsUpdate = true;
 
     const canoCourse = canoCourses[crossing?.leg ?? 'out'];
-    sail(cano, canoCourse, crossing ?? { distance: 0, speed: 0 }, time);
+    sail(cano, canoCourse, crossing ?? { distance: 0, speed: 0 }, time, CANO_TRIM, CANO_LIFT);
     sail(boat, route, voyage, time);
     drawWake(canoCourse, crossing ?? { distance: 0, speed: 0 }, CANO_LENGTH / 2, time, CANO_WAKE);
     shipWake.update(route, voyage, time, waveHeight);
@@ -504,7 +512,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     camera.position.lerp(overviewCamera, overview);
     if (crossing) {
       // Đưa `position` và `tangent` về ca nô rồi quay theo nó.
-      sail(cano, canoCourse, crossing, time);
+      sail(cano, canoCourse, crossing, time, CANO_TRIM, CANO_LIFT);
       followCano(crossing, narrow);
     }
     camera.lookAt(target);

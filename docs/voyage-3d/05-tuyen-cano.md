@@ -9,6 +9,7 @@
 - [x] 5.3 Vẽ tuyến đường biển sang Đảo Bé
 - [x] 5.4 Cho cano chạy, chỉnh kịch bản và máy quay
 - [x] 5.5 Kiểm tra và xem thử trên máy tính, điện thoại
+- [x] 5.6 Dựng lại mô hình cano theo ảnh mới: ca-bin kín
 
 ## Đầu vào
 
@@ -16,7 +17,7 @@
 |---|---|---|
 | Vị trí | Đậu cạnh đầu tây bến Bến Đình; cập mép nam sàn cầu tàu ở Đảo Bé (6.11) | Chủ dự án chọn cảng; chỗ đậu cụ thể là ước lượng |
 | Độ lớn | Dài 1,7 đơn vị, chọn theo cầu bến ở Đảo Bé | Ước lượng, không có số đo |
-| Ảnh thực tế | 5 ảnh cano và tàu đi Đảo Bé | Chủ dự án, không đưa vào repo |
+| Ảnh thực tế | 5 ảnh cano và tàu đi Đảo Bé; 6 ảnh cano ca-bin kín (5.6) | Chủ dự án, không đưa vào repo |
 | Thông tin | Đi Đảo Bé khoảng 15 phút | `data/ferries.json`, chưa kiểm chứng |
 
 ## Đã quyết định
@@ -25,7 +26,7 @@
 - Khách bấm nút nổi trên cano thì chuyến tàu dừng (tàu cao tốc đậu ở Bến Đình), máy quay bám theo cano.
 - Cano cập Đảo Bé thì đậu lại; "Xem từ đầu" quay về chuyến tàu.
 - Lúc cano không nằm trong khung hình, nút nằm ở góc trên bên phải.
-- Dựng kiểu cano trần có mui trên khung; không dùng tên doanh nghiệp trong ảnh.
+- Dựng kiểu cano ca-bin kín: thân trắng đáy xanh, mũi có lan can, bè cứu sinh và phao trên mui (từ 5.6, thay kiểu cano trần có mui trên khung); không dùng tên doanh nghiệp trong ảnh.
 
 ## Quá trình dựng
 
@@ -34,6 +35,8 @@
 - Đường đi vòng qua mũi tây Đảo Lớn là ước lượng; `cano-layout.test.ts` giữ cho nó không cắt qua đất liền.
 - Chỗ đậu lùi vào trong so với đường tàu cao tốc, để tàu cập bến không chạy xuyên qua cano.
 - Trước đây nút hiện suốt chuyến và phải lùi ra góc để khỏi che nhãn; từ khi chỉ hiện lúc đã cập cảng thì không cần nữa.
+
+- 5.6: chủ dự án gửi ảnh mới nên thay kiểu cano trần bằng ca-bin kín. Giữ nguyên chiều dài 1,7, đường đi và kịch bản; bỏ khách ngồi vì không thấy qua kính. Hình dáng và kích thước các chi tiết là ước lượng theo ảnh.
 
 ## Đi tiếp từ Đảo Bé
 

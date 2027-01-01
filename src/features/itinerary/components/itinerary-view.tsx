@@ -234,26 +234,36 @@ export function ItineraryView(props: Props) {
           onSelect={(id) => !isPicking && setSelectedId(id)}
         />
         {selectedId && (
-          <section
-            aria-label="Chi tiết địa điểm"
-            onKeyDown={(event) => event.key === 'Escape' && setSelectedId(null)}
-            className="fixed inset-x-0 bottom-0 z-10 max-h-[70dvh] overflow-y-auto rounded-t-3xl bg-card p-4 shadow-2xl md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-10 md:max-h-none md:w-80 md:rounded-2xl"
-          >
-            <div className="mb-2 flex justify-between gap-3">
-              <Link href={`/dia-diem/${selectedId}`} className="py-2 text-link underline">
-                Xem đầy đủ
-              </Link>
-              <button
-                type="button"
-                autoFocus
-                onClick={() => setSelectedId(null)}
-                className="min-h-11 px-2 text-link"
-              >
-                Đóng
-              </button>
-            </div>
-            {details[selectedId]}
-          </section>
+          <>
+            {/* Điện thoại: khung chi tiết là modal, phủ mờ phần dưới; bấm ra ngoài thì đóng. */}
+            <div
+              data-testid="details-overlay"
+              aria-hidden
+              onClick={() => setSelectedId(null)}
+              className="fixed inset-0 z-50 bg-black/50 md:hidden"
+            />
+            <section
+              data-bottom-sheet
+              aria-label="Chi tiết địa điểm"
+              onKeyDown={(event) => event.key === 'Escape' && setSelectedId(null)}
+              className="fixed inset-x-0 bottom-0 z-50 max-h-[70dvh] overflow-y-auto overscroll-contain rounded-t-3xl bg-card p-4 shadow-2xl md:absolute md:inset-x-auto md:z-10 md:top-3 md:right-3 md:bottom-10 md:max-h-none md:w-80 md:rounded-2xl"
+            >
+              <div className="mb-2 flex justify-between gap-3">
+                <Link href={`/dia-diem/${selectedId}`} className="py-2 text-link underline">
+                  Xem đầy đủ
+                </Link>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => setSelectedId(null)}
+                  className="min-h-11 px-2 text-link"
+                >
+                  Đóng
+                </button>
+              </div>
+              {details[selectedId]}
+            </section>
+          </>
         )}
       </div>
       <div className="flex flex-col gap-3 p-4 md:h-[calc(100dvh-4rem)] md:w-[26rem] md:overflow-y-auto">

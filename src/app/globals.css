@@ -64,3 +64,11 @@ body {
   background: var(--color-page);
   color: var(--color-ink);
 }
+
+/* Điện thoại: đang mở khung trượt từ dưới lên thì khoá cuộn trang. */
+@media (width < 48rem) {
+  html:has([data-bottom-sheet]),
+  html:has([data-bottom-sheet]) body {
+    overflow: hidden;
+  }
+}

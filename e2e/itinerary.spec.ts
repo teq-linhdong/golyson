@@ -68,6 +68,30 @@ test('chọn ngày, tạo lịch, thấy pin đánh số và mở được chi t
 const link = '/lich-trinh?v=1&from=2027-01-10&to=2027-01-11&plan=chua-hang,hang-cau;chua-duc';
 const pins = (page: Page) => page.locator('button[aria-label*=". "]');
 
+test('điện thoại: mở chi tiết thì phủ mờ và khoá cuộn trang', async ({ page }, testInfo) => {
+  await page.goto(link);
+  await expect(page.locator('[data-map-state="ready"]')).toBeVisible();
+  const overlay = page.getByTestId('details-overlay');
+  const overflow = () => page.evaluate(() => getComputedStyle(document.body).overflowY);
+
+  await page.getByRole('button', { name: /^1\. / }).click();
+  await expect(details(page)).toBeVisible();
+
+  if (testInfo.project.name !== 'mobile') {
+    await expect(overlay).toBeHidden();
+    expect(await overflow()).not.toBe('hidden');
+    return;
+  }
+
+  await expect(overlay).toBeVisible();
+  expect(await overflow()).toBe('hidden');
+  // Chạm vào phần phủ mờ (phía trên khung) thì đóng và cuộn lại được.
+  await overlay.click({ position: { x: 20, y: 20 } });
+  await expect(details(page)).toBeHidden();
+  await expect(overlay).toBeHidden();
+  expect(await overflow()).not.toBe('hidden');
+});
+
 test('sửa lịch, link giữ nguyên sau khi tải lại, xếp lại phải xác nhận', async ({ page }) => {
   await page.goto(link);
   await page.getByRole('button', { name: 'Sửa lịch' }).click();

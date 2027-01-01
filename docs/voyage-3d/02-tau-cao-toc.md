@@ -9,11 +9,12 @@
 - [x] 2.3 Thêm cờ Việt Nam
 - [x] 2.4 Cho tàu chạy theo kịch bản, có bọt sóng phía đuôi
 - [x] 2.5 Thêm thanh chắn ngang ở cuối đuôi tàu
+- [x] 2.6 Thêm sóng nước tung bọt trắng khi tàu chạy từ Sa Kỳ ra Lý Sơn
 
 - Kiểu dáng mô phỏng tàu cao tốc tuyến Sa Kỳ – Lý Sơn theo ảnh tham khảo.
 - Tên trên thân là "Go Lý Sơn", không dùng tên hãng tàu thật.
 - Cờ Việt Nam trên tàu.
-- Vệt bọt sóng phía sau đuôi theo tốc độ; vị trí và tốc độ lấy từ `timeline.ts`.
+- Nước tung bọt ở hai mạn, cuộn sau đuôi và kéo thành dải dài phía sau, đậm nhạt theo tốc độ; vị trí và tốc độ lấy từ `timeline.ts`.
 
 ## Quá trình dựng
 
@@ -26,6 +27,17 @@
 | 3 | Đổi tên trên thân thành "GO LÝ SƠN", phóng chữ to gấp rưỡi vì tên ngắn hơn. |
 | 4 | Cờ và sao dùng chung `flag.ts` với các tàu khác. |
 | 5 | Thêm thanh chắn ngang cuối đuôi, nối hai lan can boong sau. |
+| 6 | Thay các đốm bọt bằng sóng mũi, bọt dọc mạn, nước cuộn sau đuôi và dải bọt hình chữ V. |
+| 7 | Theo góp ý bọt chưa thật: bỏ các khối tròn đặc; thêm mảng nước trắng ôm mạn, bụi và giọt nước mép mềm, ảnh bọt loang lổ trên mặt biển. Hạ ngọn nước để không che dòng chữ trên thân. |
+
+**Đầu vào cho bọt nước (2.6)**
+
+| Đầu vào | Giá trị | Nguồn |
+|---|---|---|
+| Vị trí | Hai mạn, đuôi và đoạn đường tàu vừa đi qua | Code đã có |
+| Độ lớn | Bọt mạn cao khoảng nửa mạn khô, dải bọt dài khoảng 3 lần thân tàu, bắt đầu từ gần mũi; **ước lượng** | Đọc từ ảnh |
+| Ảnh tham khảo | 4 ảnh tàu Super Biển Đông đang chạy, không đưa vào repo | Chủ dự án |
+| Thông tin | Bọt trắng tung mạnh từ phía mũi, dọc mạn và kéo dài sau đuôi; tàu đứng yên thì không có | Chủ dự án, đọc từ ảnh |
 
 **Cách dựng**
 
@@ -34,6 +46,7 @@
 - Buồng lái và tấm chắn đuôi là hình chiếu cạnh được đùn ra theo bề dày.
 - Tên tàu dán ở hai mạn; mạn trái xoay 180° để chữ không ngược.
 - Sau khi dựng, các khối cùng màu được gộp lại (`mergeStatic`).
+- Bọt nước (`ship-wake.ts`, mặt bằng ở `ship-wake-layout.ts`): hai dải lưới ôm mạn và năm lớp hạt `Points` gắn vào tàu; dải bọt trên biển tính lại mỗi khung hình theo đường tàu và độ cao sóng, ảnh bọt neo theo quãng đường nên đứng yên trên mặt nước. Ảnh bọt sinh bằng code (`foam-texture.ts`), không dùng ảnh ngoài. Ca nô vẫn dùng các đốm bọt cũ.
 
 **Vướng mắc và cách xử lý**
 

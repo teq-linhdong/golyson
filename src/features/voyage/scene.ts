@@ -26,7 +26,7 @@ import {
 
 import { beachPoints } from './beach-layout';
 import { createBenDinhPort } from './ben-dinh-port';
-import { createBoat, STERN } from './boat';
+import { createBoat } from './boat';
 import { ferryRoute, ISLAND_X } from './ferry-route';
 import { createCano } from './cano';
 import { CANO_LENGTH, canoRoutes } from './cano-layout';
@@ -42,6 +42,7 @@ import { overviewPoints } from './overview-points';
 import { createClouds, createFishingBoats, createSky } from './seascape';
 import { createSunShadow } from './sun-shadow';
 import { SHIP_SCALE } from './ship-scale';
+import { createShipWake } from './ship-wake';
 import { createSurf } from './surf';
 import type { Crossing, Voyage } from './timeline';
 import { standUpright } from './upright';
@@ -128,7 +129,7 @@ const WAKE_COUNT = 40;
 /** Hướng nhìn xuống khi bay lên cao, và phần khung hình dành cho cảnh (chừa chỗ cho nhãn). */
 const OVERVIEW_DIRECTION = new Vector3(0.09, 1.37, 1);
 const OVERVIEW_FILL = 0.86;
-/** Vệt bọt của ca nô hẹp và ngắn hơn của tàu cao tốc. */
+/** Cỡ vệt bọt của ca nô. */
 const CANO_WAKE = 0.45;
 const UP = new Vector3(0, 1, 0);
 
@@ -238,12 +239,16 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   boat.scale.setScalar(SHIP_SCALE);
   scene.add(boat);
   mergeStatic(boat);
+  // Thêm sau khi gộp khối vì bọt nước chuyển động liên tục.
+  const shipWake = createShipWake(colors.foam, SHIP_SCALE);
+  boat.add(shipWake.spray);
+  scene.add(shipWake.trail);
 
   const cano = createCano(mesh);
   scene.add(cano);
   mergeStatic(cano);
 
-  // Vệt bọt sau đuôi tàu: các đốm ở những vị trí tàu vừa đi qua.
+  // Vệt bọt sau đuôi ca nô: các đốm ở những vị trí tàu vừa đi qua.
   const foam = new CircleGeometry(0.5, 8).rotateX(-Math.PI / 2);
   const wake = Array.from({ length: WAKE_COUNT }, (_, index) => {
     const dot = new Mesh(
@@ -343,7 +348,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     { distance, speed }: { distance: number; speed: number },
     sternOffset: number,
     time: number,
-    size = 1,
+    size: number,
   ) {
     const trail = (7 * size) / curve.getLength();
     const stern = sternOffset / curve.getLength();
@@ -453,8 +458,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     const canoCourse = canoCourses[crossing?.leg ?? 'out'];
     sail(cano, canoCourse, crossing ?? { distance: 0, speed: 0 }, time);
     sail(boat, route, voyage, time);
-    if (crossing) drawWake(canoCourse, crossing, CANO_LENGTH / 2, time, CANO_WAKE);
-    else drawWake(route, voyage, STERN * SHIP_SCALE, time, SHIP_SCALE);
+    drawWake(canoCourse, crossing ?? { distance: 0, speed: 0 }, CANO_LENGTH / 2, time, CANO_WAKE);
+    shipWake.update(route, voyage, time, waveHeight);
 
     clouds.position.x = Math.sin(time * 0.05) * 6;
     surf.update(time);
@@ -533,6 +538,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     });
     materials.forEach((item) => item.dispose());
     for (const dot of wake) dot.material.dispose();
+    shipWake.dispose();
     course.material.dispose();
     disposeBoat();
     disposePort();

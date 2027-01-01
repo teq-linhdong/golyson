@@ -27,9 +27,6 @@ import { textTexture } from './text-texture';
 const NAME = 'GO LÝ SƠN';
 const SOVEREIGNTY = 'Hoàng Sa, Trường Sa, Việt Nam';
 
-/** Khoảng cách từ tâm tàu đến đuôi, để vệt bọt bắt đầu đúng chỗ. */
-export const STERN = 3.6;
-
 const KEEL_Y = -0.2;
 
 // Các mặt cắt dọc thân, từ đuôi đến mũi. Mũi vát: mép boong vươn xa hơn đáy.

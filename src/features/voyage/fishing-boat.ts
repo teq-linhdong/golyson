@@ -16,7 +16,7 @@ import {
   Vector3,
 } from 'three';
 
-import { addFlag } from './flag';
+import { markFlag } from './fishing-flags';
 import type { AddMesh, SceneColors } from './scene';
 
 type Color = keyof SceneColors;
@@ -255,11 +255,11 @@ export function addLargeFishingBoat(
     addPole(mesh, boat, 'concrete', 0.012, [at, 1.4, depth], [at, top, depth]);
   }
   addPole(mesh, boat, 'wood', 0.02, [1.25, 2.9, 0], [1.25, 3.3, 0]);
-  addFlag(mesh, boat, 0.55, 0.97, 3.1, 0);
+  markFlag(boat, 0.55, 0.97, 3.1, 0);
   addPole(mesh, boat, 'wood', 0.015, [1.02, 1.05, 0.26], [1.02, 1.85, 0.26]);
-  addFlag(mesh, boat, 0.42, 0.8, 1.7, 0.26);
+  markFlag(boat, 0.42, 0.8, 1.7, 0.26);
   addPole(mesh, boat, 'wood', 0.018, [-1.8, 1.4, 0], [-1.8, 2.3, 0]);
-  addFlag(mesh, boat, 0.48, -2.05, 2.1, 0);
+  markFlag(boat, 0.48, -2.05, 2.1, 0);
 
   parent.add(boat);
 }
@@ -340,8 +340,8 @@ export function addFishingBoat(
     addPole(mesh, boat, 'wood', 0.015, [at, 1.2, depth], [at - 0.05, top, depth]);
   }
   addPole(mesh, boat, 'wood', 0.02, [1.08, 2.3, 0], [1.08, 2.75, 0]);
-  addFlag(mesh, boat, 0.55, 0.8, 2.56, 0);
-  addFlag(mesh, boat, 0.48, -1.85, 1.95, -0.2);
+  markFlag(boat, 0.55, 0.8, 2.56, 0);
+  markFlag(boat, 0.48, -1.85, 1.95, -0.2);
 
   parent.add(boat);
 }

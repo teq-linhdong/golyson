@@ -38,6 +38,7 @@ import { fitView } from './fit-view';
 import { DAO_BE, daoBeBeach } from './dao-be-layout';
 import { mergeStatic } from './merge-static';
 import { overviewPoints } from './overview-points';
+import { createFishingFlags } from './fishing-flags';
 import { createClouds, createFishingBoats, createSky } from './seascape';
 import { createSunShadow } from './sun-shadow';
 import { SHIP_SCALE } from './ship-scale';
@@ -235,6 +236,9 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   const fishingBoats = createFishingBoats(mesh);
   scene.add(clouds, sky, fishingBoats);
   mergeStatic(fishingBoats);
+  // Sau khi mọi tàu cá đã vào cảnh: neo ở ba bến lẫn ngoài khơi.
+  const fishingFlags = createFishingFlags(scene, colors);
+  scene.add(fishingFlags.flags);
 
   const { boat, waveFlag: waveBoatFlag, dispose: disposeBoat } = createBoat(mesh, colors);
   boat.scale.setScalar(SHIP_SCALE);
@@ -274,7 +278,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
     if (!(object.material instanceof MeshLambertMaterial)) return;
     object.receiveShadow = true;
-    object.castShadow = object !== waves && object !== flatSea;
+    // Cờ tàu cá uốn trong shader nên bóng sẽ không uốn theo: không đổ bóng.
+    object.castShadow = object !== waves && object !== flatSea && object !== fishingFlags.flags;
   });
 
   const labelAnchors = {
@@ -430,6 +435,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     shipWake.update(route, voyage, time, waveHeight);
     waveBoatFlag(time, voyage.speed);
     waveCanoFlag(time, crossing?.speed ?? 0);
+    fishingFlags.wave(time);
 
     clouds.position.x = Math.sin(time * 0.05) * 6;
     surf.update(time);
@@ -512,6 +518,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     course.material.dispose();
     disposeBoat();
     disposeCano();
+    fishingFlags.dispose();
     disposePort();
     disposeIsland();
     disposeDaoBe();

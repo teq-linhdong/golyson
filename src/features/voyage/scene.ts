@@ -3,7 +3,6 @@
 import {
   BufferGeometry,
   CatmullRomCurve3,
-  CircleGeometry,
   Color,
   DirectionalLight,
   Float32BufferAttribute,
@@ -14,7 +13,6 @@ import {
   LineDashedMaterial,
   MathUtils,
   Mesh,
-  MeshBasicMaterial,
   MeshLambertMaterial,
   type Object3D,
   PerspectiveCamera,
@@ -29,7 +27,8 @@ import { createBenDinhPort } from './ben-dinh-port';
 import { createBoat } from './boat';
 import { ferryRoute, ISLAND_X } from './ferry-route';
 import { createCano } from './cano';
-import { CANO_LENGTH, canoRoutes } from './cano-layout';
+import { createCanoWake } from './cano-wake';
+import { canoRoutes } from './cano-layout';
 import { createLySonIsland, shallowness } from './ly-son-island';
 import { createSaKyPort } from './sa-ky-port';
 import { createHarbor } from './harbor';
@@ -125,12 +124,9 @@ const ferryDock = route.getPointAt(1);
 const daoBeCenter = new Vector3(DAO_BE.x + ISLAND_X, 0.5, DAO_BE.z);
 const islandCenter = new Vector3(33 + ISLAND_X, 0.5, -24);
 
-const WAKE_COUNT = 40;
 /** Hướng nhìn xuống khi bay lên cao, và phần khung hình dành cho cảnh (chừa chỗ cho nhãn). */
 const OVERVIEW_DIRECTION = new Vector3(0.09, 1.37, 1);
 const OVERVIEW_FILL = 0.86;
-/** Cỡ vệt bọt của ca nô. */
-const CANO_WAKE = 0.45;
 /** Độ ngóc mũi (radian) khi chạy hết tốc. Ca nô nhẹ, lướt nên đuôi chìm, mũi cất cao hơn hẳn tàu. */
 const SHIP_TRIM = 0.05;
 const CANO_TRIM = 0.14;
@@ -253,17 +249,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   scene.add(cano);
   mergeStatic(cano);
 
-  // Vệt bọt sau đuôi ca nô: các đốm ở những vị trí tàu vừa đi qua.
-  const foam = new CircleGeometry(0.5, 8).rotateX(-Math.PI / 2);
-  const wake = Array.from({ length: WAKE_COUNT }, (_, index) => {
-    const dot = new Mesh(
-      foam,
-      new MeshBasicMaterial({ color: colors.foam, transparent: true, depthWrite: false }),
-    );
-    dot.userData.age = (index + 1) / WAKE_COUNT;
-    scene.add(dot);
-    return dot;
-  });
+  const canoWake = createCanoWake(colors.foam, cano);
+  scene.add(canoWake.around, canoWake.trail);
 
   // Đường hải trình nét đứt.
   const course = new Line(
@@ -349,33 +336,6 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
       Math.sin(time * 1.1) * 0.02 + speed * trim,
       'YXZ',
     );
-  }
-
-  function drawWake(
-    curve: CatmullRomCurve3,
-    { distance, speed }: { distance: number; speed: number },
-    sternOffset: number,
-    time: number,
-    size: number,
-  ) {
-    const trail = (7 * size) / curve.getLength();
-    const stern = sternOffset / curve.getLength();
-    for (const dot of wake) {
-      const age = dot.userData.age as number;
-      const along = distance - age * trail - stern;
-      dot.visible = speed > 0.02 && along > 0;
-      if (!dot.visible) continue;
-      curve.getPointAt(along, dot.position);
-      curve.getTangentAt(along, side).cross(UP);
-      // Hai nhánh bọt toả dần ra hai bên.
-      dot.position.addScaledVector(
-        side,
-        size * (age * 1.6 + 0.2) * (Math.round(age * WAKE_COUNT) % 2 ? 1 : -1),
-      );
-      dot.position.y = waveHeight(dot.position.x, dot.position.z, time) + 0.08;
-      dot.scale.setScalar(size * (0.5 + age));
-      dot.material.opacity = (1 - age) * speed * 0.9;
-    }
   }
 
   /** Trộn máy quay về một góc nhìn đứng yên theo trọng số `weight`. */
@@ -466,7 +426,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     const canoCourse = canoCourses[crossing?.leg ?? 'out'];
     sail(cano, canoCourse, crossing ?? { distance: 0, speed: 0 }, time, CANO_TRIM, CANO_LIFT);
     sail(boat, route, voyage, time);
-    drawWake(canoCourse, crossing ?? { distance: 0, speed: 0 }, CANO_LENGTH / 2, time, CANO_WAKE);
+    canoWake.follow(canoCourse, crossing ?? { distance: 0, speed: 0 }, time, waveHeight, CANO_LIFT);
     shipWake.update(route, voyage, time, waveHeight);
 
     clouds.position.x = Math.sin(time * 0.05) * 6;
@@ -545,8 +505,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
       if (object instanceof Mesh || object instanceof Line) object.geometry.dispose();
     });
     materials.forEach((item) => item.dispose());
-    for (const dot of wake) dot.material.dispose();
     shipWake.dispose();
+    canoWake.dispose();
     course.material.dispose();
     disposeBoat();
     disposePort();

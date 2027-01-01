@@ -11,6 +11,7 @@
 - [x] 5.5 Kiểm tra và xem thử trên máy tính, điện thoại
 - [x] 5.6 Dựng lại mô hình cano theo ảnh mới: ca-bin kín
 - [x] 5.7 Khi chạy thì đuôi cano chìm, mũi cất cao
+- [x] 5.8 Bọt nước trắng xoá tung lên khi cano chạy
 
 ## Đầu vào
 
@@ -40,6 +41,8 @@
 - 5.6: chủ dự án gửi ảnh mới nên thay kiểu cano trần bằng ca-bin kín. Giữ nguyên chiều dài 1,7, đường đi và kịch bản; bỏ khách ngồi vì không thấy qua kính. Hình dáng và kích thước các chi tiết là ước lượng theo ảnh.
 
 - 5.7: theo ảnh cano đang lướt do chủ dự án cung cấp, mũi ngóc lên theo tốc độ (0,14 radian khi chạy hết tốc, tàu cao tốc là 0,05), thân nhích lên một chút để đuôi không chìm hẳn. Rời bến thì ngóc dần, vào bến thì hạ dần. Góc là ước lượng.
+
+- 5.8: thay các đốm tròn sau đuôi bằng bọt nước của tàu cao tốc (2.6), thu nhỏ trong `cano-wake.ts`: nước tung hai mạn, cuộn trắng sau đuôi và dải bọt trên mặt biển. Mảng bọt không ngóc theo cano để phần đuôi không chìm. Độ lớn là ước lượng.
 
 ## Đi tiếp từ Đảo Bé
 

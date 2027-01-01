@@ -53,3 +53,51 @@ describe('đi về trong ngày', () => {
     expect(notices('2027-01-11', '1500', '1600')).toEqual([]);
   });
 });
+
+describe('điểm xuất phát của khách', () => {
+  const trip: Trip = {
+    v: '3',
+    from: '2027-01-10',
+    to: '2027-01-12',
+    themes: [],
+    pace: 'vua',
+    out: 'sa-ky-ly-son-0800',
+    at: '15.38,109.12',
+    atn: 'Nhà trọ',
+  };
+  const setup = (extra: Partial<Trip> = {}) =>
+    setupTrip({ ...trip, ...extra }, { ferries, areas, places: [] });
+
+  it('ngày đến thì ghé chỗ ở trước, các ngày đều kết thúc hoặc bắt đầu ở đó', () => {
+    const { context, start } = setup();
+    const [first, second] = context.days;
+    expect(start.name).toBe('Nhà trọ');
+    expect(first!.from).toMatchObject({ lat: 15.38, lng: 109.12 });
+    // Cập đảo 08:40, chờ 30 phút, rồi đi từ cảng về chỗ ở.
+    expect(first!.start).toBeGreaterThan(9 * 60 + 10);
+    expect(second!.start).toBe(5 * 60);
+  });
+
+  it('áp giờ xuất phát riêng từng ngày', () => {
+    const { context, notices } = setup({ leave: '10:00,,07:30' });
+    expect(context.days.map((day) => day.start)).toEqual([600, 300, 450]);
+    expect(notices).toEqual([]);
+  });
+
+  it('giờ xuất phát ngày đầu sớm hơn lúc tàu cập thì tính lại và báo', () => {
+    const { context, notices } = setup({ leave: '06:00' });
+    expect(context.days[0]!.start).toBeGreaterThan(9 * 60 + 10);
+    expect(notices).toEqual([expect.stringContaining('chưa thể xuất phát lúc 06:00')]);
+  });
+
+  it('ở Đảo Bé thì báo và tính từ cảng', () => {
+    const { start, notices } = setup({ at: '15.43,109.08' });
+    expect(start.name).toBe('Cảng');
+    expect(notices).toEqual([expect.stringContaining('Đảo Bé')]);
+  });
+
+  it('link cũ không có điểm xuất phát thì ngày đầu vẫn đi từ cảng', () => {
+    const { context } = setup({ at: undefined });
+    expect(context.days[0]!.start).toBe(9 * 60 + 10);
+  });
+});

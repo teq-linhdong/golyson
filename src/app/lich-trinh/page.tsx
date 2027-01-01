@@ -42,7 +42,7 @@ export default async function ItineraryPage({ searchParams }: PageProps<'/lich-t
   if (!trip) return <Invalid />;
 
   const all = getPlaces();
-  const { context, notices } = setupTrip(trip, {
+  const { context, notices, start, arrival } = setupTrip(trip, {
     ferries: getFerries(),
     areas: getLodgingAreas(),
     places: all,
@@ -76,6 +76,8 @@ export default async function ItineraryPage({ searchParams }: PageProps<'/lich-t
         key={tripQuery({ ...trip, plan: undefined, mine: undefined })}
         trip={trip}
         context={context}
+        start={start}
+        arrival={arrival}
         places={places}
         labels={dates.map(formatDay)}
         weather={dates.map((day) => dayWeather(day, forecast, climate))}

@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { dayCount, isIsoDate } from '@/lib/date/date';
 import { themeSchema } from '@/lib/data/schema';
+import { MAX_START_NAME, decodePoint, isLeaveTime } from '@/lib/trip/start';
 
 export const MAX_DAYS = 7;
 
@@ -18,7 +19,7 @@ const date = z.string().refine(isIsoDate);
 
 const schema = z
   .object({
-    v: z.enum(['1', '2']),
+    v: z.enum(['1', '2', '3']),
     from: date,
     to: date,
     themes: z
@@ -30,6 +31,15 @@ const schema = z
     out: z.string().optional(),
     back: z.string().optional(),
     stay: z.string().optional(),
+    at: z
+      .string()
+      .refine((value) => decodePoint(value) !== null)
+      .optional(),
+    atn: z.string().max(MAX_START_NAME).optional(),
+    leave: z
+      .string()
+      .refine((value) => value.split(',').every((time) => !time || isLeaveTime(time)))
+      .optional(),
     plan: z.string().max(2000).optional(),
     mine: z.string().max(4000).optional(),
   })
@@ -44,11 +54,11 @@ export function parseTrip(params: unknown): Trip | null {
 
 /** Định dạng link ở mục 6 của docs/design.md. */
 export function tripQuery(trip: Omit<Trip, 'v'>): string {
-  // v=2 chỉ khác v=1 ở `mine`; không có thì giữ v=1.
-  const v = trip.mine ? '2' : '1';
+  // v=3 có điểm xuất phát (`at`), v=2 có `mine`; không có cả hai thì giữ v=1.
+  const v = trip.at ? '3' : trip.mine ? '2' : '1';
   const query = new URLSearchParams({ v, from: trip.from, to: trip.to, pace: trip.pace });
   if (trip.themes.length) query.set('themes', trip.themes.join(','));
-  for (const key of ['out', 'back', 'stay'] as const) {
+  for (const key of ['out', 'back', 'stay', 'at', 'atn', 'leave'] as const) {
     const value = trip[key];
     if (value) query.set(key, value);
   }

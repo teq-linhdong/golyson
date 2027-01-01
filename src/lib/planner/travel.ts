@@ -18,6 +18,31 @@ export function roadDistances(routes: Record<string, [number, number][]>): RoadD
   );
 }
 
+/** Xa hơn mức này thì coi như không dựa được vào đường đã tính sẵn. */
+const NEAR_KM = 1;
+
+/**
+ * Điểm khách tự chọn không có đường tính sẵn: mượn đường của điểm quen gần nhất, cộng đoạn đi
+ * từ điểm khách chọn tới đó. Ước lượng thẳng chim bay lệch nhiều hơn.
+ */
+export function withNearbyRoads(
+  origin: Point & { id: string },
+  known: (Point & { id: string })[],
+  roads: RoadDistances,
+): RoadDistances {
+  const [near] = [...known].sort((a, b) => straightKm(origin, a) - straightKm(origin, b));
+  if (!near || straightKm(origin, near) > NEAR_KM) return roads;
+  const access = straightKm(origin, near) * 1.4;
+  const added: RoadDistances = {};
+  for (const other of known) {
+    const there = roads[`${near.id}>${other.id}`];
+    const back = roads[`${other.id}>${near.id}`];
+    if (there !== undefined) added[`${origin.id}>${other.id}`] = access + there;
+    if (back !== undefined) added[`${other.id}>${origin.id}`] = back + access;
+  }
+  return { ...roads, ...added };
+}
+
 /**
  * Ước tính theo mục 6 của design doc: quãng đường bộ ở 20 km/h, cộng 5 phút gửi xe.
  * Cặp chưa có đường thì lấy chim bay × 1,4.

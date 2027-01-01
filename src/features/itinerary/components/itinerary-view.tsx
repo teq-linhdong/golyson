@@ -19,7 +19,7 @@ import {
 import { ShareButton } from '@/features/itinerary/components/share-button';
 import { StopList, warningLabels } from '@/features/itinerary/components/stop-list';
 import { dayPath } from '@/features/itinerary/route-line';
-import { roundCoordinate } from '@/features/itinerary/search-places';
+import { roundCoordinate } from '@/lib/geo/search-places';
 import { useCustomRoutes } from '@/features/itinerary/use-custom-routes';
 import type { Routes } from '@/lib/data/schema';
 import { findConflict, type BusySlot } from '@/lib/planner/custom';
@@ -29,6 +29,7 @@ import { toMinutes, toTime } from '@/lib/planner/time';
 import type { PlanContext, PlanPlace } from '@/lib/planner/types';
 import { MAX_CUSTOM, decodeCustom, encodeCustom, type CustomPlace } from '@/lib/trip/custom';
 import { tripQuery, type Trip } from '@/lib/trip/params';
+import type { TripStart } from '@/lib/trip/setup';
 import { addStop, decodePlan, encodePlan, moveStop, removeStop } from '@/lib/trip/plan';
 import { saveTrip } from '@/lib/trip/storage';
 
@@ -43,6 +44,9 @@ const ItineraryMap = dynamic(
 type Props = {
   trip: Trip;
   context: PlanContext;
+  start: TripStart;
+  /** Giờ cập đảo ở ngày đầu. */
+  arrival: number;
   places: (PlanPlace & { image: string })[];
   labels: string[];
   weather: { short: string; detail: string }[];
@@ -98,6 +102,16 @@ export function ItineraryView(props: Props) {
     () => view.stops.map(({ id, name, lat, lng, image }) => ({ id, name, lat, lng, image })),
     [view],
   );
+
+  // Link có điểm xuất phát riêng: ngày đầu ghé đó trước, và hiện nó trên bản đồ.
+  const hasOwnStart = context.days[0]?.from.id === 'stay:start';
+  const leaveAt = toTime(context.days[dayIndex]?.start ?? 0);
+  const departure =
+    dayIndex > 0
+      ? `Xuất phát từ ${props.start.name} lúc ${leaveAt}`
+      : hasOwnStart
+        ? `Tàu cập đảo ${toTime(props.arrival)}, về ${props.start.name} cất đồ. Đi tham quan từ ${leaveAt}`
+        : `Xuất phát từ cảng lúc ${leaveAt}`;
 
   const dayItems = mine.items
     .map((item, index) => ({ ...item, index }))
@@ -210,6 +224,7 @@ export function ItineraryView(props: Props) {
       <div ref={mapBox} className="relative h-[45dvh] md:h-[calc(100dvh-4rem)] md:flex-1">
         <ItineraryMap
           stops={mapStops}
+          start={hasOwnStart ? props.start : undefined}
           custom={mapCustom}
           isPicking={isPicking}
           picked={form?.draft.point}
@@ -319,6 +334,7 @@ export function ItineraryView(props: Props) {
         {view.stops.length === 0 && dayItems.length === 0 && (
           <p>Ngày này chưa có địa điểm. Bấm “Sửa lịch” để thêm, hoặc đổi giờ tàu và số ngày.</p>
         )}
+        {view.stops.length > 0 && <p className="text-sm font-semibold">{departure}</p>}
         <StopList
           stops={view.stops}
           custom={customItems}

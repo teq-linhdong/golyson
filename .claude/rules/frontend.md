@@ -11,7 +11,7 @@ Import một chiều: phần dùng chung (`components`, `config`, `lib`) → `fe
 - Phần dùng chung không import từ `features` hay `app`.
 - Tính năng không import lẫn nhau. Cần kết hợp thì ghép ở `app`.
 - Component, hook và kiểu chỉ phục vụ một tính năng thì nằm trong tính năng đó. Nhiều tính năng cần thì nhận qua props hoặc `children` từ `app`.
-- Phần dùng chung không chứa giao diện của riêng một nghiệp vụ. Nghiệp vụ thuần dùng chung nằm ở `lib/planner`, `lib/trip`, `lib/date`, `lib/data`.
+- Phần dùng chung không chứa giao diện của riêng một nghiệp vụ. Nghiệp vụ thuần dùng chung nằm ở `lib/planner`, `lib/trip`, `lib/date`, `lib/data`; tìm và đọc vị trí dùng chung nằm ở `lib/geo`.
 - `lib/planner` không import React, Next.js, không gọi mạng, không đọc giờ hệ thống hay `localStorage`. "Hôm nay" được truyền vào.
 - Không tạo barrel file (`index.ts` gom export). Import thẳng file cần dùng, bằng đường dẫn `@/`.
 - Trong tính năng, component nằm ở `components/`; hàm và hook đặt ngay trong thư mục tính năng. Chỉ tạo thư mục con khi cần.

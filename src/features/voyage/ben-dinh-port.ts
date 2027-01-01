@@ -1,7 +1,7 @@
 /**
  * Cảng Bến Đình, dựng kiểu dáng theo ảnh do chủ dự án cung cấp: cầu dẫn dài từ bờ ra bến chữ T,
  * nhà ga hai tầng có vệt đỏ chéo và cột chữ V, sân lát có thảm cỏ.
- * Bến chạy theo trục x, tàu cập ở mép phía +z.
+ * Bến chạy theo trục x, tàu cập ở mép phía +z; mặt bằng cầu tàu ở `ben-dinh-layout.ts`.
  */
 
 import {
@@ -16,6 +16,7 @@ import {
   TorusGeometry,
 } from 'three';
 
+import { benDinhPier } from './ben-dinh-layout';
 import type { AddMesh, SceneColors } from './scene';
 import { textTexture } from './text-texture';
 
@@ -35,33 +36,42 @@ export function createBenDinhPort(mesh: AddMesh, colors: SceneColors) {
     new BoxGeometry(width, height, depth);
 
   // Bến và cầu dẫn: mặt đường sẫm, dầm bê tông, hàng trụ.
-  mesh(port, box(12, 0.3, 2.2), 'concrete', 28.5, 0.68, 0.7);
-  mesh(port, box(11.8, 0.06, 2), 'rock', 28.5, 0.86, 0.7);
-  mesh(port, box(1.7, 0.3, 6.6), 'concrete', 25, 0.68, -3.6);
-  mesh(port, box(1.2, 0.06, 6.6), 'white', 25, 0.84, -3.6);
-  for (let x = 23; x <= 34; x += 1.1) {
-    for (const z of [-0.2, 1.55]) {
-      mesh(port, new CylinderGeometry(0.14, 0.14, 1.4, 6), 'concrete', x, 0, z);
+  const { approach, head } = benDinhPier;
+  const west = head.x - head.length / 2;
+  const east = head.x + head.length / 2;
+  const north = head.z - head.depth / 2;
+  const south = head.z + head.depth / 2;
+  mesh(port, box(head.length, 0.24, head.depth), 'concrete', head.x, 0.68, head.z);
+  mesh(port, box(head.length - 0.2, 0.06, head.depth - 0.2), 'rock', head.x, 0.83, head.z);
+  const run = north - approach.fromZ;
+  const middle = approach.fromZ + run / 2;
+  mesh(port, box(approach.width, 0.22, run), 'concrete', approach.x, 0.69, middle);
+  mesh(port, box(approach.width * 0.7, 0.05, run), 'white', approach.x, 0.82, middle);
+  for (let x = west + 0.4; x < east; x += 0.9) {
+    for (const z of [north + 0.2, south - 0.2]) {
+      mesh(port, new CylinderGeometry(0.09, 0.09, 1.4, 6), 'concrete', x, 0, z);
     }
   }
-  for (let z = -6; z < -0.6; z += 1.2) {
-    for (const x of [24.4, 25.6]) {
-      mesh(port, new CylinderGeometry(0.12, 0.12, 1.4, 6), 'concrete', x, 0, z);
+  for (let z = approach.fromZ + 0.9; z < north - 0.3; z += 1.2) {
+    for (const side of [-1, 1]) {
+      const x = approach.x + side * approach.width * 0.35;
+      mesh(port, new CylinderGeometry(0.08, 0.08, 1.4, 6), 'concrete', x, 0, z);
+      mesh(port, box(0.04, 0.22, 1.15), 'white', approach.x + side * 0.48, 0.94, z);
     }
-    for (const x of [24.2, 25.8]) mesh(port, box(0.05, 0.3, 1.15), 'white', x, 1.0, z + 0.5);
   }
   // Mép bến sơn vàng đen và đệm va.
-  for (let index = 0; index < 30; index++) {
-    mesh(port, box(0.4, 0.14, 0.1), index % 2 ? 'sun' : 'glass', 22.7 + index * 0.4, 0.88, 1.78);
+  for (let index = 0; index < head.length / 0.4; index++) {
+    const x = west + 0.2 + index * 0.4;
+    mesh(port, box(0.4, 0.12, 0.08), index % 2 ? 'sun' : 'glass', x, 0.85, south);
   }
-  for (let x = 23; x <= 34; x += 1.8) {
-    mesh(port, new TorusGeometry(0.2, 0.09, 6, 10), 'glass', x, 0.45, 1.86);
+  for (let x = west + 0.6; x < east; x += 1.35) {
+    mesh(port, new TorusGeometry(0.14, 0.06, 6, 10), 'glass', x, 0.48, south + 0.05);
   }
   // Cột đèn hai nhánh.
-  for (const x of [23.4, 28.6, 33.8]) {
-    mesh(port, new CylinderGeometry(0.035, 0.06, 3, 6), 'white', x, 2.4, -0.1);
+  for (const x of [west + 0.6, head.x, east - 0.6]) {
+    mesh(port, new CylinderGeometry(0.025, 0.045, 2, 6), 'white', x, 1.85, north + 0.1);
     for (const side of [-1, 1]) {
-      mesh(port, box(0.6, 0.05, 0.08), 'white', x + side * 0.28, 3.95, -0.1).rotation.z =
+      mesh(port, box(0.4, 0.035, 0.06), 'white', x + side * 0.19, 2.88, north + 0.1).rotation.z =
         side * 0.25;
     }
   }

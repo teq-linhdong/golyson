@@ -15,6 +15,7 @@ import {
 } from 'three';
 
 import { addFishingBoat, addLargeFishingBoat } from './fishing-boat';
+import { anchoredBoats, anchoredLargeBoats } from './moving-boats-layout';
 import type { AddMesh, SceneColors } from './scene';
 import { SHIP_SCALE } from './ship-scale';
 
@@ -69,26 +70,13 @@ export function createClouds(colors: SceneColors) {
 export function createFishingBoats(mesh: AddMesh) {
   const boats = new Group();
 
-  // Tàu cá ngoài khơi.
-  for (const [x, z, turn, livery] of [
-    [2, 15, -0.6, 'teal'],
-    [8, -34, 2.6, 'blue'],
-    [40, -40, -2.2, 'teal'],
-    [30, -18, 0.9, 'blue'],
-    [52, 14, 2.9, 'blue'],
-    [52, -54, -0.4, 'red'],
-    [66, 20, 1.8, 'teal'],
-    [86, 30, -1.4, 'blue'],
-  ] as const) {
+  // Tàu cá neo ngoài khơi; chiếc đang chạy nằm ở `moving-boats.ts`.
+  for (const [x, z, turn, livery] of anchoredBoats) {
     addFishingBoat(mesh, boats, x, z, turn, SHIP_SCALE, livery);
   }
 
   // Vài tàu xa bờ cỡ lớn.
-  for (const [x, z, turn] of [
-    [-12, -22, 0.4],
-    [22, -23, 1.1],
-    [27, 17, 0.2],
-  ] as const) {
+  for (const [x, z, turn] of anchoredLargeBoats) {
     addLargeFishingBoat(mesh, boats, x, z, turn, SHIP_SCALE);
   }
 

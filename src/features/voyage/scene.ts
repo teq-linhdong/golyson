@@ -30,6 +30,7 @@ import { createCano } from './cano';
 import { createCanoWake } from './cano-wake';
 import { canoRoutes } from './cano-layout';
 import { createLySonIsland, shallowness } from './ly-son-island';
+import { createMovingBoats } from './moving-boats';
 import { createSaKyPort } from './sa-ky-port';
 import { createHarbor } from './harbor';
 import { landmarks } from './landmarks';
@@ -236,7 +237,9 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   const fishingBoats = createFishingBoats(mesh);
   scene.add(clouds, sky, fishingBoats);
   mergeStatic(fishingBoats);
-  // Sau khi mọi tàu cá đã vào cảnh: neo ở ba bến lẫn ngoài khơi.
+  const movingBoats = createMovingBoats(mesh, colors);
+  scene.add(movingBoats.group);
+  // Gom sau cùng, khi mọi tàu cá đang neo (ở ba bến và ngoài khơi) đã vào cảnh.
   const fishingFlags = createFishingFlags(scene, colors);
   scene.add(fishingFlags.flags);
 
@@ -279,7 +282,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     if (!(object.material instanceof MeshLambertMaterial)) return;
     object.receiveShadow = true;
     // Cờ tàu cá uốn trong shader nên bóng sẽ không uốn theo: không đổ bóng.
-    object.castShadow = object !== waves && object !== flatSea && object !== fishingFlags.flags;
+    object.castShadow = object !== waves && object !== flatSea && !object.userData.isFlag;
   });
 
   const labelAnchors = {
@@ -436,6 +439,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     waveBoatFlag(time, voyage.speed);
     waveCanoFlag(time, crossing?.speed ?? 0);
     fishingFlags.wave(time);
+    movingBoats.update(time, waveHeight);
 
     clouds.position.x = Math.sin(time * 0.05) * 6;
     surf.update(time);
@@ -519,6 +523,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     disposeBoat();
     disposeCano();
     fishingFlags.dispose();
+    movingBoats.dispose();
     disposePort();
     disposeIsland();
     disposeDaoBe();

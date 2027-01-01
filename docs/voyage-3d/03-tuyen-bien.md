@@ -12,6 +12,7 @@
 - [x] 3.6 Dựng lại tàu cá theo ảnh tàu cá miền Trung
 - [x] 3.7 Đổi vài tàu sang mẫu tàu xa bờ cỡ lớn
 - [x] 3.8 Cờ trên tàu cá đang neo lay chậm, nhẹ
+- [x] 3.9 Vài tàu cá ngoài khơi chạy chậm, cờ phấp phới, có vệt nước
 
 - Đường tàu là một đường cong từ Sa Kỳ tới Bến Đình, vẽ nét đứt trên mặt biển.
 - Tàu cá ngoài khơi, có cờ Việt Nam.
@@ -21,7 +22,8 @@
 
 ## Quá trình dựng
 
-- 3.8: cờ của mọi tàu cá gộp vào một khối và uốn bằng shader (`fishing-flags.ts`), để thêm chuyển động mà không tăng số lần vẽ. Hiện chưa có tàu cá nào chạy nên chỉ có kiểu lay nhẹ lúc neo.
+- 3.9: ba tàu cá ngoài khơi chuyển từ đứng yên sang chạy vòng bầu dục, 0,8 đơn vị mỗi giây (`moving-boats.ts`, mặt bằng ở `moving-boats-layout.ts`). Cờ bay nhanh và rộng hơn tàu neo, sau đuôi có vệt nước. Đường chạy là ước lượng; test giữ cho nó không lên đảo, không cắt đường tàu khách và không đâm tàu neo.
+- 3.8: cờ của mọi tàu cá gộp vào một khối và uốn bằng shader (`fishing-flags.ts`), để thêm chuyển động mà không tăng số lần vẽ. Kiểu bay mạnh cho tàu đang chạy thêm ở 3.9.
 
 **Đầu vào:** yêu cầu kéo dài quãng đường và áp dụng luật xa gần.
 

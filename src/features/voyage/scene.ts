@@ -236,7 +236,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   scene.add(clouds, sky, fishingBoats);
   mergeStatic(fishingBoats);
 
-  const { boat, dispose: disposeBoat } = createBoat(mesh, colors);
+  const { boat, waveFlag: waveBoatFlag, dispose: disposeBoat } = createBoat(mesh, colors);
   boat.scale.setScalar(SHIP_SCALE);
   scene.add(boat);
   mergeStatic(boat);
@@ -245,7 +245,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   boat.add(shipWake.spray);
   scene.add(shipWake.trail);
 
-  const cano = createCano(mesh);
+  const { cano, waveFlag: waveCanoFlag, dispose: disposeCano } = createCano(mesh, colors);
   scene.add(cano);
   mergeStatic(cano);
 
@@ -428,6 +428,8 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     sail(boat, route, voyage, time);
     canoWake.follow(canoCourse, crossing ?? { distance: 0, speed: 0 }, time, waveHeight, CANO_LIFT);
     shipWake.update(route, voyage, time, waveHeight);
+    waveBoatFlag(time, voyage.speed);
+    waveCanoFlag(time, crossing?.speed ?? 0);
 
     clouds.position.x = Math.sin(time * 0.05) * 6;
     surf.update(time);
@@ -509,6 +511,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     canoWake.dispose();
     course.material.dispose();
     disposeBoat();
+    disposeCano();
     disposePort();
     disposeIsland();
     disposeDaoBe();

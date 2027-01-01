@@ -10,7 +10,7 @@
 | 2 | [Tàu cao tốc ra đảo](02-tau-cao-toc.md) | ✅ Hoàn thành (6/6) |
 | 3 | [Tuyến đường biển và tàu xung quanh](03-tuyen-bien.md) | ✅ Hoàn thành (7/7) |
 | 4 | [Cảng Bến Đình và các địa điểm trên Đảo Lớn](04-dao-lon.md) | 🔶 Đang làm (31/33) |
-| 5 | [Tuyến cano Đảo Lớn – Đảo Bé](05-tuyen-cano.md) | ✅ Hoàn thành (8/8) |
+| 5 | [Tuyến cano Đảo Lớn – Đảo Bé](05-tuyen-cano.md) | ✅ Hoàn thành (9/9) |
 | 6 | [Đảo Bé](06-dao-be.md) | 🔶 Đang làm (10/11) |
 
 Mục 5 dùng bến cano đã dựng ở mục 6.

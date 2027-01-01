@@ -17,8 +17,8 @@ import {
 } from 'three';
 
 import { CANO_LENGTH } from './cano-layout';
-import { addFlag } from './flag';
 import type { AddMesh, SceneColors } from './scene';
+import { createWavingFlag } from './waving-flag';
 
 /** Chiều dài khi dựng các khối; cả nhóm được thu về `CANO_LENGTH`. */
 const DRAWN_LENGTH = 3.8;
@@ -53,7 +53,7 @@ function profile(points: Point[], halfWidth: number) {
   return extrude(points, halfWidth * 2).translate(0, 0, -halfWidth);
 }
 
-export function createCano(mesh: AddMesh) {
+export function createCano(mesh: AddMesh, colors: SceneColors) {
   const cano = new Group();
   const box = (width: number, height: number, depth: number) =>
     new BoxGeometry(width, height, depth);
@@ -196,8 +196,9 @@ export function createCano(mesh: AddMesh) {
 
   // Cờ đỏ sao vàng ở đuôi mui.
   bar(new Vector3(-1.45, ROOF, 0), new Vector3(-1.52, ROOF + 0.72, 0), 0.022, 'concrete');
-  addFlag(mesh, cano, 0.46, -1.74, ROOF + 0.56, 0);
+  const ensign = createWavingFlag(colors, 0.46, -1.74, ROOF + 0.56, 0);
+  cano.add(ensign.flag);
 
   cano.scale.setScalar(CANO_LENGTH / DRAWN_LENGTH);
-  return cano;
+  return { cano, waveFlag: ensign.wave, dispose: ensign.dispose };
 }

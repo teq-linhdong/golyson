@@ -12,6 +12,7 @@
 - [x] 5.6 Dựng lại mô hình cano theo ảnh mới: ca-bin kín
 - [x] 5.7 Khi chạy thì đuôi cano chìm, mũi cất cao
 - [x] 5.8 Bọt nước trắng xoá tung lên khi cano chạy
+- [x] 5.9 Cờ trên tàu khách và cano bay phấp phới khi chạy
 
 ## Đầu vào
 
@@ -43,6 +44,8 @@
 - 5.7: theo ảnh cano đang lướt do chủ dự án cung cấp, mũi ngóc lên theo tốc độ (0,14 radian khi chạy hết tốc, tàu cao tốc là 0,05), thân nhích lên một chút để đuôi không chìm hẳn. Rời bến thì ngóc dần, vào bến thì hạ dần. Góc là ước lượng.
 
 - 5.8: thay các đốm tròn sau đuôi bằng bọt nước của tàu cao tốc (2.6), thu nhỏ trong `cano-wake.ts`: nước tung hai mạn, cuộn trắng sau đuôi và dải bọt trên mặt biển. Mảng bọt không ngóc theo cano để phần đuôi không chìm. Độ lớn là ước lượng.
+
+- 5.9: lá cờ của tàu cao tốc và cano đổi từ khối phẳng sang mặt lưới uốn theo tốc độ (`waving-flag.ts`), đứng yên thì phẳng. Sao vẽ bằng code vào ảnh cờ để uốn cùng vải. Cờ tàu cá và cột cờ Thới Lới giữ nguyên.
 
 ## Đi tiếp từ Đảo Bé
 

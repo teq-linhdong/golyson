@@ -11,6 +11,7 @@
 - [x] 3.5 Bỏ phao xanh, đỏ trên biển
 - [x] 3.6 Dựng lại tàu cá theo ảnh tàu cá miền Trung
 - [x] 3.7 Đổi vài tàu sang mẫu tàu xa bờ cỡ lớn
+- [x] 3.8 Cờ trên tàu cá đang neo lay chậm, nhẹ
 
 - Đường tàu là một đường cong từ Sa Kỳ tới Bến Đình, vẽ nét đứt trên mặt biển.
 - Tàu cá ngoài khơi, có cờ Việt Nam.
@@ -19,6 +20,8 @@
 **Đã quyết định:** không đặt phao xanh, đỏ trên biển.
 
 ## Quá trình dựng
+
+- 3.8: cờ của mọi tàu cá gộp vào một khối và uốn bằng shader (`fishing-flags.ts`), để thêm chuyển động mà không tăng số lần vẽ. Hiện chưa có tàu cá nào chạy nên chỉ có kiểu lay nhẹ lúc neo.
 
 **Đầu vào:** yêu cầu kéo dài quãng đường và áp dụng luật xa gần.
 

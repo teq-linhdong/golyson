@@ -22,6 +22,7 @@ import { daoLonPalms } from './coconut-layout';
 import { createCoconutPalms } from './coconut-palm';
 import { DAO_BE } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
+import { channel } from './ferry-route';
 import { createHouses, TILE_VILLAGE } from './houses';
 import { coast } from './island-coast';
 import { basin } from './harbor-layout';
@@ -34,17 +35,32 @@ const GROUND = 0.9;
 
 const CENTER = { x: 31, z: -23 };
 
+/** Khoảng cách từ một điểm tới tim luồng vào cảng. */
+function distanceToChannel(x: number, z: number) {
+  return Math.min(
+    ...channel.slice(1).map(([bx, bz], index) => {
+      const [ax, az] = channel[index]!;
+      const [dx, dz] = [bx - ax, bz - az];
+      const t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+      return Math.hypot(x - ax - dx * t, z - az - dz * t);
+    }),
+  );
+}
+
 /** Độ nông của biển quanh đảo, từ 0 (biển sâu) đến 1 (rạn nông). */
 export function shallowness(x: number, z: number) {
   // Nước trong ao neo đậu sâu và sẫm hơn rạn xung quanh.
   if (isInPolygon(basin, x, z)) return 0.15;
+  // Luồng vào cảng: sâu ở giữa, nông dần ra hai mép.
+  const fairway = Math.min(1, Math.max(0, (distanceToChannel(x, z) - 4) / 3));
   const ripple = Math.sin(x * 0.9) * Math.sin(z * 0.7) * 0.05;
   const reef = (cx: number, cz: number, rx: number, rz: number) =>
     (1.22 - Math.hypot((x - cx) / rx, (z - cz) / rz) + ripple) / 0.22;
-  return Math.min(
+  const reefs = Math.min(
     1,
-    Math.max(0, reef(31, -23, 58, 27), reef(80, -22, 12, 10), reef(DAO_BE.x, DAO_BE.z, 17, 12)),
+    Math.max(0, reef(31, -23, 58, 27), reef(80, -22, 12, 10), reef(DAO_BE.x, DAO_BE.z, 18, 15)),
   );
+  return Math.min(reefs, fairway);
 }
 
 /** Khối đất có viền theo đường bờ, thu vào tâm theo `scale`. */

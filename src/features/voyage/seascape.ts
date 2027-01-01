@@ -16,6 +16,7 @@ import {
 
 import { addFishingBoat, addLargeFishingBoat } from './fishing-boat';
 import type { AddMesh, SceneColors } from './scene';
+import { SHIP_SCALE } from './ship-scale';
 
 /** Vòm trời đi theo máy quay; chân trời cùng màu sương để biển xa tan vào trời. */
 export function createSky(colors: SceneColors) {
@@ -77,9 +78,9 @@ export function createFishingBoats(mesh: AddMesh) {
     [52, 14, 2.9, 'blue'],
     [52, -54, -0.4, 'red'],
     [66, 20, 1.8, 'teal'],
-    [86, 16, -1.4, 'blue'],
+    [86, 30, -1.4, 'blue'],
   ] as const) {
-    addFishingBoat(mesh, boats, x, z, turn, 1, livery);
+    addFishingBoat(mesh, boats, x, z, turn, SHIP_SCALE, livery);
   }
 
   // Vài tàu xa bờ cỡ lớn.
@@ -88,7 +89,7 @@ export function createFishingBoats(mesh: AddMesh) {
     [22, -23, 1.1],
     [27, 17, 0.2],
   ] as const) {
-    addLargeFishingBoat(mesh, boats, x, z, turn);
+    addLargeFishingBoat(mesh, boats, x, z, turn, SHIP_SCALE);
   }
 
   return boats;

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import type { CanoLeg } from '@/features/voyage/cano-layout';
 import { layoutLabels } from '@/features/voyage/label-layout';
 import { landmarks } from '@/features/voyage/landmarks';
 import {
@@ -10,7 +11,14 @@ import {
   type LabelPoint,
   type SceneColors,
 } from '@/features/voyage/scene';
-import { phaseLabels, voyageAt, type Phase } from '@/features/voyage/timeline';
+import {
+  canoLabels,
+  crossingAt,
+  phaseLabels,
+  voyageAt,
+  type Crossing,
+  type Phase,
+} from '@/features/voyage/timeline';
 
 // Người chọn giảm chuyển động thấy một khung hình đứng yên, tàu đang giữa biển.
 const STILL_FRAME = 20;
@@ -31,6 +39,16 @@ function place(label: HTMLElement | null, point: LabelPoint) {
   label.style.top = `${point.y * 100}%`;
   // Neo lệch dần theo vị trí để nhãn không bị cắt ở mép khung.
   label.style.transform = `translate(${-point.x * 100}%, -100%)`;
+}
+
+/** Các nút nổi trên ca nô; ca nô ngoài khung thì nút nằm ở góc trên để vẫn bấm được. */
+function placeOnCano(menu: HTMLElement | null, point: LabelPoint, isShown: boolean) {
+  if (!menu) return;
+  menu.hidden = !isShown;
+  if (point && isShown) return place(menu, point);
+  menu.style.left = 'calc(100% - 0.5rem)';
+  menu.style.top = '0.5rem';
+  menu.style.transform = 'translateX(-100%)';
 }
 
 /** Nhãn trên đảo: chấm ở đúng vật thể, đường nối tới nhãn, chỗ đặt do `layoutLabels` chọn. */
@@ -78,6 +96,10 @@ export function VoyageCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const saKy = useRef<HTMLSpanElement>(null);
   const benDinh = useRef<HTMLSpanElement>(null);
+  const canoOffer = useRef<HTMLDivElement>(null);
+  const canoMenu = useRef<HTMLDivElement>(null);
+  // Chặng ca nô đang đi và mốc `elapsed` lúc khách bấm; `null` là đang xem chuyến tàu.
+  const canoTrip = useRef<{ leg: CanoLeg; start: number } | null>(null);
   const tags = useRef<(HTMLSpanElement | null)[]>([]);
   const leaders = useRef<(SVGGElement | null)[]>([]);
   const slots = useRef<(number | undefined)[]>([]);
@@ -85,7 +107,9 @@ export function VoyageCanvas() {
   const [isPlaying, setPlaying] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
-  const [phase, setPhase] = useState<Phase>(() => voyageAt(isPlaying ? 0 : STILL_FRAME).phase);
+  const [phase, setPhase] = useState<Phase | Crossing['phase']>(
+    () => voyageAt(isPlaying ? 0 : STILL_FRAME).phase,
+  );
   const [hasFailed, setFailed] = useState(false);
   // Số giây đã chạy, giữ qua các lần tạm dừng.
   const elapsed = useRef(isPlaying ? 0 : STILL_FRAME);
@@ -111,13 +135,25 @@ export function VoyageCanvas() {
 
     draw.current = () => {
       if (!scene.current) return;
-      const voyage = voyageAt(elapsed.current);
-      const labels = scene.current.render(voyage, elapsed.current);
+      const trip = canoTrip.current;
+      let crossing = trip && crossingAt(elapsed.current - trip.start, trip.leg);
+      // Ca nô về tới Bến Đình thì trở lại cảnh tàu đã cập cảng, mời đi tiếp.
+      if (crossing?.phase === 'returned') canoTrip.current = crossing = null;
+      // Đã sang chặng ca nô thì tàu cao tốc đậu ở Bến Đình.
+      const voyage = crossing
+        ? ({ phase: 'arrived', distance: 1, speed: 0 } as const)
+        : voyageAt(elapsed.current);
+      const labels = scene.current.render(voyage, elapsed.current, crossing);
       place(saKy.current, labels.saKy);
       place(benDinh.current, labels.benDinh);
+      // Chỉ mời đi Đảo Bé khi khách đã tới đảo Lớn.
+      const canBoardCano = !crossing && voyage.phase === 'arrived';
+      placeOnCano(canoOffer.current, labels.cano, canBoardCano);
+      placeOnCano(canoMenu.current, labels.cano, crossing?.phase === 'landed');
       placeLandmarks(labels.landmarks, tags.current, leaders.current, slots.current);
-      if (progress.current) progress.current.style.width = `${voyage.distance * 100}%`;
-      setPhase(voyage.phase);
+      const { distance, phase: current } = crossing ?? voyage;
+      if (progress.current) progress.current.style.width = `${distance * 100}%`;
+      setPhase(current);
     };
 
     observer.observe(element);
@@ -160,7 +196,14 @@ export function VoyageCanvas() {
     };
   }, [isPlaying, hasFailed]);
 
+  function handleCano(leg: CanoLeg) {
+    canoTrip.current = { leg, start: elapsed.current };
+    draw.current();
+    setPlaying(true);
+  }
+
   function handleRestart() {
+    canoTrip.current = null;
     elapsed.current = 0;
     draw.current();
     setPlaying(true);
@@ -176,6 +219,8 @@ export function VoyageCanvas() {
 
   const label =
     'absolute rounded-full bg-card px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-ink shadow-md';
+  const choice =
+    'min-h-11 rounded-full bg-primary px-4 text-sm font-semibold whitespace-nowrap text-primary-ink shadow-md';
   const control = 'min-h-11 rounded-full border border-link bg-card px-4 text-sm';
 
   return (
@@ -184,7 +229,7 @@ export function VoyageCanvas() {
         <canvas
           ref={canvas}
           role="img"
-          aria-label="Mô hình 3D: tàu rời cảng Sa Kỳ, vượt biển và cập cảng Bến Đình trên đảo Lý Sơn, đảo có năm ngọn núi lửa Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Vung và Hòn Tai, trên Thới Lới có cột cờ và Hòn đá mồ côi; phía đông có âu neo đậu An Hải và Hòn Mù Cu; bờ tây bắc có Cổng Tò Vò; ngoài khơi phía tây bắc là Đảo Bé"
+          aria-label="Mô hình 3D: tàu rời cảng Sa Kỳ, vượt biển và cập cảng Bến Đình trên đảo Lý Sơn, đảo có năm ngọn núi lửa Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Vung và Hòn Tai, trên Thới Lới có cột cờ và Hòn đá mồ côi; phía đông có âu neo đậu An Hải và Hòn Mù Cu; bờ tây bắc có Cổng Tò Vò; ngoài khơi phía tây bắc là Đảo Bé; ca nô đi Đảo Bé đậu cạnh bến Bến Đình"
           className="block h-full w-full"
         />
         <span ref={saKy} hidden className={label}>
@@ -193,6 +238,22 @@ export function VoyageCanvas() {
         <span ref={benDinh} hidden className={label}>
           Cảng Bến Đình
         </span>
+        <div ref={canoOffer} hidden className="absolute z-10 flex flex-col items-center gap-2">
+          <button type="button" onClick={() => handleCano('island')} className={choice}>
+            Đi vòng quanh đảo lớn
+          </button>
+          <button type="button" onClick={() => handleCano('out')} className={choice}>
+            Click để đi đảo Bé
+          </button>
+        </div>
+        <div ref={canoMenu} hidden className="absolute z-10 flex flex-col items-center gap-2">
+          <button type="button" onClick={() => handleCano('around')} className={choice}>
+            Đi vòng quanh đảo
+          </button>
+          <button type="button" onClick={() => handleCano('back')} className={choice}>
+            Quay về đảo lớn
+          </button>
+        </div>
         <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
           {landmarks.map(({ name }, index) => (
             <g
@@ -223,7 +284,7 @@ export function VoyageCanvas() {
       <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-selected">
         <div ref={progress} className="h-full w-0 bg-accent" />
       </div>
-      <p className="text-sm font-semibold">{phaseLabels[phase]}</p>
+      <p className="text-sm font-semibold">{{ ...phaseLabels, ...canoLabels }[phase]}</p>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => setPlaying(!isPlaying)} className={control}>
           {isPlaying ? 'Tạm dừng' : 'Chạy mô hình'}

@@ -13,6 +13,8 @@
 - [ ] 6.7 Dựng Cầu Tình Yêu (chưa có toạ độ)
 - [x] 6.8 Dựng hàng dừa ven bãi biển
 - [x] 6.9 Dựng lại xóm nhà theo kiểu nhà mái dốc, giữ tông xanh
+- [x] 6.10 Thay bờ đá đen phía nam bằng bãi cát trắng
+- [x] 6.11 Dựng lại cầu tàu, bãi cát hai bên, cảnh bờ và rặng dừa theo ảnh
 
 ## Đầu vào
 
@@ -28,7 +30,7 @@
 **Cách dựng** (`dao-be.ts`, `dao-be-layout.ts`)
 
 - Đường bờ là đa giác 14 điểm, hơi thuôn theo hướng đông tây; test `dao-be-layout.test.ts` giữ diện tích và vị trí các địa điểm.
-- Vách đá đen quanh đảo cùng mỏm đá ngoài mép nước; cát trắng ở mũi tây và Bãi Ngang.
+- Vách đá đen và mỏm đá ở bờ bắc; cát trắng dọc bờ nam (6.10), mũi tây và Bãi Ngang.
 - Ruộng chia ô, rừng dày phía đông bắc, đường bê tông vòng quanh.
 - Xóm nhà tông xanh và vài mảng tường vẽ ở làng bích hoạ; bến chữ T ở bờ tây nam.
 - Lưới sóng kéo thêm về phía bắc để biển quanh đảo có màu rạn nông.
@@ -56,3 +58,18 @@
 
 - Kiểu nhà như [4.29](04-dao-lon.md), sơn trắng và xanh nhạt, mái xanh đậm và xanh dương. Chủ dự án chọn giữ tông xanh dù ảnh tham khảo là ngói đỏ.
 - Vị trí giữ quanh làng bích hoạ, tối đa 8 × 4 căn (ước lượng).
+
+### Bãi cát bờ nam (6.10)
+
+- Chủ dự án yêu cầu thay bờ đá đen phía trước đảo (phía có bến cano) bằng bãi cát trắng.
+- Mặt bằng ở `daoBeBeach()`: đường bờ làm cong mềm, bề rộng lượn sóng và thu nhọn ở hai đầu; màu `--scene-shell`, có viền bọt sóng. Bề rộng bãi là ước lượng.
+- Bản đầu dùng `beachGeometry` như Đảo Lớn, trông như bậc thang trên đảo nhỏ. `smoothBeachGeometry` đổ bóng mượt; vách đá bờ nam lùi vào (`daoBeCliff`) để cát phủ ra.
+- Cầu bến hạ xuống sát mặt nước (mặt cầu cao 0,38, trước là 0,73) theo yêu cầu.
+
+### Cầu tàu và cảnh bờ nam (6.11)
+
+- Đầu vào ảnh: 4 ảnh chủ dự án gửi (toàn cảnh cầu tàu từ trên cao, bãi cát và dừa nhìn từ biển, đường dẫn), không đưa vào repo. Vị trí giữ như bến cũ.
+- `dao-be-pier.ts`: đường dẫn trên chân kè ra sàn rộng lệch đông, tàu cá cập bên tây, thúng chai, cổng vào xóm. Ca nô cập mép nam sàn.
+- Bãi cát rộng thêm; thêm dải cây bụi, hàng dừa thứ hai cao hơn, mũi đá phủ cây ở đầu đông và đá ngầm ven bờ; nới vùng nước nông.
+- Toàn bộ kích thước là ước lượng theo ảnh.
+- Sau đó theo yêu cầu của chủ dự án, đường dẫn dài thêm 4 đơn vị; sàn cập tàu, tàu cá, chỗ đậu ca nô và máy quay lúc cập bến dời theo.

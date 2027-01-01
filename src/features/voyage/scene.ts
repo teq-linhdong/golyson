@@ -27,17 +27,23 @@ import {
 import { beachPoints } from './beach-layout';
 import { createBenDinhPort } from './ben-dinh-port';
 import { createBoat, STERN } from './boat';
+import { ferryRoute, ISLAND_X } from './ferry-route';
+import { createCano } from './cano';
+import { CANO_LENGTH, canoRoutes } from './cano-layout';
 import { createLySonIsland, shallowness } from './ly-son-island';
 import { createSaKyPort } from './sa-ky-port';
 import { createHarbor } from './harbor';
 import { landmarks } from './landmarks';
 import { createDaoBe } from './dao-be';
-import { DAO_BE } from './dao-be-layout';
+import { fitView } from './fit-view';
+import { DAO_BE, daoBeBeach } from './dao-be-layout';
 import { mergeStatic } from './merge-static';
+import { overviewPoints } from './overview-points';
 import { createClouds, createFishingBoats, createSky } from './seascape';
 import { createSunShadow } from './sun-shadow';
+import { SHIP_SCALE } from './ship-scale';
 import { createSurf } from './surf';
-import type { Voyage } from './timeline';
+import type { Crossing, Voyage } from './timeline';
 import { standUpright } from './upright';
 
 export const sceneColorNames = [
@@ -45,6 +51,7 @@ export const sceneColorNames = [
   'sea',
   'foam',
   'sand',
+  'shell',
   'grass',
   'rock',
   'soil',
@@ -88,29 +95,41 @@ export type LabelPoint = { x: number; y: number } | null;
 export type Labels = {
   saKy: LabelPoint;
   benDinh: LabelPoint;
+  /** Ngay trên ca nô đang đậu ở Bến Đình, để đặt nút đi Đảo Bé. */
+  cano: LabelPoint;
   /** Theo thứ tự của `landmarks`; chỉ hiện trong đoạn nhìn từ trên cao. */
   landmarks: LabelPoint[];
 };
 
 // Đường tàu chạy trên mặt biển: Sa Kỳ ở bên trái (đất liền), Lý Sơn ở bên phải.
-const ISLAND_X = 55;
-
 const route = new CatmullRomCurve3(
-  [
-    new Vector3(-28.6, 0, 3),
-    new Vector3(-22, 0, 4),
-    new Vector3(-6, 0, -3),
-    new Vector3(18, 0, -8),
-    new Vector3(42, 0, 1),
-    new Vector3(60, 0, -3),
-    new Vector3(72, 0, 1),
-    new Vector3(27.6 + ISLAND_X, 0, 3),
-  ],
+  ferryRoute.map(([x, z]) => new Vector3(x, 0, z)),
   false,
   'centripetal',
 );
 
+const courseOf = (points: [number, number][]) =>
+  new CatmullRomCurve3(
+    points.map(([x, z]) => new Vector3(x + ISLAND_X, 0, z)),
+    false,
+    'centripetal',
+  );
+const canoCourses = {
+  out: courseOf(canoRoutes.out),
+  around: courseOf(canoRoutes.around),
+  back: courseOf(canoRoutes.back),
+  island: courseOf(canoRoutes.island),
+};
+const ferryDock = route.getPointAt(1);
+const daoBeCenter = new Vector3(DAO_BE.x + ISLAND_X, 0.5, DAO_BE.z);
+const islandCenter = new Vector3(33 + ISLAND_X, 0.5, -24);
+
 const WAKE_COUNT = 40;
+/** Hướng nhìn xuống khi bay lên cao, và phần khung hình dành cho cảnh (chừa chỗ cho nhãn). */
+const OVERVIEW_DIRECTION = new Vector3(0.09, 1.37, 1);
+const OVERVIEW_FILL = 0.86;
+/** Vệt bọt của ca nô hẹp và ngắn hơn của tàu cao tốc. */
+const CANO_WAKE = 0.45;
 const UP = new Vector3(0, 1, 0);
 
 function waveHeight(x: number, z: number, time: number) {
@@ -168,7 +187,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   // Lưới sóng kéo về phía bắc đủ để phủ cả Đảo Bé.
   const seaGeometry = new PlaneGeometry(320, 250, 160, 125)
     .rotateX(-Math.PI / 2)
-    .translate(40, 0, -30);
+    .translate(55, 0, -30);
   const deep = new Color(colors.sea);
   const shallow = new Color(colors.shallow);
   const vertex = new Color();
@@ -203,6 +222,9 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   destination.add(island, benDinh, harbor, lighthouse, daoBe);
   const surf = createSurf(beachPoints(), colors.foam);
   destination.add(surf.surf);
+  const daoBeSurf = createSurf(daoBeBeach(), colors.foam);
+  daoBeSurf.surf.position.set(DAO_BE.x, 0, DAO_BE.z);
+  destination.add(daoBeSurf.surf);
   scene.add(destination);
   for (const group of [port, island, benDinh, harbor, lighthouse, daoBe]) mergeStatic(group);
 
@@ -213,8 +235,13 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   mergeStatic(fishingBoats);
 
   const { boat, dispose: disposeBoat } = createBoat(mesh, colors);
+  boat.scale.setScalar(SHIP_SCALE);
   scene.add(boat);
   mergeStatic(boat);
+
+  const cano = createCano(mesh);
+  scene.add(cano);
+  mergeStatic(cano);
 
   // Vệt bọt sau đuôi tàu: các đốm ở những vị trí tàu vừa đi qua.
   const foam = new CircleGeometry(0.5, 8).rotateX(-Math.PI / 2);
@@ -235,6 +262,15 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   );
   course.computeLineDistances();
   scene.add(course);
+  // Tuyến ca nô, cùng kiểu nét đứt.
+  const canoLine = new Line(
+    new BufferGeometry().setFromPoints(
+      canoCourses.out.getSpacedPoints(300).map((p) => p.setY(0.4)),
+    ),
+    course.material,
+  );
+  canoLine.computeLineDistances();
+  scene.add(canoLine);
 
   // Khối nhận ánh sáng thì vừa đổ bóng vừa hứng bóng; mặt biển chỉ hứng.
   scene.traverse((object) => {
@@ -250,6 +286,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   };
   const landmarkAnchors = landmarks.map(({ x, y, z }) => new Vector3(x + ISLAND_X, y, z));
   const projected = new Vector3();
+  const canoAnchor = new Vector3();
   function labelPoint(anchor: Vector3): LabelPoint {
     projected.copy(anchor).project(camera);
     const x = (projected.x + 1) / 2;
@@ -266,6 +303,13 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
   const chaseCamera = new Vector3();
   const overviewTarget = new Vector3();
   const overviewCamera = new Vector3();
+  const shipPoint = new Vector3();
+  const framed = [
+    ...overviewPoints.map((point) => point.clone().setX(point.x + ISLAND_X)),
+    shipPoint,
+  ];
+  const viewTarget = new Vector3();
+  const viewCamera = new Vector3();
   let aspect = 1;
 
   function resize(width: number, height: number) {
@@ -276,7 +320,127 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     camera.updateProjectionMatrix();
   }
 
-  function render(voyage: Voyage, time: number): Labels {
+  /** Đặt tàu hoặc ca nô lên đường đi, nhấp nhô theo sóng; `position` và `tangent` được ghi lại. */
+  function sail(
+    vessel: Object3D,
+    curve: CatmullRomCurve3,
+    { distance, speed }: { distance: number; speed: number },
+    time: number,
+  ) {
+    curve.getPointAt(distance, position);
+    curve.getTangentAt(distance, tangent);
+    vessel.position.set(position.x, waveHeight(position.x, position.z, time) * 0.7, position.z);
+    vessel.rotation.set(
+      Math.sin(time * 1.6) * 0.035,
+      Math.atan2(-tangent.z, tangent.x),
+      Math.sin(time * 1.1) * 0.02 + speed * 0.05,
+      'YXZ',
+    );
+  }
+
+  function drawWake(
+    curve: CatmullRomCurve3,
+    { distance, speed }: { distance: number; speed: number },
+    sternOffset: number,
+    time: number,
+    size = 1,
+  ) {
+    const trail = (7 * size) / curve.getLength();
+    const stern = sternOffset / curve.getLength();
+    for (const dot of wake) {
+      const age = dot.userData.age as number;
+      const along = distance - age * trail - stern;
+      dot.visible = speed > 0.02 && along > 0;
+      if (!dot.visible) continue;
+      curve.getPointAt(along, dot.position);
+      curve.getTangentAt(along, side).cross(UP);
+      // Hai nhánh bọt toả dần ra hai bên.
+      dot.position.addScaledVector(
+        side,
+        size * (age * 1.6 + 0.2) * (Math.round(age * WAKE_COUNT) % 2 ? 1 : -1),
+      );
+      dot.position.y = waveHeight(dot.position.x, dot.position.z, time) + 0.08;
+      dot.scale.setScalar(size * (0.5 + age));
+      dot.material.opacity = (1 - age) * speed * 0.9;
+    }
+  }
+
+  /** Trộn máy quay về một góc nhìn đứng yên theo trọng số `weight`. */
+  function blendView(weight: number) {
+    target.lerp(viewTarget, weight);
+    camera.position.lerp(viewCamera, weight);
+  }
+
+  /** Góc nhìn bến Đảo Bé từ ngoài biển. */
+  function viewDaoBe(narrow: number) {
+    viewTarget.set(ISLAND_X + DAO_BE.x + 0.8, 0.5, DAO_BE.z + 9);
+    viewCamera.set(ISLAND_X + DAO_BE.x + 3.5, 10 * narrow, DAO_BE.z + 9 + 14.5 * narrow);
+  }
+
+  /** Góc nhìn cảng Bến Đình, trùng với lúc tàu cao tốc đã cập bến. */
+  function viewBenDinh(narrow: number) {
+    const zoom = 1.08 * narrow;
+    viewTarget.set(ferryDock.x + 3, 1.4, ferryDock.z - 6);
+    viewCamera.set(-10, 8.7, 17).multiplyScalar(zoom).add(viewTarget);
+  }
+
+  /** Máy quay theo ca nô, hai đầu mỗi chặng chuyển mượt về góc nhìn bến. */
+  function followCano({ leg, distance }: Crossing, narrow: number) {
+    const leaving = 1 - MathUtils.smoothstep(distance, 0, 0.14);
+    const arriving = MathUtils.smoothstep(distance, 0.82, 1);
+    if (leg === 'around') {
+      // Đứng phía ngoài ca nô nhìn vào, để đảo nằm phía sau.
+      side.subVectors(position, daoBeCenter).setY(0).normalize();
+      target.lerpVectors(position, daoBeCenter, 0.35).setY(0.8);
+      camera.position
+        .copy(position)
+        .addScaledVector(side, 10 * narrow)
+        .setY(6 * narrow);
+      viewDaoBe(narrow);
+      blendView(Math.max(leaving, arriving));
+      return;
+    }
+    if (leg === 'island') {
+      // Đứng phía ngoài ca nô nhìn vào đảo, hai đầu chặng là góc nhìn cảng.
+      side.subVectors(position, islandCenter).setY(0).normalize();
+      target.lerpVectors(position, islandCenter, 0.2).setY(0.8);
+      camera.position
+        .copy(position)
+        .addScaledVector(side, 13 * narrow)
+        .setY(8 * narrow);
+      viewBenDinh(narrow);
+      // Chặng này dài gấp mấy lần nên phần chuyển góc chỉ lấy một đoạn ngắn ở mỗi đầu.
+      blendView(
+        Math.max(
+          1 - MathUtils.smoothstep(distance, 0, 0.07),
+          MathUtils.smoothstep(distance, 0.92, 1),
+        ),
+      );
+      return;
+    }
+    side.crossVectors(tangent, UP);
+    target.copy(position).addScaledVector(tangent, 4).setY(0.8);
+    camera.position
+      .copy(position)
+      .addScaledVector(tangent, -7 * narrow)
+      .addScaledVector(side, -3 * narrow)
+      .setY(3.6 * narrow);
+    if (leg === 'out') {
+      viewTarget.set(position.x, 0.6, position.z - 1);
+      viewCamera.set(position.x + 2, 4 * narrow, position.z + 7.5 * narrow);
+      blendView(leaving);
+      viewDaoBe(narrow);
+      blendView(arriving);
+    } else {
+      viewDaoBe(narrow);
+      blendView(leaving);
+      viewBenDinh(narrow);
+      blendView(arriving);
+    }
+  }
+
+  /** `crossing` khác `null` khi khách đã bấm đi Đảo Bé. */
+  function render(voyage: Voyage, time: number, crossing: Crossing | null): Labels {
     const seaPositions = seaGeometry.attributes.position!;
     for (let index = 0; index < seaPositions.count; index++) {
       seaPositions.setY(
@@ -286,37 +450,15 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     }
     seaPositions.needsUpdate = true;
 
-    route.getPointAt(voyage.distance, position);
-    route.getTangentAt(voyage.distance, tangent);
-    boat.position.set(position.x, waveHeight(position.x, position.z, time) * 0.7, position.z);
-    boat.rotation.set(
-      Math.sin(time * 1.6) * 0.035,
-      Math.atan2(-tangent.z, tangent.x),
-      Math.sin(time * 1.1) * 0.02 + voyage.speed * 0.05,
-      'YXZ',
-    );
-
-    const trail = 7 / route.getLength();
-    const stern = STERN / route.getLength();
-    for (const dot of wake) {
-      const age = dot.userData.age as number;
-      const along = voyage.distance - age * trail - stern;
-      dot.visible = voyage.speed > 0.02 && along > 0;
-      if (!dot.visible) continue;
-      route.getPointAt(along, dot.position);
-      route.getTangentAt(along, side).cross(UP);
-      // Hai nhánh bọt toả dần ra hai bên.
-      dot.position.addScaledVector(
-        side,
-        (age * 1.6 + 0.2) * (Math.round(age * WAKE_COUNT) % 2 ? 1 : -1),
-      );
-      dot.position.y = waveHeight(dot.position.x, dot.position.z, time) + 0.08;
-      dot.scale.setScalar(0.5 + age);
-      dot.material.opacity = (1 - age) * voyage.speed * 0.9;
-    }
+    const canoCourse = canoCourses[crossing?.leg ?? 'out'];
+    sail(cano, canoCourse, crossing ?? { distance: 0, speed: 0 }, time);
+    sail(boat, route, voyage, time);
+    if (crossing) drawWake(canoCourse, crossing, CANO_LENGTH / 2, time, CANO_WAKE);
+    else drawWake(route, voyage, STERN * SHIP_SCALE, time, SHIP_SCALE);
 
     clouds.position.x = Math.sin(time * 0.05) * 6;
     surf.update(time);
+    daoBeSurf.update(time);
 
     // Ở hai cảng máy quay nhìn mạn tàu cho rõ. Ra khơi thì hạ thấp phía sau đuôi, nhìn về
     // chân trời để thấy đảo lớn dần.
@@ -337,20 +479,29 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
       target.y + (5.2 + atSaKy * 3 + atBenDinh * 3.5) * zoom,
       target.z + (15 + atSaKy * 2 + atBenDinh * 2) * zoom,
     );
-    chaseTarget.set(position.x + 10, 1.8, position.z - 2.5);
-    chaseCamera.set(position.x - 13 * narrow, 5 * narrow, position.z + 6.5 * narrow);
+    chaseTarget.set(position.x + 7, 1.2, position.z - 1.8);
+    chaseCamera.set(position.x - 9 * narrow, 3.5 * narrow, position.z + 4.5 * narrow);
     target.lerp(chaseTarget, chase);
     camera.position.lerp(chaseCamera, chase);
     // Gần tới đảo thì bay lên cao nhìn toàn cảnh năm ngọn núi lửa, rồi hạ xuống cảng.
-    const overview =
-      MathUtils.smoothstep(d, 0.78, 0.88) * (1 - MathUtils.smoothstep(d, 0.93, 0.995));
-    overviewTarget.set(ISLAND_X + 18, 0, -56);
-    overviewCamera.set(ISLAND_X + 26, 118 * narrow, -56 + 86 * narrow);
+    const overview = crossing
+      ? 0
+      : MathUtils.smoothstep(d, 0.74, 0.83) * (1 - MathUtils.smoothstep(d, 0.94, 0.999));
+    if (overview > 0) {
+      // Lùi vừa đủ để thấy cả tàu, Đảo Lớn và Đảo Bé ở mọi tỉ lệ khung.
+      shipPoint.copy(boat.position).setY(1.5);
+      fitView(framed, OVERVIEW_DIRECTION, camera, OVERVIEW_FILL, overviewTarget, overviewCamera);
+    }
     // Nhìn từ cao thì đẩy sương ra xa để đảo không bị mờ.
     fog.near = 35 + overview * 135;
     fog.far = 230 + overview * 220;
     target.lerp(overviewTarget, overview);
     camera.position.lerp(overviewCamera, overview);
+    if (crossing) {
+      // Đưa `position` và `tangent` về ca nô rồi quay theo nó.
+      sail(cano, canoCourse, crossing, time);
+      followCano(crossing, narrow);
+    }
     camera.lookAt(target);
     sky.position.copy(camera.position);
     standUpright(lighthouse, camera);
@@ -360,9 +511,19 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     renderer.render(scene, camera);
     const isOverview = overview > 0.6;
     return {
-      saKy: labelPoint(labelAnchors.saKy),
-      benDinh: isOverview ? null : labelPoint(labelAnchors.benDinh),
-      landmarks: landmarkAnchors.map((anchor) => (isOverview ? labelPoint(anchor) : null)),
+      saKy: crossing ? null : labelPoint(labelAnchors.saKy),
+      // Đi quanh Đảo Bé thì cảng Bến Đình ở quá xa, nhãn chỉ gây nhầm.
+      benDinh: isOverview || crossing?.leg === 'around' ? null : labelPoint(labelAnchors.benDinh),
+      // Ca nô đang đậu chờ khách bấm thì mới cần điểm neo cho nút.
+      cano:
+        !crossing || crossing.phase === 'landed'
+          ? labelPoint(canoAnchor.copy(cano.position).setY(1.3))
+          : null,
+      landmarks: landmarkAnchors.map((anchor, index) =>
+        isOverview || (crossing?.phase === 'landed' && landmarks[index]!.name === 'Đảo Bé')
+          ? labelPoint(anchor)
+          : null,
+      ),
     };
   }
 
@@ -381,6 +542,7 @@ export function createVoyageScene(canvas: HTMLCanvasElement, colors: SceneColors
     water.dispose();
     sunlight.dispose();
     surf.dispose();
+    daoBeSurf.dispose();
     disposeClouds();
     disposeSky();
     renderer.dispose();

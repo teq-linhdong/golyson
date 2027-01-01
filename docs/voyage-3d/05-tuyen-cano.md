@@ -1,21 +1,51 @@
 # 5. Tuyến cano Đảo Lớn – Đảo Bé
 
-**Trạng thái:** chưa làm. Bến trên Đảo Bé đã dựng ở [mục 6](06-dao-be.md).
+**Trạng thái:** đã dựng, chưa thử trên điện thoại thật.
 
 ## Các bước
 
-- [ ] 5.1 Chốt bến xuất phát và thời điểm cano chạy
-- [ ] 5.2 Dựng mô hình cano
-- [ ] 5.3 Vẽ tuyến đường biển sang Đảo Bé
-- [ ] 5.4 Cho cano chạy, chỉnh kịch bản và máy quay
-- [ ] 5.5 Kiểm tra và xem thử trên máy tính, điện thoại
+- [x] 5.1 Chốt bến xuất phát và thời điểm cano chạy
+- [x] 5.2 Dựng mô hình cano
+- [x] 5.3 Vẽ tuyến đường biển sang Đảo Bé
+- [x] 5.4 Cho cano chạy, chỉnh kịch bản và máy quay
+- [x] 5.5 Kiểm tra và xem thử trên máy tính, điện thoại
 
-## Phạm vi dự kiến
+## Đầu vào
 
-- Cano nhỏ, khác kiểu dáng tàu cao tốc, có cờ Việt Nam.
-- Đường biển từ Đảo Lớn sang Đảo Bé, vẽ nét đứt như tuyến chính.
+| Đầu vào | Nội dung | Nguồn |
+|---|---|---|
+| Vị trí | Đậu cạnh đầu tây bến Bến Đình; cập mép nam sàn cầu tàu ở Đảo Bé (6.11) | Chủ dự án chọn cảng; chỗ đậu cụ thể là ước lượng |
+| Độ lớn | Dài 1,7 đơn vị, chọn theo cầu bến ở Đảo Bé | Ước lượng, không có số đo |
+| Ảnh thực tế | 5 ảnh cano và tàu đi Đảo Bé | Chủ dự án, không đưa vào repo |
+| Thông tin | Đi Đảo Bé khoảng 15 phút | `data/ferries.json`, chưa kiểm chứng |
 
-## Cần quyết định trước khi làm
+## Đã quyết định
 
-- Cano xuất phát từ bến nào trên Đảo Lớn?
-- Chặng cano nối tiếp sau khi tàu cập cảng (vòng lặp dài hơn), hay cano chạy nền độc lập?
+- Nút "Click để đi đảo Bé" chỉ hiện khi tàu khách đã cập cảng Bến Đình.
+- Khách bấm nút nổi trên cano thì chuyến tàu dừng (tàu cao tốc đậu ở Bến Đình), máy quay bám theo cano.
+- Cano cập Đảo Bé thì đậu lại; "Xem từ đầu" quay về chuyến tàu.
+- Lúc cano không nằm trong khung hình, nút nằm ở góc trên bên phải.
+- Dựng kiểu cano trần có mui trên khung; không dùng tên doanh nghiệp trong ảnh.
+
+## Quá trình dựng
+
+- Bản đầu dài 3,8 đơn vị, to quá so với Đảo Bé và cầu bến; chủ dự án yêu cầu chỉnh, nên thu còn 1,7. Máy quay và vệt bọt thu theo.
+- `cano.ts` dựng mô hình, `cano-layout.ts` giữ đường đi, `crossingAt` trong `timeline.ts` là kịch bản (21 giây).
+- Đường đi vòng qua mũi tây Đảo Lớn là ước lượng; `cano-layout.test.ts` giữ cho nó không cắt qua đất liền.
+- Chỗ đậu lùi vào trong so với đường tàu cao tốc, để tàu cập bến không chạy xuyên qua cano.
+- Trước đây nút hiện suốt chuyến và phải lùi ra góc để khỏi che nhãn; từ khi chỉ hiện lúc đã cập cảng thì không cần nữa.
+
+## Đi tiếp từ Đảo Bé
+
+Theo yêu cầu của chủ dự án, khi ca nô cập Đảo Bé có hai nút nổi ngay trên ca nô:
+
+- **Đi vòng quanh đảo:** ca nô đi một vòng quanh Đảo Bé rồi về lại bến, hai nút hiện lại. Máy quay đứng phía ngoài nhìn vào đảo.
+- **Quay về đảo lớn:** ca nô về chỗ đậu ở Bến Đình, đúng hướng lúc đầu; nút "Click để đi đảo Bé" hiện lại.
+
+Mỗi chặng dài 21 giây như chặng đi. Ba đường đi nằm ở `cano-layout.ts`, đường quanh đảo là **ước lượng**.
+
+## Đi vòng quanh Đảo Lớn
+
+Theo yêu cầu của chủ dự án, ca nô đậu ở Bến Đình có thêm nút "Đi vòng quanh đảo lớn" phía trên nút đi Đảo Bé. Ca nô đi sang tây, lên bắc, vòng ngoài Hòn Mù Cu, về phía nam rồi luồn dưới đầu bến tàu về đúng chỗ đậu, hai nút hiện lại. Đường đi là **ước lượng**.
+
+Vòng này dài hơn các chặng khác nên mất 41 giây thay vì 21. Máy quay đứng phía ngoài ca nô nhìn vào đảo.

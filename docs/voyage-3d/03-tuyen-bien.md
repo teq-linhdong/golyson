@@ -74,3 +74,15 @@
 | Thông tin | Cabin dài nhiều cửa sổ, cột trắng đầu đỏ, nhiều dây chằng, lốp đệm, số hiệu dài, thuyền viên | Đọc từ ảnh |
 
 `addLargeFishingBoat` dùng chung thân tàu với `addFishingBoat`. Số hiệu chỉ là các vạch trắng.
+
+### Quãng đường dài hơn
+
+Chủ dự án yêu cầu tăng khoảng cách từ cảng Sa Kỳ ra đảo. Đảo dời từ `ISLAND_X` 55 sang 90 (đường tàu dài thêm khoảng một phần ba), đoạn vượt biển tăng từ 24 lên 32 giây để tàu giữ tốc độ cũ. Khoảng cách vẫn không theo tỉ lệ thật.
+
+### Tránh vùng nước nông
+
+Chủ dự án yêu cầu tàu khách không chạy vào vùng nước ngả xanh lá khi gần đảo. Đường tàu (`ferry-route.ts`) đi phía nam rạn rồi mới rẽ vào cảng. Bến Bến Đình nằm trong rạn, nên đoạn vào cảng có một luồng nước sâu (`channel`); đây là chi tiết minh hoạ, chưa kiểm chứng. `ferry-route.test.ts` giữ cho đường tàu không đi vào chỗ nông. Một tàu cá nằm trên đường mới được dời ra xa.
+
+### Nhìn trọn tàu và đảo từ trên cao
+
+Chủ dự án yêu cầu góc máy trên cao thấy đủ tàu khách và cả đảo lúc sắp cập cảng. Máy quay không còn đặt cố định: `fitView` (`fit-view.ts`) tính vị trí vừa đủ chứa Đảo Lớn, Đảo Bé (`overview-points.ts`) và tàu, theo tỉ lệ khung hình. Máy cũng bay lên sớm hơn và giữ lâu hơn.

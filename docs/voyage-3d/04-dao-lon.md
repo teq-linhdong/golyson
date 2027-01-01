@@ -36,6 +36,7 @@
 - [x] 4.30 Thu nhỏ hàng dừa, cho tàu lá rủ sâu hơn
 - [x] 4.31 Viền bãi cát quanh đảo
 - [x] 4.32 Dựng lại cổng Tò Vò theo ảnh và gắn nhãn
+- [x] 4.33 Thu hẹp và kéo dài cầu tàu Bến Đình
 
 ## Thành phần
 
@@ -406,3 +407,9 @@ Cột cờ đúng tỉ lệ nên rất nhỏ khi nhìn toàn đảo; chủ dự 
 - Tâm vòm đặt lệch về phía tây khoảng 3 đơn vị (khoảng 190 m) so với toạ độ, để chân phía bờ đứng trên bãi cát và chân kia ở dưới nước.
 - Chưa dựng: bãi đá đen và vũng nước rêu xanh quanh cổng.
 - Ở đoạn nhìn từ trên cao cổng rất nhỏ nên có nhãn "Cổng Tò Vò". Chủ dự án duyệt bản xem trước.
+
+### Cầu tàu Bến Đình (4.33)
+
+- Chủ dự án yêu cầu giảm kích thước và kéo dài đoạn từ nhà ga ra chỗ tàu cập; số đo là ước lượng.
+- Cầu dẫn rộng 1 (trước 1,7), bến 8 × 1,4 (trước 12 × 2,2) và lùi ra biển 3,3 đơn vị. Mặt bằng ở `ben-dinh-layout.ts`.
+- Đường tàu cao tốc vòng ra ngoài đầu tây bến rồi mới cập; `ben-dinh-layout.test.ts` giữ cho tàu không đâm qua cầu.

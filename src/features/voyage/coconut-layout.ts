@@ -4,7 +4,7 @@
  */
 
 import { shoreline } from './beach-layout';
-import { daoBeCoast, daoBeSpots } from './dao-be-layout';
+import { daoBeCoast, daoBePier, daoBeSpots } from './dao-be-layout';
 import { isInPolygon, noise } from './geometry';
 import { coast } from './island-coast';
 import { isOnSlope } from './thoi-loi-layout';
@@ -24,6 +24,7 @@ function plantAlong(
   stretches: Shore[],
   island: Shore,
   isAllowed: (x: number, z: number) => boolean,
+  { setBack = INSET, taller = 0, firstSeed = 0 } = {},
 ) {
   const spots: PalmSpot[] = [];
   stretches.forEach((shore, stretch) => {
@@ -38,16 +39,16 @@ function plantAlong(
         [nx, nz] = [-nx, -nz];
       }
       for (let step = 0; step < count; step++) {
-        const seed = stretch * 100 + part * 10 + step;
+        const seed = firstSeed + stretch * 100 + part * 10 + step;
         const mix = (step + 0.5 + (noise(seed, 1) - 0.5) * 0.6) / count;
-        const inset = INSET + noise(seed, 2) * 0.4;
+        const inset = setBack + noise(seed, 2) * 0.4;
         const x = ax + (bx - ax) * mix - nx * inset;
         const z = az + (bz - az) * mix - nz * inset;
         if (!isInPolygon(island, x, z) || !isAllowed(x, z)) continue;
         spots.push({
           x,
           z,
-          height: 1.45 + noise(seed, 3) * 0.35,
+          height: 1.45 + taller + noise(seed, 3) * 0.35,
           heading: Math.atan2(nz, nx) + (noise(seed, 4) - 0.5) * 1.1,
         });
       }
@@ -84,7 +85,7 @@ export function daoLonPalms() {
   );
 }
 
-/** Đảo Bé: mũi tây, Bãi Ngang và bờ tây nam hai bên bến cano. */
+/** Đảo Bé: mũi tây, Bãi Ngang và rặng dừa hai hàng sau bãi cát bờ nam. */
 export function daoBePalms() {
   const westTip: Shore = [
     [-10, 3],
@@ -96,16 +97,25 @@ export function daoBePalms() {
     [-3.8, -6.2],
     [0.2, -6.3],
   ];
-  const southWest: Shore = [
+  const south: Shore = [
+    [9.1, 3],
+    [5.6, 5.6],
     [1, 6.6],
     [-3, 6.4],
     [-7, 5],
+    [-10, 3],
   ];
   const { phongBa } = daoBeSpots;
-  // Chừa lối xuống bến và để cây phong ba đứng riêng.
-  return plantAlong(
-    [westTip, baiNgang, southWest],
+  // Chừa lối ra cầu tàu và để cây phong ba đứng riêng.
+  const isAllowed = (x: number, z: number) =>
+    !(z > 3.5 && Math.abs(x - daoBePier.x) < 0.8) && Math.hypot(x - phongBa.x, z - phongBa.z) > 1.6;
+  const front = plantAlong([westTip, baiNgang, south], daoBeCoast, isAllowed, { setBack: 0.75 });
+  // Hàng sau cao hơn, chừa mái nhà trong xóm.
+  const back = plantAlong(
+    [south],
     daoBeCoast,
-    (x, z) => !(z > 4 && Math.abs(x + 3) < 0.6) && Math.hypot(x - phongBa.x, z - phongBa.z) > 1.6,
+    (x, z) => isAllowed(x, z) && !(x > -8.2 && x < -0.4),
+    { setBack: 1.6, taller: 0.45, firstSeed: 5000 },
   );
+  return [...front, ...back];
 }

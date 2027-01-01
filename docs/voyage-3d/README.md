@@ -9,9 +9,9 @@
 | 1 | [Nhà ga cảng Sa Kỳ](01-nha-ga-sa-ky.md) | 🔶 Đang làm (5/6) |
 | 2 | [Tàu cao tốc ra đảo](02-tau-cao-toc.md) | ✅ Hoàn thành (5/5) |
 | 3 | [Tuyến đường biển và tàu xung quanh](03-tuyen-bien.md) | ✅ Hoàn thành (7/7) |
-| 4 | [Cảng Bến Đình và các địa điểm trên Đảo Lớn](04-dao-lon.md) | 🔶 Đang làm (30/32) |
-| 5 | [Tuyến cano Đảo Lớn – Đảo Bé](05-tuyen-cano.md) | ⬜ Chưa làm (0/5) |
-| 6 | [Đảo Bé](06-dao-be.md) | 🔶 Đang làm (8/9) |
+| 4 | [Cảng Bến Đình và các địa điểm trên Đảo Lớn](04-dao-lon.md) | 🔶 Đang làm (31/33) |
+| 5 | [Tuyến cano Đảo Lớn – Đảo Bé](05-tuyen-cano.md) | ✅ Hoàn thành (5/5) |
+| 6 | [Đảo Bé](06-dao-be.md) | 🔶 Đang làm (10/11) |
 
 Mục 5 dùng bến cano đã dựng ở mục 6.
 
@@ -24,7 +24,7 @@ Mục 5 dùng bến cano đã dựng ở mục 6.
 - [ ] 7.5 Đưa phần đã dựng lên `main` qua PR
 - [x] 7.6 Đổ bóng cho các vật thể
 
-Lịch sử dựng từng phần nằm trong mục "Quá trình dựng" của mỗi công việc; phần dùng chung ở [ghi chép chung](qua-trinh-chung.md). Tuyến cano chưa dựng.
+Lịch sử dựng từng phần nằm trong mục "Quá trình dựng" của mỗi công việc; phần dùng chung ở [ghi chép chung](qua-trinh-chung.md).
 
 ## Mỗi bước là một PR
 
@@ -42,6 +42,7 @@ Dùng skill [`add-3d-component`](../../.claude/skills/add-3d-component/SKILL.md)
 - **Hình khối:** dựng bằng khối đơn giản trong code, không dùng file mô hình hay ảnh ngoài. Ảnh tham khảo không đưa vào repo.
 - **Màu:** chỉ dùng biến `--scene-*` trong `src/app/globals.css`.
 - **Hệ trục:** `+x` là hướng đông, `-z` là hướng bắc, mặt nước ở `y = 0`. Đảo Lớn được đặt lệch theo trục x một đoạn `ISLAND_X` (trong `scene.ts`).
+- **Cỡ tàu:** tàu cao tốc và tàu cá thu theo `SHIP_SCALE` (`ship-scale.ts`, 0,72); ca nô thu nhỏ hơn (`CANO_LENGTH`, khoảng 0,45).
 - **Tỉ lệ:** vị trí trên đảo theo khoảng 17 đơn vị = 1 km, xem [mục 4](04-dao-lon.md). Tàu, nhà, cảng và quãng đường từ đất liền ra đảo không theo tỉ lệ; giao diện ghi rõ "Hình minh hoạ, không theo tỉ lệ".
 - **Trải nghiệm:** tạm dừng và xem từ đầu được; máy đặt giảm chuyển động thì không tự chạy; không có WebGL thì hiện thông báo, form vẫn dùng được.
 - **Ánh sáng:** một mặt trời đổ bóng (`sun-shadow.ts`), nắng chiếu từ phía tây để bóng hiện ngang khung hình. Vùng có bóng đi theo điểm đang nhìn, mở rộng khi nhìn từ trên cao. Mặt biển hứng bóng nhưng không đổ bóng.
@@ -49,15 +50,17 @@ Dùng skill [`add-3d-component`](../../.claude/skills/add-3d-component/SKILL.md)
 
 ## Kịch bản chuyến đi
 
-Một vòng 42 giây rồi lặp lại, không theo thời gian chạy thật:
+Chuyến đi không theo thời gian chạy thật. Tàu cập Bến Đình sau khoảng 46 giây rồi đậu lại, không tự lặp; bấm "Xem từ đầu" để chạy lại:
 
 | Giai đoạn | Số giây | Máy quay |
 |---|---|---|
 | Chờ khách ở Sa Kỳ | 3 | Nhìn mạn tàu và nhà ga |
 | Rời bến | 5 | Hạ dần ra phía sau tàu |
-| Vượt biển | 24 | Bám sau đuôi, nhìn về đảo; gần tới thì bay lên nhìn toàn đảo và hiện tên địa điểm |
+| Vượt biển | 32 | Bám sau đuôi, nhìn về đảo; gần tới thì bay lên nhìn toàn đảo và hiện tên địa điểm |
 | Vào cảng Bến Đình | 6 | Hạ xuống cảng |
-| Đã cập cảng | 4 | Nhìn mạn tàu và nhà ga |
+| Đã cập cảng | Đến khi khách bấm | Nhìn mạn tàu và nhà ga |
+
+Khi tàu đã cập cảng, khách bấm "Click để đi đảo Bé" thì chuyển sang chuyến cano 21 giây, xem [mục 5](05-tuyen-cano.md).
 
 ## Kiểm tra khi sửa
 

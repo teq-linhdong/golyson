@@ -18,9 +18,10 @@ describe.each([
   });
 
   it('thân nghiêng ra phía biển', () => {
+    // Hàng dừa sau của Đảo Bé lùi sâu, nên dò xa hơn một thân cây.
     const seaward = spots.filter(
       ({ x, z, heading }) =>
-        !isInPolygon(shore, x + Math.cos(heading) * 1.5, z + Math.sin(heading) * 1.5),
+        !isInPolygon(shore, x + Math.cos(heading) * 2.8, z + Math.sin(heading) * 2.8),
     );
 
     expect(seaward.length / spots.length).toBeGreaterThan(0.8);

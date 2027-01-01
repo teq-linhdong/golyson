@@ -42,3 +42,33 @@ export function beachGeometry(points: BeachPoint[], top: number, bottom: number)
   geometry.computeVertexNormals();
   return geometry;
 }
+
+/**
+ * Dải cát thoải, đỉnh dùng chung để đổ bóng mượt, không thành bậc. Không khép vòng: `points` là
+ * một đoạn bờ liên tục. Dốc ở mép đất, thoải dần khi ra biển.
+ */
+export function smoothBeachGeometry(points: BeachPoint[], top: number, bottom: number) {
+  const rings = 9;
+  const positions = points.flatMap(({ shore, edge }) =>
+    Array.from({ length: rings }, (_, ring) => {
+      const out = ring / (rings - 1);
+      return [
+        shore[0] + (edge[0] - shore[0]) * out,
+        bottom + (top - bottom) * (1 - out) ** 1.5,
+        shore[1] + (edge[1] - shore[1]) * out,
+      ];
+    }).flat(),
+  );
+  const indices: number[] = [];
+  for (let column = 1; column < points.length; column++) {
+    for (let ring = 1; ring < rings; ring++) {
+      const [a, b] = [(column - 1) * rings + ring - 1, column * rings + ring - 1];
+      indices.push(a, a + 1, b + 1, a, b + 1, b);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}

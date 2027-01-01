@@ -20,9 +20,10 @@ import {
   TorusGeometry,
 } from 'three';
 
-import { addFlag, addStar } from './flag';
+import { addStar } from './flag';
 import type { AddMesh, SceneColors } from './scene';
 import { textTexture } from './text-texture';
+import { createWavingFlag } from './waving-flag';
 
 const NAME = 'GO LÝ SƠN';
 const SOVEREIGNTY = 'Hoàng Sa, Trường Sa, Việt Nam';
@@ -278,7 +279,8 @@ export function createBoat(mesh: AddMesh, colors: SceneColors) {
   mesh(boat, box(0.45, 0.07, 0.12), 'white', 1.02, 2.65);
   mesh(boat, new SphereGeometry(0.13, 8, 6), 'white', 1.25, 2.35);
   mesh(boat, new SphereGeometry(0.06, 6, 4), 'glass', 0.85, 3.48);
-  addFlag(mesh, boat, 0.5, 0.55, 3.25, 0);
+  const ensign = createWavingFlag(colors, 0.5, 0.55, 3.25, 0);
+  boat.add(ensign.flag);
 
   // Lan can boong trên, hai mũi và đuôi.
   function rail(from: number, to: number, y: number, halfAt: (x: number) => number) {
@@ -351,6 +353,7 @@ export function createBoat(mesh: AddMesh, colors: SceneColors) {
   }
 
   function dispose() {
+    ensign.dispose();
     paints.forEach((material) => material.dispose());
     lettering.map?.dispose();
     lettering.dispose();
@@ -358,5 +361,5 @@ export function createBoat(mesh: AddMesh, colors: SceneColors) {
     motto.dispose();
   }
 
-  return { boat, dispose };
+  return { boat, waveFlag: ensign.wave, dispose };
 }

@@ -10,7 +10,7 @@ export function mergeStatic(root: Group) {
   const byMaterial = new Map<MeshLambertMaterial, Mesh[]>();
   root.traverse((object) => {
     if (!(object instanceof Mesh) || object instanceof InstancedMesh) return;
-    if (!(object.material instanceof MeshLambertMaterial)) return;
+    if (!(object.material instanceof MeshLambertMaterial) || object.material.map) return;
     const list = byMaterial.get(object.material) ?? [];
     list.push(object);
     byMaterial.set(object.material, list);
